@@ -715,10 +715,14 @@
         });
 
         // 把访问失败的那个地址显示出来，方便用户核对是不是打错了
+        // 英文 404 可能由根 404 转发而来，优先读取 from 参数里的原始路径
         var chip = document.getElementById("path-chip");
-        var path = decodeURIComponent(location.pathname).replace("/PC-on-iPhone-Website", "");
+        var from = new URLSearchParams(location.search).get("from");
+        var path = from
+          ? decodeURIComponent(from).replace("/PC-on-iPhone-Website", "")
+          : decodeURIComponent(location.pathname).replace("/PC-on-iPhone-Website", "");
         if (chip && path && path !== "/" && path.indexOf("404") === -1) {
-          chip.textContent = path + location.search;
+          chip.textContent = path;
           chip.style.display = "inline-flex";
         }
 

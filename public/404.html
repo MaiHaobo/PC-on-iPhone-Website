@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <!-- GitHub Pages 项目站只认根目录 404：英文路径下的坏链会在渲染前转交给英文 404 -->
+    <script>
+      (function () {
+        try {
+          var p = location.pathname;
+          if (p.indexOf("/en-GB/") !== -1 && p.indexOf("/en-GB/404") === -1) {
+            location.replace("/PC-on-iPhone-Website/en-GB/404.html?from=" + encodeURIComponent(p + location.search));
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>404 - 页面找不到 | PC on iPhone</title>
     <meta name="description" content="很抱歉，你要查找的网页找不到。搜索 PC on iPhone，或从网站地图找到需要的页面。" />
     <meta name="robots" content="noindex, follow" />
