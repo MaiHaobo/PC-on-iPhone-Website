@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Feedback - PC on iPhone</title>
+    <meta name="description" content="提交您在使用 PC on iPhone 时遇到的questions或建议。" />
+    
+    <meta property="og:title" content="Feedback - PC on iPhone" />
+    <meta property="og:description" content="帮助我们改进 PC on iPhone。" />
+    <meta property="og:type" content="website" />
+    
+    <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml" />
+    
+    <style>
+      .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+      .form-group label { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+      .form-control {
+        width: 100%; padding: 12px 16px; border-radius: 14px; corner-shape: squircle;
+        background: var(--page); border: 1px solid var(--hairline);
+        color: var(--ink); font-family: inherit; font-size: 0.95rem;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .form-control:focus { outline: none; border-color: var(--tint); box-shadow: 0 0 0 3px rgba(47, 122, 224, 0.15); }
+      textarea.form-control { resize: vertical; min-height: 120px; }
+      .form-hint { font-size: 0.8rem; color: var(--ink-faint); margin-top: 4px; }
+      
+      /* 提交状态提示 */
+      #form-status {
+        display: none; padding: 12px; border-radius: 12px; corner-shape: squircle; margin-bottom: 16px; font-size: 0.9rem;
+      }
+      #form-status.success { display: block; background: rgba(70, 214, 168, 0.15); color: #2e8b57; border: 1px solid rgba(70, 214, 168, 0.3); }
+      #form-status.error { display: block; background: rgba(255, 71, 87, 0.15); color: #ff4757; border: 1px solid rgba(255, 71, 87, 0.3); }
+    </style>
+      <link rel="alternate" hreflang="zh-CN" href="https://maihaobo.github.io/PC-on-iPhone-Website/fandback.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://maihaobo.github.io/PC-on-iPhone-Website/en-GB/fandback.html" />
+    <link rel="alternate" hreflang="x-default" href="https://maihaobo.github.io/PC-on-iPhone-Website/fandback.html" />
+  </head>
+  <body>
+      <header class="site-nav-wrap">
+        <nav class="site-nav glass glass--sm" aria-label="主导航">
+          <a class="brand" href="./index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2.5" width="12" height="19" rx="3" />
+                <path d="M10 5h4" />
+              </svg>
+            </span>
+            PC on iPhone
+          </a>
+
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+
+          <div class="nav-links" id="nav-menu">
+            <a href="./index.html">Home</a>
+            <a href="./features.html">Features</a>
+            <a href="./download.html">Download</a>
+            <a href="./install.html">Installation Guide</a>
+            <a href="./guide.html">User Guide</a>
+            <a href="./faq.html">FAQ</a>
+            <a href="./about.html">About</a>
+          </div>
+
+          <a class="nav-cta" href="./download.html">Download PC on iPhone Now</a>
+          <a class="lang-switch" href="../fandback.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中</a>
+        </nav>
+      </header>
+
+
+        <main class="shell">
+          <section class="hero" style="padding-bottom: 20px;">
+            <div class="stack-lg">
+              <span class="eyebrow">
+                <span class="dot" aria-hidden="true" style="background: #f5a623; box-shadow: 0 0 10px #f5a623;"></span>Feedback
+              </span>
+              <h1 class="hero-title" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
+                Run into a problem?<span class="grad">Tell us</span>
+              </h1>
+              <p class="hero-sub" style="max-width: 60ch;">
+                If you experience crashes, lag, or other issues while using PC on iPhone, submit feedback below. Before submitting, please review the <a href="./faq.html" style="color: var(--tint); text-decoration: underline;">FAQ</a>。
+              </p>
+            </div>
+          </section>
+
+          <section class="section" style="padding-top: 20px;">
+            <div class="grid grid-2">
+              
+              <!-- 左侧：直接发送表单 -->
+              <article class="glass" data-reveal>
+                <div class="glass-body stack">
+                  <div class="card-title" style="margin-bottom: 12px;">
+                    <span class="card-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                      </svg>
+                    </span>
+                    <h3>Submit online feedback</h3>
+                  </div>
+                  
+                  <div id="form-status"></div>
+
+                  <form id="feedback-form">
+                    <div class="form-group">
+                      <label for="device">Device model and OS version</label>
+                      <input type="text" id="device" name="设备型号" class="form-control" placeholder="例如：iPhone 13 Pro, iOS 16.5" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="version">PC on iPhone edition used</label>
+                      <select id="version" name="应用版本" class="form-control">
+                        <option value="SE">SE</option>
+                        <option value="Standard">Standard</option>
+                        <option value="HV">HV</option>
+                        <option value="其他">Other / Not sure</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="issue">Problem description</label>
+                      <textarea id="issue" name="Problem description" class="form-control" placeholder="请详细描述您遇到的questions..." required></textarea>
+                      <!-- 防机器人蜜罐字段 -->
+                      <input type="text" name="_honey" style="display:none">
+                      <!-- 关闭验证码，改善体验 -->
+                      <input type="hidden" name="_captcha" value="false">
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn btn--primary" style="width: 100%; margin-top: 8px;">Submit now</button>
+                  </form>
+                </div>
+              </article>
+
+              <!-- 右侧：GitHub Issues 引导 -->
+              <article class="glass" data-reveal>
+                <div class="glass-body stack" style="height: 100%; display: flex; flex-direction: column;">
+                  <div class="card-title" style="margin-bottom: 12px;">
+                    <span class="card-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                      </svg>
+                    </span>
+                    <h3>Submit via GitHub (recommended)</h3>
+                  </div>
+                  
+                  <p style="flex-grow: 1;">
+                    If the form on the left fails and you have a GitHub account, open an Issue in the repository instead. This keeps all error logs and discussion intact for others to reference.
+                  </p>
+                  
+                  <div style="background: var(--lift); padding: 16px; border-radius: 16px; corner-shape: squircle; margin-bottom: 24px; border: 1px solid var(--hairline);">
+                    <p style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Before opening an Issue:</strong></p>
+                    <ul style="list-style: none; padding: 0; margin: 0; color: var(--ink-soft); font-size: 0.85rem; display: grid; gap: 6px;">
+                      <li>• Search for an existing issue</li>
+                      <li>• Include your device model and OS version</li>
+                      <li>• Attach console error logs</li>
+                    </ul>
+                  </div>
+
+                  <a class="btn btn--primary" href="https://github.com/MaiHaobo/PC-on-iPhone/issues/new" target="_blank" rel="noopener" style="width: 100%; display: flex; gap: 8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                    Open an Issue on GitHub
+                  </a>
+                </div>
+              </article>
+
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer shell">
+          <div class="glass glass--md">
+            <div class="footer-inner" style="justify-content: center; text-align: center; flex-direction: column; gap: 12px;">
+              <div class="footer-brand" style="margin: 0 auto; justify-items: center; display: grid;">
+                <a class="brand" href="./index.html">
+                  <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="6" y="2.5" width="12" height="19" rx="3" />
+                      <path d="M10 5h4" />
+                    </svg>
+                  </span>
+                  PC on iPhone
+                </a>
+                <p>PC on iPhone / Feedback</p>
+              
+              <a class="lang-switch lang-switch--footer" href="../fandback.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">简体中文 Chinese</a></div>
+            </div>
+          </div>
+        </footer>
+
+    <script type="module" src="../src/main.js"></script>
+
+    <script>
+      const form = document.getElementById('feedback-form');
+      const btn = document.getElementById('submit-btn');
+      const status = document.getElementById('form-status');
+      
+      // 💡 将你的邮箱加密并拆分，防止爬虫直接抓取源码获取邮箱
+      const u = "3602246802";
+      const d = "qq.com";
+      // FormSubmit 提供的 AJAX 无刷新接口
+      const apiUrl = `https://formsubmit.co/ajax/${u}@${d}`;
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // 更改按钮状态
+        const originalText = btn.textContent;
+        btn.textContent = "正在发送...";
+        btn.style.opacity = "0.7";
+        btn.disabled = true;
+        status.className = "";
+        
+        const formData = new FormData(form);
+
+        try {
+          // 使用 fetch 进行无刷新提交
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            body: formData,
+            headers: {
+              'Accept': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            status.className = "success";
+            status.textContent = "提交成功！作者已收到您的反馈，感谢！";
+            form.reset(); // 清空表单
+          } else {
+            status.className = "error";
+            status.textContent = "发送失败，请检查网络，或使用右侧的 GitHub 渠道。";
+          }
+        } catch (error) {
+          status.className = "error";
+          status.textContent = "网络异常，无法连接到服务器。";
+        } finally {
+          // 恢复按钮状态
+          btn.textContent = originalText;
+          btn.style.opacity = "1";
+          btn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

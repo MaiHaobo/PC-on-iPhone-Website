@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Installation Guide - PC on iPhone</title>
+    <meta name="description" content="PC on iPhone 详细安装、签名与 JIT 配置指南。" />
+    
+    <meta property="og:title" content="Installation Guide - PC on iPhone" />
+    <meta property="og:description" content="一步步教你如何将电脑装进 iPhone。" />
+    <meta property="og:type" content="website" />
+    
+    <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml" />
+      <link rel="alternate" hreflang="zh-CN" href="https://maihaobo.github.io/PC-on-iPhone-Website/install.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://maihaobo.github.io/PC-on-iPhone-Website/en-GB/install.html" />
+    <link rel="alternate" hreflang="x-default" href="https://maihaobo.github.io/PC-on-iPhone-Website/install.html" />
+  </head>
+  <body>
+      <header class="site-nav-wrap">
+        <nav class="site-nav glass glass--sm" aria-label="主导航">
+          <a class="brand" href="./index.html">
+            <!-- 新图标 -->
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="16" y="16" width="68" height="68" rx="18" stroke="#ffffff" stroke-width="6" />
+                <rect x="28" y="28" width="44" height="44" rx="12" stroke="#ffffff" stroke-width="6" />
+                <rect x="40" y="40" width="20" height="20" rx="6" stroke="#ffffff" stroke-width="6" />
+                <circle cx="50" cy="50" r="5" fill="#ffffff" />
+              </svg>
+            </span>
+            PC on iPhone
+          </a>
+
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+
+          <div class="nav-links" id="nav-menu">
+            <a href="./index.html">Home</a>
+            <a href="./features.html">Features</a>
+            <a href="./download.html">Download</a>
+            <a href="./install.html" aria-current="page">Installation Guide</a>
+            <a href="./guide.html">User Guide</a>
+            <a href="./faq.html">FAQ</a>
+            <a href="./about.html">About</a>
+          </div>
+
+          <a class="nav-cta" href="./download.html">Download PC on iPhone Now</a>
+          <a class="lang-switch" href="../install.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中</a>
+        </nav>
+      </header>
+
+
+        <main class="shell">
+          <!-- ================= HEADER ================= -->
+          <section class="hero" style="padding-bottom: 20px;">
+            <div class="stack-lg">
+              <span class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>Detailed Installation Guide
+              </span>
+              <h1 class="hero-title" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
+                Start your <span class="grad">virtual machine journey</span>
+              </h1>
+              <p class="hero-sub" style="max-width: 60ch;">
+                Because of iOS security restrictions, installing a full-featured emulator requires signing and JIT configuration. Follow the detailed guide below step by step, and check the FAQ if you run into any problems.
+              </p>
+            </div>
+          </section>
+
+          <!-- ================= STEPS ================= -->
+          <section class="section" style="padding-top: 20px;">
+            <div class="grid grid-2 steps">
+              
+              <!-- Step 1 -->
+              <div class="glass glass--md step" data-reveal>
+                <div>
+                  <h3>Get the installer</h3>
+                  <p class="step-desc">Head to our GitHub Releases page and download the version that matches your device (whether JIT is available, HV support, etc.) — the <code>.ipa</code> installer.</p>
+                  <a href="./download.html" style="display: inline-flex; align-items: center; gap: 4px; margin-top: 12px; color: var(--tint); font-size: 0.9rem; font-weight: 500;">
+                    Go to download page <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="glass glass--md step" data-reveal>
+                <div>
+                  <h3>Sign with a tool</h3>
+                  <p class="step-desc"> iOS does not allow installing unsigned IPAs directly. You'll need a third-party tool:</p>
+                  <ul style="list-style: none; padding: 0; margin: 10px 0 0 0; color: var(--ink-soft); font-size: 0.95rem; display: grid; gap: 8px;">
+                    <li>• <strong>TrollStore</strong>: If your iOS is supported (such as iOS 14–16.6.1), you can tap the IPA file to install directly — permanent and no signing required.</li>
+                    <li>• <strong>AltStore / SideStore</strong>: Requires signing with your Apple ID via a computer or WireGuard; needs re-signing every 7 days.</li>
+                    <li>• <strong>Certificate signing</strong>: If you have an enterprise certificate, use tools such as EasySign or AllSign to import and install directly.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="glass glass--md step" data-reveal>
+                <div>
+                  <h3>Trust the developer certificate</h3>
+                  <p class="step-desc">
+                    After installation, the first launch usually shows an "Untrusted Developer" prompt.<br><br>
+                    On your device, go to:<br>
+                    <strong>Settings &gt; General &gt; VPN &amp; Device Management</strong><br>
+                    Under "Enterprise App" or "Developer App", find the matching certificate and tap<strong>"Trust"</strong>, then return to the Home Screen to open the app.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="glass glass--md step" data-reveal>
+                <div>
+                  <h3>Configure JIT and run</h3>
+                  <p class="step-desc">
+                    <strong>SE edition</strong>: Just open it and you're ready to go.<br>
+                    <strong>Standard / HV edition</strong>: For emulator performance, JIT must be enabled. Use StikDebug or SideStore on a computer, or a shortcut on your device to launch with JIT. If it stays on a black screen at boot, JIT was most likely not enabled successfully.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <hr class="divider" />
+
+          <!-- ================= WARNING / TIPS ================= -->
+          <section class="section" data-reveal>
+            <div class="glass">
+              <div class="glass-body cta-body" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; border-left: 4px solid var(--tint);">
+                <span class="eyebrow" style="color: var(--tint);">Advanced tips</span>
+                <h2 class="cta-title" style="font-size: 1.5rem;">About JIT and lag</h2>
+                <p class="cta-desc" style="margin-bottom: 8px;">
+                  Due to iOS memory and CPU limits, without JIT the QEMU emulator performs poorly and may not even boot Windows. After installation, be sure to read the JIT setup guide provided by your signing tool carefully.
+                </p>
+                
+                <div class="hero-actions" style="margin-top: 10px;">
+                  <a class="btn btn--primary" href="./guide.html">Next: User Guide</a>
+                  <a class="btn btn--ghost" href="./faq.html">Having trouble? Check the FAQ</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer shell">
+          <div class="glass glass--md">
+            <!-- 统一居中，修复了闭合标签 -->
+            <div class="footer-inner" style="justify-content: center; text-align: center; flex-direction: column; gap: 12px;">
+              <div class="footer-brand" style="margin: 0 auto; justify-items: center; display: grid;">
+                <a class="brand" href="./index.html">
+                  <!-- 新图标 -->
+                  <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="16" y="16" width="68" height="68" rx="18" stroke="#ffffff" stroke-width="6" />
+                      <rect x="28" y="28" width="44" height="44" rx="12" stroke="#ffffff" stroke-width="6" />
+                      <rect x="40" y="40" width="20" height="20" rx="6" stroke="#ffffff" stroke-width="6" />
+                      <circle cx="50" cy="50" r="5" fill="#ffffff" />
+                    </svg>
+                  </span>
+                  PC on iPhone
+                </a>
+              </div>
+              
+              <p class="footer-legal" style="margin: 0;">
+                © <span data-year>2026</span> PC on iPhone. All rights reserved.
+              </p>
+            </div>
+          </div>
+        
+              <a class="lang-switch lang-switch--footer" href="../install.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">简体中文 Chinese</a>
+        </footer>
+
+    <script type="module" src="../src/main.js"></script>
+  </body>
+</html>

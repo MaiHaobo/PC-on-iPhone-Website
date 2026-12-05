@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>User Guide - PC on iPhone</title>
+    <meta name="description" content="PC on iPhone virtual machine创建与User Guide。" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="使用教程 - PC on iPhone" />
+    <meta property="og:description" content="教你如何使用 PC on iPhone 运行系统。" />
+    <meta property="og:type" content="website" />
+    
+    <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml" />
+      <link rel="alternate" hreflang="zh-CN" href="https://maihaobo.github.io/PC-on-iPhone-Website/guide.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://maihaobo.github.io/PC-on-iPhone-Website/en-GB/guide.html" />
+    <link rel="alternate" hreflang="x-default" href="https://maihaobo.github.io/PC-on-iPhone-Website/guide.html" />
+  </head>
+  <body>
+      <header class="site-nav-wrap">
+        <nav class="site-nav glass glass--sm" aria-label="主导航">
+          <a class="brand" href="./index.html">
+            <!-- 新图标 -->
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="16" y="16" width="68" height="68" rx="18" stroke="#ffffff" stroke-width="6" />
+                <rect x="28" y="28" width="44" height="44" rx="12" stroke="#ffffff" stroke-width="6" />
+                <rect x="40" y="40" width="20" height="20" rx="6" stroke="#ffffff" stroke-width="6" />
+                <circle cx="50" cy="50" r="5" fill="#ffffff" />
+              </svg>
+            </span>
+            PC on iPhone
+          </a>
+
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+
+          <div class="nav-links" id="nav-menu">
+            <a href="./index.html">Home</a>
+            <a href="./features.html">Features</a>
+            <a href="./download.html">Download</a>
+            <a href="./install.html">Installation Guide</a>
+            <a href="./guide.html" aria-current="page">User Guide</a>
+            <a href="./faq.html">FAQ</a>
+            <a href="./about.html">About</a>
+          </div>
+
+          <a class="nav-cta" href="./download.html">Download PC on iPhone Now</a>
+          <a class="lang-switch" href="../guide.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中</a>
+        </nav>
+      </header>
+
+
+        <main class="shell">
+          <!-- ================= HEADER ================= -->
+          <section class="hero" style="padding-bottom: 20px;">
+            <div class="stack-lg">
+              <span class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>User Guide
+              </span>
+              <h1 class="hero-title" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
+                Start your first <span class="grad">virtual machine</span>
+              </h1>
+              <p class="hero-sub" style="max-width: 60ch;">
+                Once the app is installed, you need to create a virtual machine and load a system image. Because the environment is iPhone / iPad, touch controls work a little differently — follow the guide below.
+              </p>
+            </div>
+          </section>
+
+          <!-- ================= GRID FEATURES ================= -->
+          <section class="section" style="padding-top: 20px;">
+            <div class="grid grid-2">
+              
+              <!-- 1. 创建virtual machine -->
+              <article class="glass" data-reveal>
+                <div class="glass-body stack">
+                  <div class="card-title">
+                    <span class="card-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                      </svg>
+                    </span>
+                    <h3>1. Create a virtual machine</h3>
+                  </div>
+                  <p>Open the app and tap "New" in the bottom tab bar. Allocate memory (RAM) and CPU cores to the virtual machine.</p>
+                  <p>For the Standard and HV editions, use at least 2GB of RAM and set 2–4 CPU cores for smooth performance.</p>
+                  <!-- 💡 修正了错别字：把 S1 改成了 SE -->
+                  <p>For the SE edition, keep RAM at or below 2GB and set 1 CPU core to avoid excessive memory use.</p>
+                </div>
+              </article>
+
+              <!-- 2. 挂载镜像 -->
+              <article class="glass" data-reveal>
+                <div class="glass-body stack">
+                  <div class="card-title">
+                    <span class="card-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                      </svg>
+                    </span>
+                    <h3>2. Mount a system image</h3>
+                  </div>
+                  <p>In the new-VM screen or VM settings, find "Boot ISO image" or "CD/DVD", tap "Browse", and select the system image you downloaded earlier (such as a Windows .iso or Linux .img file).</p>
+                </div>
+              </article>
+
+              <!-- 3. 鼠标与键盘操作 -->
+              <article class="glass" data-reveal>
+                <div class="glass-body stack">
+                  <div class="card-title">
+                    <span class="card-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                      </svg>
+                    </span>
+                    <h3>3. Keyboard and mouse</h3>
+                  </div>
+                  <!-- 💡 修复了原先缺失 </p> 闭合标签的questions -->
+                  <p><strong>Touch controls</strong>: One-finger drag moves the pointer, a tap is a left click, and a two-finger tap is a right click. You can also adjust trackpad behaviour or connect a physical mouse in Preferences.</p>
+                </div>
+              </article>
+
+              <!-- 4. 触发 JIT 与启动 -->
+              <article class="glass" data-reveal>
+                <div class="glass-body stack">
+                  <div class="card-title">
+                    <span class="card-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 3l14 9-14 9V3z"></path>
+                      </svg>
+                    </span>
+                    <h3>4. Boot and JIT acceleration</h3>
+                  </div>
+                  <p>Tap the "Play" button on screen to start. If you're using the Standard/HV edition, inject JIT with a tool such as StikDebug. If you're stuck on a black boot screen, check whether JIT was enabled successfully.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <hr class="divider" />
+
+          <!-- ================= TIPS ================= -->
+          <section class="section" data-reveal>
+            <div class="glass">
+              <div class="glass-body cta-body" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; border-left: 4px solid #f5a623;">
+                <span class="eyebrow" style="color: #f5a623;">Performance tips</span>
+                <h2 class="cta-title" style="font-size: 1.5rem;">How to make the virtual machine run faster?</h2>
+                <ul style="list-style: none; padding: 0; margin: 0; color: var(--ink-soft); font-size: 0.95rem; display: grid; gap: 10px;">
+                  <li>• Turn off Low Power Mode on iPhone — it severely limits CPU performance.</li>
+                  <li>• Try enabling "multi-threaded acceleration" (TCG Multi-threading) in the app settings.</li>
+                  <li>• Use lightweight systems (such as TinyCore Linux or Windows XP for testing); Windows 10/11 may be very slow.</li>
+                  <li>• Keep your device charged and mind heat dissipation when using it while charging.</li>
+                </ul>
+                <a class="btn btn--ghost" href="./faq.html" style="margin-top: 10px;">Having trouble? Go to FAQ → </a>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer shell">
+          <div class="glass glass--md">
+            <!-- 统一修改为极简居中页脚 -->
+            <div class="footer-inner" style="justify-content: center; text-align: center; flex-direction: column; gap: 12px;">
+              <div class="footer-brand" style="margin: 0 auto; justify-items: center; display: grid;">
+                <a class="brand" href="./index.html">
+                  <!-- 新图标 -->
+                  <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="16" y="16" width="68" height="68" rx="18" stroke="#ffffff" stroke-width="6" />
+                      <rect x="28" y="28" width="44" height="44" rx="12" stroke="#ffffff" stroke-width="6" />
+                      <rect x="40" y="40" width="20" height="20" rx="6" stroke="#ffffff" stroke-width="6" />
+                      <circle cx="50" cy="50" r="5" fill="#ffffff" />
+                    </svg>
+                  </span>
+                  PC on iPhone
+                </a>
+              </div>
+              
+              <p class="footer-legal" style="margin: 0;">
+                © <span data-year>2026</span> PC on iPhone. All rights reserved.
+              </p>
+            </div>
+          </div>
+        
+              <a class="lang-switch lang-switch--footer" href="../guide.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">简体中文 Chinese</a>
+        </footer>
+
+    <script type="module" src="../src/main.js"></script>
+  </body>
+</html>

@@ -33,15 +33,17 @@ function initMobileNav() {
   });
 }
 
-/* 全站自动注入“系统画廊”导航链接 */
+/* 全站自动注入“系统画廊”导航链接（随页面语言切换文案） */
 function injectGalleryLink() {
   const navLinks = document.querySelector(".nav-links");
   if (!navLinks) return;
   if (navLinks.querySelector('a[href*="gallery.html"]')) return;
 
+  const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
   const galleryLink = document.createElement("a");
   galleryLink.href = "./gallery.html";
-  galleryLink.textContent = "系统画廊";
+  galleryLink.textContent = isEnglish ? "System Gallery" : "系统画廊";
+  if (isEnglish) galleryLink.setAttribute("lang", "en");
 
   if (window.location.pathname.includes("gallery.html")) {
     galleryLink.setAttribute("aria-current", "page");
