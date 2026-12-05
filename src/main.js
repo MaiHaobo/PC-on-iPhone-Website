@@ -1,4 +1,5 @@
 import './styles.css';
+import { initI18n } from './i18n.js';
 
 /* ============================================================
    PC on iPhone — site behaviour
@@ -157,3 +158,5 @@ injectCopyright();
 stampCurrentYear();
 initReveal();
 initNavShadow();
+// 多语言最后初始化：确保动态注入的导航/页脚文案也一并翻译
+initI18n();
