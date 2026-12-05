@@ -27,6 +27,7 @@ export default defineConfig({
         gallery: resolve(__dirname, "gallery.html"),
         "gallery-en-GB": resolve(__dirname, "en-GB/gallery.html"),
         about: resolve(__dirname, "about.html"),
+        "about-en-GB": resolve(__dirname, "en-GB/about.html"),
         experience: resolve(__dirname, "experience.html"),
       },
     },
