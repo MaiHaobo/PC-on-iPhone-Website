@@ -156,7 +156,15 @@ function initNavShadow() {
    every page's HTML (reliable on GitHub Pages). Here we only apply the material
    to the site's glass surfaces once the DOM is ready. */
 function initLiquidGlass() {
-  if (!window.liquidGlass || window.__lgApplied) return;
+  if (window.__lgApplied) return;
+  if (!window.liquidGlass) {
+    // The static script may not be ready yet; poll briefly instead of relying
+    // on load-event timing (which varies with Vite module execution order).
+    if ((window.__lgTries = (window.__lgTries || 0) + 1) < 40) {
+      setTimeout(initLiquidGlass, 100);
+    }
+    return;
+  }
   window.__lgApplied = true;
   window.liquidGlass.init({
     selectors: [".glass", ".glass--sm", ".glass--md", ".site-nav", "#search-box", ".search-box"]
@@ -171,6 +179,5 @@ initReveal();
 initNavShadow();
 // 多语言最后初始化：确保动态注入的导航/页脚文案也一并翻译
 initI18n();
-// 液态玻璃高光最后接入：等 DOM 与动态内容都就绪
-if (document.readyState === "complete") initLiquidGlass();
-else window.addEventListener("load", initLiquidGlass);
+// 液态玻璃高光最后接入：轮询等待静态脚本就绪后立即初始化
+initLiquidGlass();
