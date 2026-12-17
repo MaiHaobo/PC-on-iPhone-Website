@@ -152,6 +152,37 @@ function initNavShadow() {
   );
 }
 
+/* Apple Liquid Glass — load the framework-free rim-light module and apply it
+   to the site's existing glass surfaces. Injected at runtime so every page
+   shares one implementation; independent 404/siri-wave pages load it directly. */
+function initLiquidGlass() {
+  if (window.__lgLoading) return;
+  window.__lgLoading = true;
+  var base = "/PC-on-iPhone-Website/";
+  var css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = base + "liquid-glass.css";
+  document.head.appendChild(css);
+
+  var script = document.createElement("script");
+  script.src = base + "liquid-glass.js";
+  script.onload = function () {
+    if (window.liquidGlass) {
+      window.liquidGlass.init({
+        selectors: [
+          ".glass",
+          ".glass--sm",
+          ".glass--md",
+          ".site-nav",
+          "#search-box",
+          ".search-box"
+        ]
+      });
+    }
+  };
+  document.body.appendChild(script);
+}
+
 initMobileNav();
 injectGalleryLink();
 injectCopyright();
@@ -160,3 +191,5 @@ initReveal();
 initNavShadow();
 // 多语言最后初始化：确保动态注入的导航/页脚文案也一并翻译
 initI18n();
+// 液态玻璃高光最后接入：等 DOM 与动态内容都就绪
+initLiquidGlass();

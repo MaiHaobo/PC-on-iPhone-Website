@@ -1,0 +1,123 @@
+/*!
+ * liquid-glass.css — companion to liquid-glass.js.
+ * Applies glisse's Apple Liquid Glass material to any [data-liquid-glass]
+ * element. The JS paints --lg-rim (the lit, bent edge); this file supplies the
+ * glass body: layered backdrop-filter, tint, drop shadow and squircle shape.
+ *
+ * Specificity is deliberately (0,2,0) via a doubled attribute selector so it
+ * wins over host projects' single-class rules (.glass, .glass-card, .site-nav)
+ * regardless of stylesheet order, while still allowing per-element overrides.
+ */
+
+[data-liquid-glass][data-liquid-glass] {
+  /* glisse material tokens (light page) */
+  --lg-glass: rgb(255 255 255 / 0.62);
+  --lg-glass-active: rgb(236 236 240 / 0.85);
+  --lg-edge: rgb(0 0 0 / 0.08);
+  --lg-drop: rgb(0 0 0 / 0.08);
+  --lg-blur: 20px;
+  --lg-saturate: 1.8;
+  --lg-gain: 1.03;
+  --lg-corner-shape: squircle;
+
+  isolation: isolate;
+  background-color: var(--lg-glass) !important;
+  /* The JS-painted lit rim, laid over the glass; cached per shape. */
+  background-image: var(--lg-rim, none) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) brightness(var(--lg-gain)) saturate(var(--lg-saturate)) !important;
+  backdrop-filter: blur(var(--lg-blur)) brightness(var(--lg-gain)) saturate(var(--lg-saturate)) !important;
+  box-shadow:
+    inset 0 0 0 0.5px var(--lg-edge),
+    0 10px 30px -18px var(--lg-drop),
+    0 1px 3px var(--lg-drop) !important;
+  /* Do NOT force corner-shape here: host projects already set squircle on
+     their finite-radius cards, and forcing squircle on pill elements
+     (border-radius: 999px) makes Chromium render them as oversized blobs. */
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+/* Dark page: Apple's measured dark glass tune. */
+@media (prefers-color-scheme: dark) {
+  [data-liquid-glass][data-liquid-glass]:not([data-theme="light"]) {
+    --lg-glass: rgb(40 40 40 / 0.62);
+    --lg-glass-active: rgb(70 70 70 / 0.62);
+    --lg-edge: rgb(255 255 255 / 0.08);
+    --lg-drop: rgb(0 0 0 / 0.55);
+    --lg-gain: 1.1;
+  }
+}
+[data-theme="dark"] [data-liquid-glass][data-liquid-glass] {
+  --lg-glass: rgb(40 40 40 / 0.62);
+  --lg-glass-active: rgb(70 70 70 / 0.62);
+  --lg-edge: rgb(255 255 255 / 0.08);
+  --lg-drop: rgb(0 0 0 / 0.55);
+  --lg-gain: 1.1;
+}
+
+/* Interactive glass: pointer-following sheen (--lg-x/--lg-y from JS) and
+   a soft press response. Only on controls. */
+[data-liquid-glass][data-lg-interactive] {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-liquid-glass][data-lg-interactive]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    circle 180px at var(--lg-x, 50%) var(--lg-y, 50%),
+    rgb(255 255 255 / 0.22),
+    rgb(255 255 255 / 0.07) 55%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 220ms ease-in-out;
+}
+[data-liquid-glass][data-lg-interactive]:hover::before { opacity: 0.55; }
+[data-liquid-glass][data-lg-interactive][data-lg-pressed]::before { opacity: 1; }
+[data-liquid-glass][data-lg-interactive][data-lg-pressed] {
+  background-color: var(--lg-glass-active) !important;
+}
+
+/* The "clear" variant: almost no frost, for over imagery. */
+[data-liquid-glass][data-lg-clear] {
+  --lg-glass: rgb(255 255 255 / 0.14);
+  --lg-blur: 0.5px;
+}
+@media (prefers-color-scheme: dark) {
+  [data-liquid-glass][data-lg-clear]:not([data-theme="light"]) { --lg-glass: rgb(255 255 255 / 0.12); }
+}
+
+/* Accessibility: honour Apple HIG liquid-glass checklist #5. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-liquid-glass][data-liquid-glass] {
+    background: rgb(255 255 255 / 0.97) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
+  [data-liquid-glass][data-liquid-glass] { background: rgb(22 24 30 / 0.97) !important; }
+}
+@media (prefers-contrast: more) {
+  [data-liquid-glass][data-liquid-glass] {
+    background: rgb(255 255 255 / 0.96) !important;
+    box-shadow: inset 0 0 0 2px currentColor !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  [data-liquid-glass][data-liquid-glass] { background: rgb(12 14 20 / 0.96) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-liquid-glass][data-liquid-glass] { transition: none !important; }
+}
