@@ -435,77 +435,32 @@
     "use strict";
     var DONE = "data-lg-refract";
     var MARK = "data-liquid-glass";
-    var TEXTURE = [
-      "radial-gradient(72% 120% at 8% -12%, rgba(140,166,255,.15), transparent 66%)",
-      "radial-gradient(72% 120% at 92% 112%, rgba(156,200,255,.12), transparent 66%)",
-      "repeating-linear-gradient(90deg, rgba(96,116,170,.13) 0 1px, transparent 1px 24px)",
-      "repeating-linear-gradient(0deg, rgba(96,116,170,.10) 0 1px, transparent 1px 24px)",
-      "linear-gradient(180deg, #f9fbff, #eef2fc)"
-    ].join(", ");
-    function darkTexture() {
-      return [
-        "radial-gradient(72% 120% at 8% -12%, rgba(120,150,255,.14), transparent 66%)",
-        "radial-gradient(72% 120% at 92% 112%, rgba(140,190,255,.10), transparent 66%)",
-        "repeating-linear-gradient(90deg, rgba(150,170,220,.14) 0 1px, transparent 1px 24px)",
-        "repeating-linear-gradient(0deg, rgba(150,170,220,.11) 0 1px, transparent 1px 24px)",
-        "linear-gradient(180deg, #1d2130, #141722)"
-      ].join(", ");
-    }
-    function isDark(el) {
-      if (el && el.hasAttribute("data-lg-dark")) return true;
-      if (document.documentElement.getAttribute("data-theme") === "dark") return true;
-      if (document.documentElement.getAttribute("data-theme") === "light") return false;
-      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    }
-    function softTexture(dark) {
-      return dark ? "radial-gradient(72% 120% at 8% -12%, rgba(120,150,255,.09), transparent 70%),radial-gradient(72% 120% at 92% 112%, rgba(140,190,255,.07), transparent 70%),linear-gradient(180deg, #1d2130, #141722)" : "radial-gradient(72% 120% at 8% -12%, rgba(140,166,255,.12), transparent 70%),radial-gradient(72% 120% at 92% 112%, rgba(156,200,255,.10), transparent 70%),linear-gradient(180deg, #f9fbff, #eef2fc)";
-    }
     function enhance(el) {
       if (el.hasAttribute(DONE) || el.__lgRefract) return;
       el.__lgRefract = true;
+      if (!el.hasAttribute(MARK)) el.setAttribute(MARK, "");
       var cs = getComputedStyle(el);
-      var radius = parseFloat(cs.borderTopLeftRadius) || 24;
-      if (cs.position === "static") el.style.position = "relative";
-      if (cs.overflow === "visible") el.style.overflow = "hidden";
-      var rect = el.getBoundingClientRect();
-      var isLarge = rect.width * rect.height > 9e4;
-      var dark = isDark(el);
-      var tex = el.hasAttribute("data-lg-clear") ? softTexture(dark) : isLarge ? softTexture(dark) : dark ? darkTexture() : TEXTURE;
-      var bd = document.createElement("div");
-      bd.className = "lg-refract-backdrop";
-      bd.setAttribute("aria-hidden", "true");
-      bd.style.cssText = "position:absolute;inset:0;z-index:0;pointer-events:none;background:" + tex + ";background-size:100% 100%;";
-      el.insertBefore(bd, el.firstChild);
-      var tint = document.createElement("div");
-      tint.className = "lg-refract-tint";
-      tint.setAttribute("aria-hidden", "true");
-      tint.style.cssText = "position:absolute;inset:0;z-index:1;pointer-events:none;background:" + (isDark(el) ? "rgba(30,34,48,.20)" : "rgba(255,255,255,.16)") + ";";
-      el.appendChild(tint);
-      Array.prototype.forEach.call(el.children, function(c) {
-        if (c === bd || c === tint) return;
-        var p = getComputedStyle(c).position;
-        if (p === "static" || p === "") {
-          c.style.position = "relative";
-          c.style.zIndex = "2";
-        }
-      });
+      var radius = parseFloat(cs.borderTopLeftRadius) || 22;
+      var strong = el.hasAttribute("data-lg-refract-strong");
       el.setAttribute(DONE, "");
       try {
-        var glass = createGlass(bd, {
+        var glass = createGlass(el, {
+          mode: "backdrop",
+          // refract the real backdrop (Chromium); blur fallback elsewhere
           fit: true,
           radius,
-          refraction: el.hasAttribute("data-lg-refract-strong") ? 18 : 12,
-          bezel: el.hasAttribute("data-lg-rod") ? 1 : 0.62,
-          curvature: el.hasAttribute("data-lg-rod") ? 2.5 : 4,
-          chroma: 0.05,
-          blur: 0.5,
-          specular: 0.45,
-          fallback: "blur(14px) saturate(1.7)"
+          refraction: strong ? 16 : 11,
+          bezel: 0.62,
+          curvature: 4,
+          chroma: 0.06,
+          blur: 3,
+          specular: 0.4,
+          fallback: "blur(18px) saturate(1.6) brightness(1.02)"
         });
         el.__lgGlass = glass;
       } catch (e) {
         try {
-          console.warn("[liquid-glass] refraction skipped:", e && e.message);
+          console.warn("[liquid-glass] backdrop refraction skipped:", e && e.message);
         } catch (_) {
         }
       }

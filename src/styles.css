@@ -85,9 +85,9 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(38vmax 30vmax at 16% 4%, rgba(76, 141, 255, 0.14), transparent 62%),
-    radial-gradient(32vmax 26vmax at 86% 10%, rgba(154, 107, 255, 0.12), transparent 64%),
-    radial-gradient(36vmax 30vmax at 64% 96%, rgba(24, 214, 190, 0.09), transparent 66%);
+    radial-gradient(38vmax 30vmax at 16% 4%, rgba(76, 141, 255, 0.38), transparent 62%),
+    radial-gradient(32vmax 26vmax at 86% 10%, rgba(154, 107, 255, 0.32), transparent 64%),
+    radial-gradient(36vmax 30vmax at 64% 96%, rgba(24, 214, 190, 0.26), transparent 66%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -190,37 +190,29 @@ main {
 .grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 
 /* ============================================================
-   Glass surfaces — 纯 CSS 毛玻璃
+   Glass surfaces — 材质完全交给液态玻璃层（liquid-glass.css + JS）
+   这里只保留几何/结构：圆角、投影、裁剪。背景保持透明，让玻璃
+   透出背后真实内容；不再叠加旧的 CSS 毛玻璃（不透明底色 + blur）。
    ============================================================ */
 
 .glass {
   position: relative;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  /* 透明：真实背景由液态玻璃层的 backdrop-filter 处理。极淡底色仅为
+     JS 未加载时的降级，正常加载后会被液态玻璃层覆盖。 */
+  background: rgba(255, 255, 255, 0.08);
   box-shadow:
     0 18px 44px -20px rgba(30, 45, 90, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
     inset 0 0 0 1px var(--hairline);
   overflow: hidden;
 }
 
-/* 不支持 backdrop-filter 时用更实的底色兜底 */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: rgba(255, 255, 255, 0.94); }
-}
-
 @media (prefers-color-scheme: dark) {
   .glass {
-    background: rgba(26, 28, 34, 0.66);
+    background: rgba(26, 28, 34, 0.12);
     box-shadow:
       0 18px 44px -20px rgba(0, 0, 0, 0.75),
-      inset 0 1px 0 rgba(255, 255, 255, 0.09),
       inset 0 0 0 1px var(--hairline);
-  }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass { background: rgba(24, 26, 31, 0.94); }
   }
 }
 
@@ -233,17 +225,18 @@ main {
   padding: clamp(26px, 4vw, 34px);
 }
 
-/* Sheen along the top edge */
+/* Sheen along the top edge — 液态玻璃层自带亮边，旧的纯 CSS sheen 停用。
+   JS 未加载时的降级场景才显示一条极淡高光。 */
 .glass::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 34%);
-  mix-blend-mode: screen;
-  opacity: 0.5;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 34%);
+  opacity: 0.35;
 }
+[data-liquid-glass]::after { display: none; }
 
 /* ============================================================
    Navigation

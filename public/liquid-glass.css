@@ -1,60 +1,56 @@
 /*!
- * liquid-glass.css — companion to liquid-glass.js (cross-browser refraction).
+ * liquid-glass.css — companion to liquid-glass.js (real-backdrop refraction).
  *
- * The JS injects an internal, page-registered backdrop copy into each glass
- * surface and refracts it with an SVG feDisplacementMap via plain CSS `filter`
- * (works in Chromium, WebKit/Safari/iOS and Gecko). This file supplies the
- * supporting material: a translucent tint, a frosted fallback, edge outline
- * and shadow. The refraction itself needs no CSS filter here — the engine adds
- * it to the injected .lg-refract-backdrop layer.
+ * The glass is transparent: the REAL page content behind it shows through and
+ * is bent by an SVG displacement filter that liquid-glass.js attaches to
+ * `backdrop-filter` (Chromium). Where `backdrop-filter: url()` is unsupported
+ * (WebKit/iOS), the engine falls back to a plain blur of that same real
+ * content. This file supplies only the material cues: a faint tint, a lit rim,
+ * a soft edge and shadow. There is NO painted backdrop and NO grid — the
+ * backdrop is always whatever is actually behind the element.
  *
  * Selectors use a doubled attribute (0,2,0) to win over host projects'
  * single-class rules (.glass, .glass-card, .site-nav) regardless of order.
  */
 
 [data-liquid-glass][data-liquid-glass] {
-  --lg-glass: rgb(255 255 255 / 0.52);
-  --lg-glass-active: rgb(236 236 240 / 0.8);
-  --lg-edge: rgb(255 255 255 / 0.55);
+  --lg-glass: rgb(255 255 255 / 0.12);
+  --lg-glass-active: rgb(255 255 255 / 0.24);
+  --lg-edge: rgb(255 255 255 / 0.75);
   --lg-drop: rgb(20 30 60 / 0.16);
 
   isolation: isolate;
-  /* Frost fallback — reused on engines/contexts where the lens can't run and
-     visible through the parts of the glass the tint doesn't cover. */
+  /* Faint tint only — it must stay translucent so the real backdrop shows. */
   background-color: var(--lg-glass) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.7) brightness(1.02) !important;
-  backdrop-filter: blur(18px) saturate(1.7) brightness(1.02) !important;
+  /* Backdrop-filter is controlled by liquid-glass.js: it sets an inline
+     `backdrop-filter: url(#lens)` for real geometric refraction on Chromium,
+     or a plain blur of the REAL content on WebKit. Do NOT mark !important —
+     that would pin the blur and block the engine's refraction filter. These
+     rules are only the no-JS fallback. */
+  -webkit-backdrop-filter: blur(18px) saturate(1.7) brightness(1.02);
+  backdrop-filter: blur(18px) saturate(1.7) brightness(1.02);
   box-shadow:
     inset 0 1px 0 0 var(--lg-edge),
-    inset 0 0 0 0.5px rgb(0 0 0 / 0.06),
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.05),
     0 10px 30px -18px var(--lg-drop) !important;
   /* Do NOT force corner-shape: host projects already set squircle on finite-
      radius cards; forcing it on pill (999px) elements makes Chromium blob them. */
   transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 
-/* The injected, refracted backdrop copy must fill the element, under content. */
-.lg-refract-backdrop,
-.lg-refract-tint {
-  border-radius: inherit;
-  -webkit-mask-image: -webkit-radial-gradient(white, black); /* clip filter bleed */
-}
-[data-liquid-glass] > .lg-refract-backdrop { z-index: 0; }
-[data-liquid-glass] > .lg-refract-tint { z-index: 1; }
-
-/* Dark pages: keep the glass readable, engine picks a dark texture itself. */
+/* Dark pages: keep the glass readable. Backdrop is still the real content. */
 @media (prefers-color-scheme: dark) {
   [data-liquid-glass][data-liquid-glass]:not([data-theme="light"]) {
-    --lg-glass: rgb(40 44 58 / 0.42);
-    --lg-glass-active: rgb(70 74 90 / 0.6);
-    --lg-edge: rgb(255 255 255 / 0.16);
+    --lg-glass: rgb(40 44 58 / 0.18);
+    --lg-glass-active: rgb(70 74 90 / 0.32);
+    --lg-edge: rgb(255 255 255 / 0.2);
     --lg-drop: rgb(0 0 0 / 0.55);
   }
 }
 [data-theme="dark"] [data-liquid-glass][data-liquid-glass] {
-  --lg-glass: rgb(40 44 58 / 0.42);
-  --lg-glass-active: rgb(70 74 90 / 0.6);
-  --lg-edge: rgb(255 255 255 / 0.16);
+  --lg-glass: rgb(40 44 58 / 0.18);
+  --lg-glass-active: rgb(70 74 90 / 0.32);
+  --lg-edge: rgb(255 255 255 / 0.2);
   --lg-drop: rgb(0 0 0 / 0.55);
 }
 
@@ -75,8 +71,8 @@
   z-index: 1;
   background: radial-gradient(
     circle 180px at var(--lg-x, 50%) var(--lg-y, 50%),
-    rgb(255 255 255 / 0.25),
-    rgb(255 255 255 / 0.06) 55%,
+    rgb(255 255 255 / 0.22),
+    rgb(255 255 255 / 0.05) 55%,
     transparent
   );
   opacity: 0;
@@ -95,7 +91,6 @@
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  .lg-refract-backdrop, .lg-refract-tint { display: none !important; }
 }
 @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
   [data-liquid-glass][data-liquid-glass] { background: rgb(22 24 30 / 0.97) !important; }
@@ -107,7 +102,6 @@
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  .lg-refract-backdrop, .lg-refract-tint { display: none !important; }
 }
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   [data-liquid-glass][data-liquid-glass] { background: rgb(12 14 20 / 0.96) !important; }
