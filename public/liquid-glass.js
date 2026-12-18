@@ -127,7 +127,7 @@
     return { cols: cols, rows: rows, data: data };
   }
 
-  function alongMap(shape, shine, density) {
+  function alongMap(shape, shine, density, edgeColour) {
     var w = shape.width, h = shape.height, r = shape.radius, n = shape.exponent || 2;
     var cols = Math.max(1, Math.round(w * density));
     var rows = Math.max(1, Math.round(h * density));
@@ -151,10 +151,18 @@
         var along = inside / RIM_WIDTH;
         var line = along < 1 ? 1 - along ** 1.5 : 0;
         var glow = GLOW * Math.exp(-inside / GLOW_FALL) * (1 - inside / GLOW_REACH);
-        var alpha = shine * facing ** 3 * Math.max(line, glow) * clamp((depth + half) * density, 0, 1);
+        var cover = clamp((depth + half) * density, 0, 1);
+        var light = shine * facing ** 3 * Math.max(line, glow) * cover;
+        // A dark hairline just inside the edge gives the glass a visible
+        // outline on LIGHT backgrounds, where a white-only rim disappears.
+        var lined = clamp((Math.min(EDGE_WIDTH, depth + half) - Math.max(0, depth - half)) * density, 0, 1);
+        var hair = (edgeColour ? edgeColour[3] : 0) * lined * (1 - light) * cover;
+        var alpha = light + hair;
         if (alpha <= 0) continue;
         var i = (row * cols + col) * 4;
-        data[i] = data[i + 1] = data[i + 2] = 255;
+        for (var c = 0; c < 3; c++) {
+          data[i + c] = Math.round((255 * light + (edgeColour ? edgeColour[c] : 0) * hair) / alpha);
+        }
         data[i + 3] = Math.round(255 * alpha);
       }
     }
@@ -163,12 +171,13 @@
 
   var rimCache = {};
 
-  function rimUrl(shape, shine, lit, density) {
-    var key = [shape.width, shape.height, shape.radius, shape.exponent, shine, lit, density].join("|");
+  function rimUrl(shape, shine, lit, density, edgeColour) {
+    var key = [shape.width, shape.height, shape.radius, shape.exponent, shine, lit, density,
+      edgeColour ? edgeColour.join(",") : ""].join("|");
     if (rimCache[key]) return rimCache[key];
     var map = lit === "along"
-      ? alongMap(shape, shine, density)
-      : cornerMap(shape, shine, density, null);
+      ? alongMap(shape, shine, density, edgeColour)
+      : cornerMap(shape, shine, density, edgeColour);
     var canvas = document.createElement("canvas");
     canvas.width = map.cols; canvas.height = map.rows;
     var ctx = canvas.getContext("2d");
@@ -197,10 +206,17 @@
     if (!shape) return;
     var style = getComputedStyle(el);
     var dark = isDark(el);
-    var shine = cfg.shine != null ? cfg.shine : (dark ? 0.13 : 0.3);
+    // On light pages a white-only rim is invisible against white glass on a
+    // white background. Use a stronger top highlight AND a dark hairline edge
+    // (iOS 26 light liquid glass) so the outline actually reads. Dark pages
+    // keep the subtle white rim Apple specifies.
+    var shine = cfg.shine != null ? cfg.shine : (dark ? 0.16 : 0.5);
+    var edgeColour = dark
+      ? [255, 255, 255, 0.42]  // dark page: bright hairline
+      : [34, 38, 52, 0.68];   // light page: dark hairline for contrast
     var lit = cfg.lit || "corner";
     var density = Math.min(global.devicePixelRatio || 1, 3);
-    var url = rimUrl(shape, shine, lit, density);
+    var url = rimUrl(shape, shine, lit, density, edgeColour);
     if (!url) return;
     el.style.setProperty("--lg-rim", 'url("' + url + '")');
     el.setAttribute("data-lg-rim", "");

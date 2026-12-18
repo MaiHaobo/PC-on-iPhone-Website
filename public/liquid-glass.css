@@ -10,14 +10,16 @@
  */
 
 [data-liquid-glass][data-liquid-glass] {
-  /* glisse material tokens (light page) */
-  --lg-glass: rgb(255 255 255 / 0.62);
+  /* glisse material tokens (light page).
+     On light pages the rim needs a darker outline + slightly dimmed backdrop
+     to read against a white background (see the JS-painted --lg-rim hairline). */
+  --lg-glass: rgb(255 255 255 / 0.58);
   --lg-glass-active: rgb(236 236 240 / 0.85);
-  --lg-edge: rgb(0 0 0 / 0.08);
-  --lg-drop: rgb(0 0 0 / 0.08);
+  --lg-edge: rgb(0 0 0 / 0.2);
+  --lg-drop: rgb(0 0 0 / 0.12);
   --lg-blur: 20px;
   --lg-saturate: 1.8;
-  --lg-gain: 1.03;
+  --lg-gain: 0.99;
   --lg-corner-shape: squircle;
 
   isolation: isolate;
