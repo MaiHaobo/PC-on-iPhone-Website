@@ -1,65 +1,64 @@
 /*!
- * liquid-glass.css — companion to liquid-glass.js.
- * Applies glisse's Apple Liquid Glass material to any [data-liquid-glass]
- * element. The JS paints --lg-rim (the lit, bent edge); this file supplies the
- * glass body: layered backdrop-filter, tint, drop shadow and squircle shape.
+ * liquid-glass.css — companion to liquid-glass.js (cross-browser refraction).
  *
- * Specificity is deliberately (0,2,0) via a doubled attribute selector so it
- * wins over host projects' single-class rules (.glass, .glass-card, .site-nav)
- * regardless of stylesheet order, while still allowing per-element overrides.
+ * The JS injects an internal, page-registered backdrop copy into each glass
+ * surface and refracts it with an SVG feDisplacementMap via plain CSS `filter`
+ * (works in Chromium, WebKit/Safari/iOS and Gecko). This file supplies the
+ * supporting material: a translucent tint, a frosted fallback, edge outline
+ * and shadow. The refraction itself needs no CSS filter here — the engine adds
+ * it to the injected .lg-refract-backdrop layer.
+ *
+ * Selectors use a doubled attribute (0,2,0) to win over host projects'
+ * single-class rules (.glass, .glass-card, .site-nav) regardless of order.
  */
 
 [data-liquid-glass][data-liquid-glass] {
-  /* glisse material tokens (light page).
-     On light pages the rim needs a darker outline + slightly dimmed backdrop
-     to read against a white background (see the JS-painted --lg-rim hairline). */
-  --lg-glass: rgb(255 255 255 / 0.58);
-  --lg-glass-active: rgb(236 236 240 / 0.85);
-  --lg-edge: rgb(0 0 0 / 0.2);
-  --lg-drop: rgb(0 0 0 / 0.12);
-  --lg-blur: 20px;
-  --lg-saturate: 1.8;
-  --lg-gain: 0.99;
-  --lg-corner-shape: squircle;
+  --lg-glass: rgb(255 255 255 / 0.52);
+  --lg-glass-active: rgb(236 236 240 / 0.8);
+  --lg-edge: rgb(255 255 255 / 0.55);
+  --lg-drop: rgb(20 30 60 / 0.16);
 
   isolation: isolate;
+  /* Frost fallback — reused on engines/contexts where the lens can't run and
+     visible through the parts of the glass the tint doesn't cover. */
   background-color: var(--lg-glass) !important;
-  /* The JS-painted lit rim, laid over the glass; cached per shape. */
-  background-image: var(--lg-rim, none) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  -webkit-backdrop-filter: blur(var(--lg-blur)) brightness(var(--lg-gain)) saturate(var(--lg-saturate)) !important;
-  backdrop-filter: blur(var(--lg-blur)) brightness(var(--lg-gain)) saturate(var(--lg-saturate)) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.7) brightness(1.02) !important;
+  backdrop-filter: blur(18px) saturate(1.7) brightness(1.02) !important;
   box-shadow:
-    inset 0 0 0 0.5px var(--lg-edge),
-    0 10px 30px -18px var(--lg-drop),
-    0 1px 3px var(--lg-drop) !important;
-  /* Do NOT force corner-shape here: host projects already set squircle on
-     their finite-radius cards, and forcing squircle on pill elements
-     (border-radius: 999px) makes Chromium render them as oversized blobs. */
+    inset 0 1px 0 0 var(--lg-edge),
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.06),
+    0 10px 30px -18px var(--lg-drop) !important;
+  /* Do NOT force corner-shape: host projects already set squircle on finite-
+     radius cards; forcing it on pill (999px) elements makes Chromium blob them. */
   transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 
-/* Dark page: Apple's measured dark glass tune. */
+/* The injected, refracted backdrop copy must fill the element, under content. */
+.lg-refract-backdrop,
+.lg-refract-tint {
+  border-radius: inherit;
+  -webkit-mask-image: -webkit-radial-gradient(white, black); /* clip filter bleed */
+}
+[data-liquid-glass] > .lg-refract-backdrop { z-index: 0; }
+[data-liquid-glass] > .lg-refract-tint { z-index: 1; }
+
+/* Dark pages: keep the glass readable, engine picks a dark texture itself. */
 @media (prefers-color-scheme: dark) {
   [data-liquid-glass][data-liquid-glass]:not([data-theme="light"]) {
-    --lg-glass: rgb(40 40 40 / 0.62);
-    --lg-glass-active: rgb(70 70 70 / 0.62);
-    --lg-edge: rgb(255 255 255 / 0.08);
+    --lg-glass: rgb(40 44 58 / 0.42);
+    --lg-glass-active: rgb(70 74 90 / 0.6);
+    --lg-edge: rgb(255 255 255 / 0.16);
     --lg-drop: rgb(0 0 0 / 0.55);
-    --lg-gain: 1.1;
   }
 }
 [data-theme="dark"] [data-liquid-glass][data-liquid-glass] {
-  --lg-glass: rgb(40 40 40 / 0.62);
-  --lg-glass-active: rgb(70 70 70 / 0.62);
-  --lg-edge: rgb(255 255 255 / 0.08);
+  --lg-glass: rgb(40 44 58 / 0.42);
+  --lg-glass-active: rgb(70 74 90 / 0.6);
+  --lg-edge: rgb(255 255 255 / 0.16);
   --lg-drop: rgb(0 0 0 / 0.55);
-  --lg-gain: 1.1;
 }
 
-/* Interactive glass: pointer-following sheen (--lg-x/--lg-y from JS) and
-   a soft press response. Only on controls. */
+/* Interactive glass: pointer-following sheen + press response. */
 [data-liquid-glass][data-lg-interactive] {
   cursor: pointer;
   touch-action: manipulation;
@@ -73,38 +72,30 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: -1;
+  z-index: 1;
   background: radial-gradient(
     circle 180px at var(--lg-x, 50%) var(--lg-y, 50%),
-    rgb(255 255 255 / 0.22),
-    rgb(255 255 255 / 0.07) 55%,
+    rgb(255 255 255 / 0.25),
+    rgb(255 255 255 / 0.06) 55%,
     transparent
   );
   opacity: 0;
   transition: opacity 220ms ease-in-out;
 }
-[data-liquid-glass][data-lg-interactive]:hover::before { opacity: 0.55; }
+[data-liquid-glass][data-lg-interactive]:hover::before { opacity: 0.5; }
 [data-liquid-glass][data-lg-interactive][data-lg-pressed]::before { opacity: 1; }
 [data-liquid-glass][data-lg-interactive][data-lg-pressed] {
   background-color: var(--lg-glass-active) !important;
 }
 
-/* The "clear" variant: almost no frost, for over imagery. */
-[data-liquid-glass][data-lg-clear] {
-  --lg-glass: rgb(255 255 255 / 0.14);
-  --lg-blur: 0.5px;
-}
-@media (prefers-color-scheme: dark) {
-  [data-liquid-glass][data-lg-clear]:not([data-theme="light"]) { --lg-glass: rgb(255 255 255 / 0.12); }
-}
-
-/* Accessibility: honour Apple HIG liquid-glass checklist #5. */
+/* Accessibility fallbacks (Apple HIG liquid-glass checklist). */
 @media (prefers-reduced-transparency: reduce) {
   [data-liquid-glass][data-liquid-glass] {
     background: rgb(255 255 255 / 0.97) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
+  .lg-refract-backdrop, .lg-refract-tint { display: none !important; }
 }
 @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
   [data-liquid-glass][data-liquid-glass] { background: rgb(22 24 30 / 0.97) !important; }
@@ -116,6 +107,7 @@
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
+  .lg-refract-backdrop, .lg-refract-tint { display: none !important; }
 }
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   [data-liquid-glass][data-liquid-glass] { background: rgb(12 14 20 / 0.96) !important; }

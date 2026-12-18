@@ -1,310 +1,514 @@
-/*!
- * liquid-glass.js — Apple Liquid Glass rim light for the web.
- * A framework-free port of the rim-light algorithm behind glisse (0kzh/glisse, MIT).
- * It paints the lit, bent edge of real glass onto any element with a data-liquid-glass
- * attribute, using a canvas map cached per shape. No React, no SVG backdrop filter.
- *
- * Usage:
- *   <script src="liquid-glass.js"></script>
- *   <script>liquidGlass.init({ selectors: ['.glass', '.site-nav'] });</script>
- *
- * Config (via data attributes or init options):
- *   data-lg-shine="0.13"   rim brightness 0..1 (light page 0.3, dark 0.13 in Apple spec)
- *   data-lg-lit="corner"   "corner" (light from top-left) or "along" (top/bottom edges)
- *   data-lg-radius         overrides radius in px; otherwise computed border-radius is used
- *   data-lg-squircle       presence forces a squircle (exponent 4) edge
- */
-(function (global) {
-  "use strict";
-
-  var RIM_WIDTH = 1.22;   // lit band width, px
-  var EDGE_WIDTH = 0.5;   // hairline under the light, px
-  var GLOW = 0.31;        // "along" glow peak
-  var GLOW_FALL = 2.1;
-  var GLOW_REACH = 7;
-  var SQUARE = 10;        // exponent at which a corner reads square
-  var MARK = "data-liquid-glass";
-
-  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
-
-  /* ---- shape: signed distance to a (s)quircle-cornered rounded rectangle ---- */
-  function squarer(qx, qy, radius, exponent, edge) {
-    // A superellipse x^e + y^e = r^e corner. From glisse (lens.ts): read the
-    // point's distance from the curve's level, corrected by the level's
-    // gradient length so it reads as true distance at the edge.
-    var most = Math.max(qx, qy) || 1;
-    var across = qx / most;
-    var down = qy / most;
-    var level = most * Math.pow(Math.pow(across, exponent) + Math.pow(down, exponent), 1 / exponent);
-    var nx = Math.pow(across, exponent - 1);
-    var ny = Math.pow(down, exponent - 1);
-    var length = Math.hypot(nx, ny) || 1;
-    var slope = length / Math.pow(level / most, exponent - 1);
-    var depth = radius - level;
-    var eased = depth > 0 ? slope + ((1 - slope) * depth) / radius : slope;
-    edge.distance = -Math.min(radius, depth / eased);
-    edge.x = nx / length;
-    edge.y = ny / length;
-  }
-
-  function edgeOf(x, y, halfWidth, halfHeight, radius, exponent, edge) {
-    var qx = Math.abs(x) - halfWidth + radius;
-    var qy = Math.abs(y) - halfHeight + radius;
-    if (qx > 0 && qy > 0) {
-      if (exponent === 2 || radius <= 0) {
-        var length = Math.hypot(qx, qy) || 1;
-        edge.distance = length - radius;
-        edge.x = qx / length;
-        edge.y = qy / length;
-      } else {
-        squarer(qx, qy, radius, exponent, edge);
-      }
-    } else if (qx > qy) {
-      edge.distance = qx - radius; edge.x = 1; edge.y = 0;
-    } else {
-      edge.distance = qy - radius; edge.x = 0; edge.y = 1;
-    }
-  }
-
-  function shapeOf(el, radiusOverride, squircle) {
-    var w = el.offsetWidth, h = el.offsetHeight;
-    if (!w || !h) return null;
-    var style = getComputedStyle(el);
-    var r;
-    if (radiusOverride != null && !isNaN(radiusOverride)) {
-      r = radiusOverride;
-    } else {
-      var corner = style.borderTopLeftRadius || "0px";
-      r = corner.indexOf("%") !== -1
-        ? (Math.min(w, h) * parseFloat(corner)) / 100
-        : (parseFloat(corner) || 0);
-    }
-    r = Math.min(w / 2, h / 2, Math.max(0, r));
-    var exponent = squircle || (style.cornerShape && style.cornerShape.indexOf("squircle") !== -1) ? 4 : 2;
-    return { width: w, height: h, radius: r, exponent: exponent };
-  }
-
-  /* ---- rim maps (port of glisse refraction.ts) ---- */
-  function cornerMap(shape, shine, density, edgeColour) {
-    var w = shape.width, h = shape.height, r = shape.radius, n = shape.exponent || 2;
-    var cols = Math.max(1, Math.round(w * density));
-    var rows = Math.max(1, Math.round(h * density));
-    var data = new Uint8ClampedArray(cols * rows * 4);
-    var hw = w / 2, hh = h / 2;
-    var corner = clamp(r, 0, Math.min(hw, hh));
-    var half = 0.5 / density;
-    var at = { distance: 0, x: 0, y: 0 };
-    var band = 2 * RIM_WIDTH + 2 / density;
-    for (var row = 0; row < rows; row++) {
-      var y = ((row + 0.5) / rows) * h - hh;
-      var down = hh - Math.abs(y);
-      var inner = down > band ? hw - Math.max(band, down < corner ? corner : 0) : 0;
-      var from = inner > 0 ? Math.ceil(((hw - inner) / w) * cols) : cols;
-      var to = cols - from;
-      for (var col = 0; col < cols; col++) {
-        if (col === from && to > from) col = to;
-        var x = ((col + 0.5) / cols) * w - hw;
-        edgeOf(x, y, hw, hh, corner, n, at);
-        var depth = -at.distance;
-        if (depth < -half || depth > 2 * RIM_WIDTH) continue;
-        var nx = Math.sign(x) * at.x;
-        var ny = Math.sign(y) * at.y;
-        var facing = Math.abs(nx + ny);
-        var along = Math.max(0, depth) / (RIM_WIDTH * Math.sqrt(Math.max(1, facing)));
-        var cover = clamp((depth + half) * density, 0, 1);
-        var lined = clamp((Math.min(EDGE_WIDTH, depth + half) - Math.max(0, depth - half)) * density, 0, 1);
-        var light = along < 1 ? shine * Math.min(1, facing) ** 1.5 * (1 - along ** 1.5) * cover : 0;
-        var line = (edgeColour ? edgeColour[3] : 0) * lined * (1 - light);
-        var alpha = light + line;
-        if (alpha <= 0) continue;
-        var i = (row * cols + col) * 4;
-        for (var c = 0; c < 3; c++) {
-          data[i + c] = Math.round((255 * light + (edgeColour ? edgeColour[c] : 0) * line) / alpha);
-        }
-        data[i + 3] = Math.round(255 * alpha);
-      }
-    }
-    return { cols: cols, rows: rows, data: data };
-  }
-
-  function alongMap(shape, shine, density, edgeColour) {
-    var w = shape.width, h = shape.height, r = shape.radius, n = shape.exponent || 2;
-    var cols = Math.max(1, Math.round(w * density));
-    var rows = Math.max(1, Math.round(h * density));
-    var data = new Uint8ClampedArray(cols * rows * 4);
-    var hw = w / 2, hh = h / 2;
-    var corner = clamp(r, 0, Math.min(hw, hh));
-    var half = 0.5 / density;
-    var at = { distance: 0, x: 0, y: 0 };
-    var band = GLOW_REACH + 2 / density;
-    for (var row = 0; row < rows; row++) {
-      var y = ((row + 0.5) / rows) * h - hh;
-      if (hh - Math.abs(y) > band) continue;
-      for (var col = 0; col < cols; col++) {
-        var x = ((col + 0.5) / cols) * w - hw;
-        edgeOf(x, y, hw, hh, corner, n, at);
-        var depth = -at.distance;
-        if (depth < -half || depth > GLOW_REACH) continue;
-        var facing = at.y; // top/bottom catch the light
-        if (facing <= 0) continue;
-        var inside = Math.max(0, depth);
-        var along = inside / RIM_WIDTH;
-        var line = along < 1 ? 1 - along ** 1.5 : 0;
-        var glow = GLOW * Math.exp(-inside / GLOW_FALL) * (1 - inside / GLOW_REACH);
-        var cover = clamp((depth + half) * density, 0, 1);
-        var light = shine * facing ** 3 * Math.max(line, glow) * cover;
-        // A dark hairline just inside the edge gives the glass a visible
-        // outline on LIGHT backgrounds, where a white-only rim disappears.
-        var lined = clamp((Math.min(EDGE_WIDTH, depth + half) - Math.max(0, depth - half)) * density, 0, 1);
-        var hair = (edgeColour ? edgeColour[3] : 0) * lined * (1 - light) * cover;
-        var alpha = light + hair;
-        if (alpha <= 0) continue;
-        var i = (row * cols + col) * 4;
-        for (var c = 0; c < 3; c++) {
-          data[i + c] = Math.round((255 * light + (edgeColour ? edgeColour[c] : 0) * hair) / alpha);
-        }
-        data[i + 3] = Math.round(255 * alpha);
-      }
-    }
-    return { cols: cols, rows: rows, data: data };
-  }
-
-  var rimCache = {};
-
-  function rimUrl(shape, shine, lit, density, edgeColour) {
-    var key = [shape.width, shape.height, shape.radius, shape.exponent, shine, lit, density,
-      edgeColour ? edgeColour.join(",") : ""].join("|");
-    if (rimCache[key]) return rimCache[key];
-    var map = lit === "along"
-      ? alongMap(shape, shine, density, edgeColour)
-      : cornerMap(shape, shine, density, edgeColour);
-    var canvas = document.createElement("canvas");
-    canvas.width = map.cols; canvas.height = map.rows;
-    var ctx = canvas.getContext("2d");
-    if (!ctx) return null;
-    var img = ctx.createImageData(map.cols, map.rows);
-    img.data.set(map.data);
-    ctx.putImageData(img, 0, 0);
-    var url = canvas.toDataURL();
-    rimCache[key] = url;
-    return url;
-  }
-
-  /* ---- painting ---- */
-  var palette = null;
-  var registry = []; // { el, observer }
-
-  function isDark(el) {
-    if (document.documentElement.getAttribute("data-theme") === "dark") return true;
-    if (document.documentElement.getAttribute("data-theme") === "light") return false;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  }
-
-  function paint(el) {
-    var cfg = el.__lg || {};
-    var shape = shapeOf(el, cfg.radius, cfg.squircle);
-    if (!shape) return;
-    var style = getComputedStyle(el);
-    var dark = isDark(el);
-    // On light pages a white-only rim is invisible against white glass on a
-    // white background. Use a stronger top highlight AND a dark hairline edge
-    // (iOS 26 light liquid glass) so the outline actually reads. Dark pages
-    // keep the subtle white rim Apple specifies.
-    var shine = cfg.shine != null ? cfg.shine : (dark ? 0.16 : 0.5);
-    var edgeColour = dark
-      ? [255, 255, 255, 0.42]  // dark page: bright hairline
-      : [34, 38, 52, 0.68];   // light page: dark hairline for contrast
-    var lit = cfg.lit || "corner";
-    var density = Math.min(global.devicePixelRatio || 1, 3);
-    var url = rimUrl(shape, shine, lit, density, edgeColour);
-    if (!url) return;
-    el.style.setProperty("--lg-rim", 'url("' + url + '")');
-    el.setAttribute("data-lg-rim", "");
-    el.style.setProperty("--lg-shine", String(shine));
-  }
-
-  function readConfig(el) {
-    var cfg = {};
-    var s = el.getAttribute("data-lg-shine");
-    if (s != null && !isNaN(parseFloat(s))) cfg.shine = clamp(parseFloat(s), 0, 1);
-    var lit = el.getAttribute("data-lg-lit");
-    if (lit === "along" || lit === "corner") cfg.lit = lit;
-    var r = el.getAttribute("data-lg-radius");
-    if (r != null && !isNaN(parseFloat(r))) cfg.radius = parseFloat(r);
-    cfg.squircle = el.hasAttribute("data-lg-squircle");
-    return cfg;
-  }
-
-  function watch(el) {
-    if (el.__lgObserver) return;
-    var ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(function () { paint(el); }) : null;
-    if (ro) { ro.observe(el); el.__lgObserver = ro; }
-  }
-
-  function attach(el) {
-    if (el.__lgAttached) return;
-    el.__lgAttached = true;
-    // The CSS material is scoped to [data-liquid-glass]; make sure any
-    // element attached via init(selectors) carries the hook.
-    if (!el.hasAttribute(MARK)) el.setAttribute(MARK, "");
-    el.__lg = readConfig(el);
-    // Interactive glass: pointer-following light via --lg-x / --lg-y
-    if (el.hasAttribute("data-lg-interactive") || el.matches("button, a, .nav-cta, .social-btn, .nav-links a")) {
-      el.addEventListener("pointermove", function (e) {
-        var b = el.getBoundingClientRect();
-        el.style.setProperty("--lg-x", (((e.clientX - b.left) / b.width) * 100).toFixed(1) + "%");
-        el.style.setProperty("--lg-y", (((e.clientY - b.top) / b.height) * 100).toFixed(1) + "%");
-      }, { passive: true });
-      el.addEventListener("pointerdown", function () { el.setAttribute("data-lg-pressed", ""); });
-      ["pointerup", "pointerleave", "pointercancel"].forEach(function (evt) {
-        el.addEventListener(evt, function () { el.removeAttribute("data-lg-pressed"); });
-      });
-    }
-    paint(el);
-    watch(el);
-    registry.push(el);
-  }
-
-  var themeMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  if (themeMedia && themeMedia.addEventListener) {
-    themeMedia.addEventListener("change", function () { registry.forEach(paint); });
-  }
-
-  var api = {
-    /** Paint all matching elements now. */
-    init: function (opts) {
-      opts = opts || {};
-      var selectors = opts.selectors || ["[data-liquid-glass]"];
-      var root = opts.root || document;
-      var nodes = [];
-      selectors.forEach(function (sel) {
-        try { root.querySelectorAll(sel).forEach(function (el) { nodes.push(el); }); } catch (e) {}
-      });
-      // Elements explicitly marked always join.
-      root.querySelectorAll("[data-liquid-glass]").forEach(function (el) { if (nodes.indexOf(el) === -1) nodes.push(el); });
-      nodes.forEach(attach);
-      return api;
-    },
-    /** Attach a single element. */
-    observe: function (el) { if (el) { if (!el.hasAttribute(MARK)) el.setAttribute(MARK, ""); attach(el); } return api; },
-    /** Repaint everything (e.g. after theme change). */
-    refresh: function () { registry.forEach(paint); return api; },
-    /** Drop caches and detach. */
-    destroy: function () {
-      registry.forEach(function (el) { if (el.__lgObserver) { el.__lgObserver.disconnect(); delete el.__lgObserver; } });
-      registry = []; rimCache = {}; return api;
-    },
-    version: "1.0.0"
-  };
-
-  global.liquidGlass = api;
-
-  // Auto-init on DOM ready for elements explicitly marked data-liquid-glass.
-  function ready(fn) {
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
-    else fn();
-  }
-  ready(function () {
-    try { api.init({ selectors: ["[data-liquid-glass]"] }); } catch (e) {}
+(() => {
+  // public/liquid-glass-engine.js
+  var NS = "http://www.w3.org/2000/svg";
+  var XLINK = "http://www.w3.org/1999/xlink";
+  var NEUTRAL = 128;
+  var MAP_CACHE_SIZE = 48;
+  var DEFAULTS = Object.freeze({
+    // Lens rectangle in CSS px, relative to the filtered element's border box.
+    x: 0,
+    y: 0,
+    width: 120,
+    height: 64,
+    radius: 32,
+    // Optics.
+    refraction: 18,
+    // maximum bend at the rim, CSS px
+    bezel: 0.6,
+    // curved rim width as a fraction of the lens half-size (min side); 1 = full dome
+    curvature: 4,
+    // rim profile exponent: 2 = circular, 4 = squircle-like, higher = steeper rim
+    ior: 1.5,
+    // index of refraction; shapes how quickly the bend fades from the rim inward
+    invert: false,
+    // false = convex lens (magnifies), true = concave (content pushed outward)
+    chroma: 0.12,
+    // colour fringe; blue bends (1 + chroma)x as far as red. 0 skips the extra passes
+    blur: 0,
+    // frost, CSS px
+    specular: 0.45,
+    // rim highlight 0..1. 0 skips the pass
+    specularWidth: 2,
+    // rim highlight width, CSS px
+    lightAngle: -120,
+    // degrees; 0 = light from the right, -90 = from the top. The lit rim is brightest, the far rim reflects dimly
+    mapScale: 0
+    // map pixels per CSS px; 0 = devicePixelRatio capped at 2
   });
-})(window);
+  var MAP_KEYS = ["width", "height", "radius", "bezel", "curvature", "ior", "invert", "specular", "specularWidth", "lightAngle"];
+  var engine = detectEngine();
+  function detectEngine() {
+    if (typeof navigator === "undefined") return "unknown";
+    const brands = navigator.userAgentData?.brands;
+    if (brands?.some((b) => /Chromium/.test(b.brand))) return "blink";
+    const ua = navigator.userAgent;
+    if (/Firefox\//.test(ua)) return "gecko";
+    if (/AppleWebKit\//.test(ua) && !/Chrome\/|Chromium\/|Edg\//.test(ua)) return "webkit";
+    return /Chrome\//.test(ua) ? "blink" : "unknown";
+  }
+  var profileCache = /* @__PURE__ */ new Map();
+  function profileTable(curvature, ior) {
+    const key = `${curvature}|${ior}`;
+    let table = profileCache.get(key);
+    if (table) return table;
+    const N = 512;
+    table = new Float32Array(N + 1);
+    let max = 0;
+    for (let i = 0; i <= N; i++) {
+      const s = Math.min(i / N, 1 - 1e-6);
+      const a = Math.pow(1 - s, curvature);
+      const slope = Math.pow(1 - s, curvature - 1) * Math.pow(Math.max(1 - a, 1e-9), 1 / curvature - 1);
+      const theta = Math.atan(slope);
+      const refracted = Math.asin(Math.sin(theta) / ior);
+      const bend = Math.tan(theta - refracted);
+      table[i] = bend;
+      if (bend > max) max = bend;
+    }
+    for (let i = 0; i <= N; i++) table[i] /= max || 1;
+    table[N] = 0;
+    profileCache.set(key, table);
+    return table;
+  }
+  function renderLensMap(options = {}, scale = 1) {
+    const p = { ...DEFAULTS, ...options };
+    const w = Math.max(2, Math.round(p.width * scale));
+    const h = Math.max(2, Math.round(p.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    const image = ctx.createImageData(w, h);
+    const px = image.data;
+    const sx = p.width / w;
+    const sy = p.height / h;
+    const hw = p.width / 2;
+    const hh = p.height / 2;
+    const r = Math.max(0, Math.min(p.radius, hw, hh));
+    const bezel = Math.max(0.5, p.bezel * Math.min(hw, hh));
+    const table = profileTable(p.curvature, p.ior);
+    const N = table.length - 1;
+    const rimWidth = Math.max(0.5, p.specularWidth);
+    const aa = Math.max(sx, sy);
+    const angle = p.lightAngle * Math.PI / 180;
+    const lx = Math.cos(angle);
+    const ly = Math.sin(angle);
+    const dir = p.invert ? -1 : 1;
+    const qw = Math.ceil(w / 2);
+    const qh = Math.ceil(h / 2);
+    for (let j = 0; j < qh; j++) {
+      const y = (j + 0.5) * sy - hh;
+      for (let i = 0; i < qw; i++) {
+        const x = (i + 0.5) * sx - hw;
+        const qx = -x - (hw - r);
+        const qy = -y - (hh - r);
+        const ox = Math.max(qx, 0);
+        const oy = Math.max(qy, 0);
+        const corner = Math.hypot(ox, oy);
+        const dist = corner + Math.min(Math.max(qx, qy), 0) - r;
+        const alpha = Math.min(1, Math.max(0, 0.5 - dist / aa));
+        if (alpha <= 0) continue;
+        let nx;
+        let ny;
+        if (qx > 0 && qy > 0) {
+          nx = ox / corner;
+          ny = oy / corner;
+        } else if (qx > qy) {
+          nx = 1;
+          ny = 0;
+        } else {
+          nx = 0;
+          ny = 1;
+        }
+        const inset = Math.max(0, -dist);
+        const s = inset / bezel;
+        const m = s >= 1 ? 0 : table[Math.min(N, Math.round(s * N))];
+        const bx = Math.round(127 * m * nx * dir);
+        const by = Math.round(127 * m * ny * dir);
+        const crisp = Math.max(0, 1 - inset / rimWidth);
+        const glow = Math.max(0, 1 - inset / (rimWidth * 5));
+        const rim = p.specular * (crisp * crisp + 0.3 * glow * glow);
+        const a = Math.round(alpha * 255);
+        const i2 = w - 1 - i;
+        const j2 = h - 1 - j;
+        write(px, (j * w + i) * 4, NEUTRAL + bx, NEUTRAL + by, rimLight(rim, -nx * lx - ny * ly), a);
+        if (i2 !== i) write(px, (j * w + i2) * 4, NEUTRAL - bx, NEUTRAL + by, rimLight(rim, nx * lx - ny * ly), a);
+        if (j2 !== j) write(px, (j2 * w + i) * 4, NEUTRAL + bx, NEUTRAL - by, rimLight(rim, -nx * lx + ny * ly), a);
+        if (i2 !== i && j2 !== j) write(px, (j2 * w + i2) * 4, NEUTRAL - bx, NEUTRAL - by, rimLight(rim, nx * lx + ny * ly), a);
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    return { canvas, width: w, height: h, scale };
+  }
+  function rimLight(rim, facing) {
+    const shade = 0.12 + 0.88 * (facing > 0 ? facing : -0.4 * facing);
+    return NEUTRAL + Math.round(127 * Math.min(1, rim * shade));
+  }
+  function write(px, o, r, g, b, a) {
+    px[o] = r;
+    px[o + 1] = g;
+    px[o + 2] = b;
+    px[o + 3] = a;
+  }
+  var mapCache = /* @__PURE__ */ new Map();
+  function mapKeyOf(p, scale) {
+    return MAP_KEYS.map((k) => p[k]).join("|") + "|" + scale;
+  }
+  function lensMap(p, scale, key) {
+    let entry = mapCache.get(key);
+    if (entry) {
+      mapCache.delete(key);
+    } else {
+      const url = renderLensMap(p, scale).canvas.toDataURL("image/png");
+      entry = { key, url, decoded: false, ready: null };
+      const img = new Image();
+      img.src = url;
+      entry.ready = img.decode().catch(() => {
+      }).then(() => {
+        entry.decoded = true;
+      });
+      if (mapCache.size >= MAP_CACHE_SIZE) mapCache.delete(mapCache.keys().next().value);
+    }
+    mapCache.set(key, entry);
+    return entry;
+  }
+  var svgRoot = null;
+  function defsNode() {
+    if (svgRoot?.isConnected) return svgRoot.firstChild;
+    svgRoot = document.createElementNS(NS, "svg");
+    svgRoot.setAttribute("aria-hidden", "true");
+    svgRoot.setAttribute("width", "0");
+    svgRoot.setAttribute("height", "0");
+    svgRoot.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
+    svgRoot.appendChild(document.createElementNS(NS, "defs"));
+    document.body.appendChild(svgRoot);
+    return svgRoot.firstChild;
+  }
+  function node(name, attrs) {
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  var CHANNELS = [
+    "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0",
+    "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0",
+    "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+  ];
+  function buildGraph(filter, p) {
+    filter.replaceChildren();
+    const lensRect = [];
+    const add = (name, attrs, inLens) => {
+      const n = node(name, attrs);
+      filter.appendChild(n);
+      if (inLens) lensRect.push(n);
+      return n;
+    };
+    add("feFlood", { "flood-color": "rgb(128,128,128)", "flood-opacity": "1", result: "neutral" }, true);
+    const image = add("feImage", { preserveAspectRatio: "none", result: "lensShape" }, true);
+    add("feComposite", { in: "lensShape", in2: "neutral", operator: "over", result: "map" }, true);
+    const aspect = engine === "webkit" ? add("feColorMatrix", { in: "map", type: "matrix", result: "bend" }, true) : null;
+    const bendMap = aspect ? "bend" : "map";
+    let source = "SourceGraphic";
+    let blur = null;
+    if (p.blur > 0) {
+      blur = add("feGaussianBlur", { in: "SourceGraphic", result: "frosted" });
+      source = "frosted";
+    }
+    const displace = [];
+    if (p.chroma > 0) {
+      CHANNELS.forEach((values, i) => {
+        displace.push(add("feDisplacementMap", { in: source, in2: bendMap, xChannelSelector: "R", yChannelSelector: "G" }, true));
+        add("feColorMatrix", { type: "matrix", values, result: `ch${i}` }, true);
+      });
+      add("feComposite", { in: "ch0", in2: "ch1", operator: "arithmetic", k1: 0, k2: 1, k3: 1, k4: 0, result: "rg" }, true);
+      add("feComposite", { in: "rg", in2: "ch2", operator: "arithmetic", k1: 0, k2: 1, k3: 1, k4: 0, result: "refracted" }, true);
+    } else {
+      displace.push(
+        add("feDisplacementMap", { in: source, in2: bendMap, xChannelSelector: "R", yChannelSelector: "G", result: "refracted" }, true)
+      );
+    }
+    let lit = "refracted";
+    if (p.specular > 0) {
+      add("feColorMatrix", { in: "map", type: "matrix", values: `0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 2 0 ${-(2 * NEUTRAL) / 255}`, result: "rim" }, true);
+      add("feComposite", { in: "rim", in2: "refracted", operator: "arithmetic", k1: 0, k2: 1, k3: 1, k4: 0, result: "lit" }, true);
+      lit = "lit";
+    }
+    add("feComposite", { in: lit, in2: "lensShape", operator: "in", result: "lens" }, true);
+    add("feComposite", { in: "SourceGraphic", in2: "lensShape", operator: "out", result: "outside" });
+    add("feComposite", { in: "lens", in2: "outside", operator: "over" });
+    return { image, aspect, blur, displace, lensRect };
+  }
+  function bendScale(px, w, h) {
+    if (engine === "webkit") {
+      const m = Math.min(w, h);
+      return { scale: 2 * px / m, kx: m / w, ky: m / h };
+    }
+    if (engine === "gecko") return { scale: 2 * px / Math.sqrt((w * w + h * h) / 2), kx: 1, ky: 1 };
+    return { scale: 2 * px / w, kx: 1, ky: 1 };
+  }
+  function setRect(n, x, y, w, h) {
+    n.setAttribute("x", x);
+    n.setAttribute("y", y);
+    n.setAttribute("width", w);
+    n.setAttribute("height", h);
+  }
+  var uid = 0;
+  function createGlass(target, options = {}) {
+    const base = `lg${++uid}`;
+    const mode = options.mode ?? "content";
+    const fallback = options.fallback ?? "blur(12px) saturate(1.6)";
+    const p = { ...DEFAULTS, ...pick(options) };
+    const flags = { fit: !!options.fit, clip: !!options.clip, sync: !!options.sync, hidden: !!options.hidden };
+    const useBackdropURL = mode === "backdrop" && engine === "blink";
+    const active = mode !== "backdrop" || useBackdropURL;
+    if (!active) {
+      target.style.backdropFilter = fallback;
+      target.style.webkitBackdropFilter = fallback;
+    }
+    const filter = node("filter", {
+      filterUnits: "objectBoundingBox",
+      x: 0,
+      y: 0,
+      width: 1,
+      height: 1,
+      primitiveUnits: "objectBoundingBox",
+      // sRGB keeps 128 meaning "no bend"; the default linearRGB would shift every pixel.
+      "color-interpolation-filters": "sRGB"
+    });
+    if (active) defsNode().appendChild(filter);
+    let graph = null;
+    let structure = "";
+    let wanted = "";
+    let requested = 0;
+    let shown = { key: "", seq: -1 };
+    let version = 0;
+    let frame = 0;
+    let settleTimers = [];
+    let destroyed = false;
+    let box = { width: target.offsetWidth, height: target.offsetHeight };
+    const observer = active ? new ResizeObserver(() => {
+      box = { width: target.offsetWidth, height: target.offsetHeight };
+      schedule();
+    }) : null;
+    observer?.observe(target);
+    function settle() {
+      settleTimers.forEach(clearTimeout);
+      settleTimers = [60, 250].map((ms) => setTimeout(schedule, ms));
+    }
+    function show(entry, seq) {
+      if (seq <= shown.seq || !graph) return false;
+      graph.image.setAttribute("href", entry.url);
+      graph.image.setAttributeNS(XLINK, "xlink:href", entry.url);
+      shown = { key: entry.key, seq };
+      settle();
+      return true;
+    }
+    function flush() {
+      frame = 0;
+      if (destroyed || !active) return;
+      if (flags.hidden) {
+        if (useBackdropURL) target.style.backdropFilter = "";
+        else target.style.filter = "";
+        if (flags.clip) target.style.clipPath = "inset(50%)";
+        return;
+      }
+      const W = box.width;
+      const H = box.height;
+      if (W < 1 || H < 1) return;
+      if (flags.fit) {
+        p.x = 0;
+        p.y = 0;
+        p.width = W;
+        p.height = H;
+      }
+      if (p.width < 1 || p.height < 1) return;
+      const s = `${p.chroma > 0}|${p.blur > 0}|${p.specular > 0}`;
+      if (s !== structure) {
+        graph = buildGraph(filter, p);
+        structure = s;
+        shown = { key: "", seq: -1 };
+        wanted = "";
+      }
+      const dpr = window.devicePixelRatio || 1;
+      const scale = p.mapScale > 0 ? p.mapScale : Math.min(dpr, 2);
+      const snap = (v) => Math.round(v * dpr) / dpr;
+      const x = snap(p.x);
+      const y = snap(p.y);
+      const w = snap(p.width);
+      const h = snap(p.height);
+      const key = mapKeyOf(p, scale);
+      if (wanted !== key) {
+        wanted = key;
+        const entry = lensMap(p, scale, key);
+        const seq = ++requested;
+        if (entry.decoded) show(entry, seq);
+        else entry.ready.then(() => !destroyed && show(entry, seq) && schedule());
+      }
+      if (flags.clip) {
+        const r = Math.min(p.radius, w / 2, h / 2);
+        target.style.clipPath = `inset(${y}px ${W - x - w}px ${H - y - h}px ${x}px round ${r}px)`;
+      }
+      if (!shown.key) return;
+      for (const n of graph.lensRect) setRect(n, x / W, y / H, w / W, h / H);
+      const { scale: k, kx, ky } = bendScale(p.refraction, W, H);
+      const scales = graph.displace.length === 3 ? [k, k * (1 + p.chroma / 2), k * (1 + p.chroma)] : [k];
+      graph.displace.forEach((n, i) => n.setAttribute("scale", scales[i]));
+      if (graph.aspect) {
+        graph.aspect.setAttribute("values", `${kx} 0 0 0 ${(1 - kx) / 2}  0 ${ky} 0 0 ${(1 - ky) / 2}  0 0 1 0 0  0 0 0 1 0`);
+      }
+      if (graph.blur) {
+        graph.blur.setAttribute("stdDeviation", `${p.blur / W} ${p.blur / H}`);
+        const pad = Math.ceil(p.refraction * (1 + p.chroma) + 3 * p.blur);
+        setRect(graph.blur, (x - pad) / W, (y - pad) / H, (w + 2 * pad) / W, (h + 2 * pad) / H);
+      }
+      filter.id = `${base}-v${++version}`;
+      const ref = `url(#${filter.id})`;
+      if (useBackdropURL) target.style.backdropFilter = ref;
+      else target.style.filter = ref;
+    }
+    function schedule() {
+      if (flags.sync) flush();
+      else if (!frame) frame = requestAnimationFrame(flush);
+    }
+    schedule();
+    return {
+      /** Merge new lens geometry / optics. Moving the lens never regenerates the map. */
+      update(next = {}) {
+        const changes = pick(next);
+        const hidden = next.hidden === void 0 ? flags.hidden : !!next.hidden;
+        if (hidden === flags.hidden && Object.keys(changes).every((k) => changes[k] === p[k])) return;
+        Object.assign(p, changes);
+        flags.hidden = hidden;
+        schedule();
+      },
+      /** Apply pending changes now (e.g. before measuring or taking a screenshot). */
+      flush() {
+        if (frame) cancelAnimationFrame(frame);
+        flush();
+      },
+      get params() {
+        return { ...p };
+      },
+      get filterId() {
+        return filter.id;
+      },
+      destroy() {
+        destroyed = true;
+        if (frame) cancelAnimationFrame(frame);
+        settleTimers.forEach(clearTimeout);
+        observer?.disconnect();
+        filter.remove();
+        target.style.filter = "";
+        target.style.backdropFilter = "";
+        target.style.webkitBackdropFilter = "";
+        if (flags.clip) target.style.clipPath = "";
+      }
+    };
+  }
+  function pick(o) {
+    const out = {};
+    for (const k in DEFAULTS) if (o[k] !== void 0) out[k] = o[k];
+    return out;
+  }
+  var reducedMotion = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+  // public/liquid-refraction-entry.js
+  (function() {
+    "use strict";
+    var DONE = "data-lg-refract";
+    var MARK = "data-liquid-glass";
+    var TEXTURE = [
+      "radial-gradient(40% 92% at 16% 12%, rgba(255,178,96,.55), transparent 60%)",
+      "radial-gradient(44% 96% at 84% 24%, rgba(92,180,255,.55), transparent 60%)",
+      "radial-gradient(56% 104% at 58% 100%, rgba(116,236,186,.45), transparent 62%)",
+      "repeating-linear-gradient(90deg, rgba(84,106,184,.16) 0 1.4px, transparent 1.4px 32px)",
+      "repeating-linear-gradient(0deg, rgba(186,110,170,.12) 0 1.4px, transparent 1.4px 32px)",
+      "linear-gradient(180deg, #eef2fd, #e6ecfa)"
+    ].join(", ");
+    function darkTexture() {
+      return [
+        "radial-gradient(40% 92% at 16% 12%, rgba(255,150,70,.30), transparent 60%)",
+        "radial-gradient(44% 96% at 84% 24%, rgba(70,150,255,.32), transparent 60%)",
+        "radial-gradient(56% 104% at 58% 100%, rgba(80,220,170,.24), transparent 62%)",
+        "repeating-linear-gradient(90deg, rgba(150,170,230,.14) 0 1.4px, transparent 1.4px 32px)",
+        "repeating-linear-gradient(0deg, rgba(210,150,200,.10) 0 1.4px, transparent 1.4px 32px)",
+        "linear-gradient(180deg, #1a1d28, #141722)"
+      ].join(", ");
+    }
+    function isDark(el) {
+      if (el && el.hasAttribute("data-lg-dark")) return true;
+      if (document.documentElement.getAttribute("data-theme") === "dark") return true;
+      if (document.documentElement.getAttribute("data-theme") === "light") return false;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    function softTexture(dark) {
+      return dark ? "radial-gradient(40% 92% at 16% 12%, rgba(255,150,70,.14), transparent 60%),radial-gradient(44% 96% at 84% 24%, rgba(70,150,255,.16), transparent 60%),radial-gradient(56% 104% at 58% 100%, rgba(80,220,170,.12), transparent 62%),linear-gradient(180deg, #1a1d28, #141722)" : "radial-gradient(40% 92% at 16% 12%, rgba(255,178,96,.22), transparent 60%),radial-gradient(44% 96% at 84% 24%, rgba(92,180,255,.22), transparent 60%),radial-gradient(56% 104% at 58% 100%, rgba(116,236,186,.16), transparent 62%),linear-gradient(180deg, #f2f5fd, #eaf0fb)";
+    }
+    function enhance(el) {
+      if (el.hasAttribute(DONE) || el.__lgRefract) return;
+      el.__lgRefract = true;
+      var cs = getComputedStyle(el);
+      var radius = parseFloat(cs.borderTopLeftRadius) || 24;
+      if (cs.position === "static") el.style.position = "relative";
+      if (cs.overflow === "visible") el.style.overflow = "hidden";
+      var rect = el.getBoundingClientRect();
+      var isLarge = rect.width * rect.height > 9e4;
+      var dark = isDark(el);
+      var tex = el.hasAttribute("data-lg-clear") ? softTexture(dark) : isLarge ? softTexture(dark) : dark ? darkTexture() : TEXTURE;
+      var bd = document.createElement("div");
+      bd.className = "lg-refract-backdrop";
+      bd.setAttribute("aria-hidden", "true");
+      bd.style.cssText = "position:absolute;inset:0;z-index:0;pointer-events:none;background:" + tex + ";background-size:100% 100%;";
+      el.insertBefore(bd, el.firstChild);
+      var tint = document.createElement("div");
+      tint.className = "lg-refract-tint";
+      tint.setAttribute("aria-hidden", "true");
+      tint.style.cssText = "position:absolute;inset:0;z-index:1;pointer-events:none;background:" + (isDark(el) ? "rgba(30,34,48,.20)" : "rgba(255,255,255,.16)") + ";";
+      el.appendChild(tint);
+      Array.prototype.forEach.call(el.children, function(c) {
+        if (c === bd || c === tint) return;
+        var p = getComputedStyle(c).position;
+        if (p === "static" || p === "") {
+          c.style.position = "relative";
+          c.style.zIndex = "2";
+        }
+      });
+      el.setAttribute(DONE, "");
+      try {
+        var glass = createGlass(bd, {
+          fit: true,
+          radius,
+          refraction: el.hasAttribute("data-lg-refract-strong") ? 30 : 22,
+          bezel: el.hasAttribute("data-lg-rod") ? 1 : 0.62,
+          curvature: el.hasAttribute("data-lg-rod") ? 2.5 : 4,
+          chroma: 0.15,
+          blur: 0.5,
+          specular: 0.5,
+          fallback: "blur(14px) saturate(1.7)"
+        });
+        el.__lgGlass = glass;
+      } catch (e) {
+        try {
+          console.warn("[liquid-glass] refraction skipped:", e && e.message);
+        } catch (_) {
+        }
+      }
+    }
+    function init(opts) {
+      opts = opts || {};
+      var sels = opts.selectors || [MARK];
+      sels.forEach(function(s) {
+        try {
+          document.querySelectorAll(s).forEach(enhance);
+        } catch (e) {
+        }
+      });
+      try {
+        document.querySelectorAll("[" + MARK + "]").forEach(enhance);
+      } catch (e) {
+      }
+    }
+    var api = { init, enhance };
+    window.liquidRefraction = api;
+    window.liquidGlass = api;
+  })();
+})();
