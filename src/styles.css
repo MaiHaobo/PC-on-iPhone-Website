@@ -3,11 +3,22 @@
    ============================================================ */
 
 :root {
+  /* Animated wallpaper backdrop — a looping video of a cat eating a snack
+     through a shattered screen. The page paints the video full-screen, and
+     each glass's refracting copy plays the SAME video, aligned to the exact
+     pixels behind it, so refraction shows the real moving backdrop.
+     --lg-wallpaper is the static poster (also the fallback / reduced-motion). */
+  --lg-wallpaper: url("/PC-on-iPhone-Website/wallpaper-poster.webp");
+  --lg-video: "/PC-on-iPhone-Website/wallpaper-anim.webm";
+  --lg-video-copy: "/PC-on-iPhone-Website/wallpaper-anim-small.webm";
+
   /* Colour --------------------------------------------------- */
   --page: #ffffff;
-  --ink: #14161d;
-  --ink-soft: rgba(20, 22, 29, 0.66);
-  --ink-faint: rgba(20, 22, 29, 0.42);
+  --ink: #0e1016;
+  --ink-soft: rgba(14, 16, 22, 0.8);
+  --ink-faint: rgba(14, 16, 22, 0.6);
+  /* Readability halo over the busy animated wallpaper. */
+  --ink-halo: 0 1px 2px rgba(255, 255, 255, 0.9), 0 0 12px rgba(255, 255, 255, 0.75);
   --tint: #2f6ae0;
   --tint-2: #7a3ff2;
 
@@ -36,9 +47,10 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --page: #000000;
-    --ink: #f5f6fa;
-    --ink-soft: rgba(245, 246, 250, 0.68);
-    --ink-faint: rgba(245, 246, 250, 0.42);
+    --ink: #ffffff;
+    --ink-soft: rgba(255, 255, 255, 0.86);
+    --ink-faint: rgba(255, 255, 255, 0.66);
+    --ink-halo: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 14px rgba(0, 0, 0, 0.65);
     --tint: #4c8dff;
     --tint-2: #9a6bff;
 
@@ -73,25 +85,48 @@ body {
   background: var(--page);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  text-shadow: var(--ink-halo);
   overflow-x: clip;
 }
 
-/* Page backdrop: 纯色底 + 极淡的光晕
-   （毛玻璃需要有东西可模糊，这层光晕就是它的“前景”） */
+/* Page backdrop: a looping video of a shattered screen with a cat eating a
+   snack. It is fixed/cover like the old wallpaper. The tint layer on top keeps
+   body text readable; the glass refracting copies play the SAME video aligned
+   to the pixels behind each glass (glisse-style true refraction). */
+.lg-bg-video {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  background: var(--lg-wallpaper) center / cover no-repeat;
+}
+
+/* Readability tint above the video, below the content. */
 body::before {
   content: "";
   position: fixed;
-  inset: -10%;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(38vmax 30vmax at 16% 4%, rgba(76, 141, 255, 0.38), transparent 62%),
-    radial-gradient(32vmax 26vmax at 86% 10%, rgba(154, 107, 255, 0.32), transparent 64%),
-    radial-gradient(36vmax 30vmax at 64% 96%, rgba(24, 214, 190, 0.26), transparent 66%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.48) 30%, rgba(255, 255, 255, 0.62) 100%);
 }
 
 @media (prefers-color-scheme: dark) {
-  body::before { opacity: 0.5; }
+  :root {
+    --lg-wallpaper: url("/PC-on-iPhone-Website/wallpaper-poster.webp");
+  }
+  body::before {
+    background: linear-gradient(180deg, rgba(12, 13, 20, 0.4) 0%, rgba(12, 13, 20, 0.58) 30%, rgba(12, 13, 20, 0.72) 100%);
+  }
+}
+
+/* Respect reduced motion: freeze video on its poster. */
+@media (prefers-reduced-motion: reduce) {
+  .lg-bg-video { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -265,6 +300,7 @@ main {
 }
 
 .site-nav-wrap .site-nav { pointer-events: auto; }
+.site-nav, .nav-cta, .btn, .lang-switch { text-shadow: none; }
 
 .site-nav {
   display: flex;
@@ -507,6 +543,14 @@ main {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  text-shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  .hero h1 .grad {
+    background: linear-gradient(105deg, #7fb0ff 0%, #b98cff 46%, #4fe0c4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
 }
 
 .hero-sub {

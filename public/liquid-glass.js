@@ -1,22 +1,5 @@
 (() => {
-  var __defProp = Object.defineProperty;
-  var __getOwnPropSymbols = Object.getOwnPropertySymbols;
-  var __hasOwnProp = Object.prototype.hasOwnProperty;
-  var __propIsEnum = Object.prototype.propertyIsEnumerable;
-  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-  var __spreadValues = (a, b) => {
-    for (var prop in b || (b = {}))
-      if (__hasOwnProp.call(b, prop))
-        __defNormalProp(a, prop, b[prop]);
-    if (__getOwnPropSymbols)
-      for (var prop of __getOwnPropSymbols(b)) {
-        if (__propIsEnum.call(b, prop))
-          __defNormalProp(a, prop, b[prop]);
-      }
-    return a;
-  };
-
-  // public/liquid-glass-engine.js
+  // liquid-glass-engine.js
   var NS = "http://www.w3.org/2000/svg";
   var XLINK = "http://www.w3.org/1999/xlink";
   var NEUTRAL = 128;
@@ -55,10 +38,9 @@
   var MAP_KEYS = ["width", "height", "radius", "bezel", "curvature", "ior", "invert", "specular", "specularWidth", "lightAngle"];
   var engine = detectEngine();
   function detectEngine() {
-    var _a;
     if (typeof navigator === "undefined") return "unknown";
-    const brands = (_a = navigator.userAgentData) == null ? void 0 : _a.brands;
-    if (brands == null ? void 0 : brands.some((b) => /Chromium/.test(b.brand))) return "blink";
+    const brands = navigator.userAgentData?.brands;
+    if (brands?.some((b) => /Chromium/.test(b.brand))) return "blink";
     const ua = navigator.userAgent;
     if (/Firefox\//.test(ua)) return "gecko";
     if (/AppleWebKit\//.test(ua) && !/Chrome\/|Chromium\/|Edg\//.test(ua)) return "webkit";
@@ -88,7 +70,7 @@
     return table;
   }
   function renderLensMap(options = {}, scale = 1) {
-    const p = __spreadValues(__spreadValues({}, DEFAULTS), options);
+    const p = { ...DEFAULTS, ...options };
     const w = Math.max(2, Math.round(p.width * scale));
     const h = Math.max(2, Math.round(p.height * scale));
     const canvas = document.createElement("canvas");
@@ -191,7 +173,7 @@
   }
   var svgRoot = null;
   function defsNode() {
-    if (svgRoot == null ? void 0 : svgRoot.isConnected) return svgRoot.firstChild;
+    if (svgRoot?.isConnected) return svgRoot.firstChild;
     svgRoot = document.createElementNS(NS, "svg");
     svgRoot.setAttribute("aria-hidden", "true");
     svgRoot.setAttribute("width", "0");
@@ -271,11 +253,10 @@
   }
   var uid = 0;
   function createGlass(target, options = {}) {
-    var _a, _b;
     const base = `lg${++uid}`;
-    const mode = (_a = options.mode) != null ? _a : "content";
-    const fallback = (_b = options.fallback) != null ? _b : "blur(12px) saturate(1.6)";
-    const p = __spreadValues(__spreadValues({}, DEFAULTS), pick(options));
+    const mode = options.mode ?? "content";
+    const fallback = options.fallback ?? "blur(12px) saturate(1.6)";
+    const p = { ...DEFAULTS, ...pick(options) };
     const flags = { fit: !!options.fit, clip: !!options.clip, sync: !!options.sync, hidden: !!options.hidden };
     const useBackdropURL = mode === "backdrop" && engine === "blink";
     const active = mode !== "backdrop" || useBackdropURL;
@@ -308,7 +289,7 @@
       box = { width: target.offsetWidth, height: target.offsetHeight };
       schedule();
     }) : null;
-    observer == null ? void 0 : observer.observe(target);
+    observer?.observe(target);
     function settle() {
       settleTimers.forEach(clearTimeout);
       settleTimers = [60, 250].map((ms) => setTimeout(schedule, ms));
@@ -405,7 +386,7 @@
         flush();
       },
       get params() {
-        return __spreadValues({}, p);
+        return { ...p };
       },
       get filterId() {
         return filter.id;
@@ -414,7 +395,7 @@
         destroyed = true;
         if (frame) cancelAnimationFrame(frame);
         settleTimers.forEach(clearTimeout);
-        observer == null ? void 0 : observer.disconnect();
+        observer?.disconnect();
         filter.remove();
         target.style.filter = "";
         target.style.backdropFilter = "";
@@ -430,11 +411,128 @@
   }
   var reducedMotion = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 
-  // public/liquid-refraction-entry.js
+  // liquid-refraction-entry.js
   (function() {
     "use strict";
     var DONE = "data-lg-refract";
     var MARK = "data-liquid-glass";
+    var COPY = "lg-refract-copy";
+    var VCLASS = "lg-refract-video";
+    var copies = [];
+    var listening = false;
+    var master = null;
+    var videoSrc = null;
+    var VW = 0, VH = 0;
+    function cssVar(name) {
+      return (getComputedStyle(document.documentElement).getPropertyValue(name) || "").trim();
+    }
+    function stripQuotes(s) {
+      return s.replace(/^["']|["']$/g, "");
+    }
+    function resolveVideoSrc() {
+      var copyVar = cssVar("--lg-video-copy");
+      if (copyVar) return stripQuotes(copyVar);
+      var full = cssVar("--lg-video");
+      if (full) return stripQuotes(full);
+      return "/PC-on-iPhone-Website/wallpaper-anim-small.webm";
+    }
+    function ensureMaster() {
+      master = document.querySelector(".lg-bg-video");
+      if (master) return master;
+      master = document.createElement("video");
+      master.className = "lg-bg-video";
+      master.setAttribute("aria-hidden", "true");
+      master.muted = true;
+      master.loop = true;
+      master.autoplay = true;
+      master.playsInline = true;
+      var base = stripQuotes(cssVar("--lg-video")) || "/PC-on-iPhone-Website/wallpaper-anim.webm";
+      var s = document.createElement("source");
+      s.src = base;
+      s.type = "video/webm";
+      master.appendChild(s);
+      var s2 = document.createElement("source");
+      s2.src = base.replace(/\.webm$/, ".mp4");
+      s2.type = "video/mp4";
+      master.appendChild(s2);
+      var parent = document.body || document.documentElement;
+      parent.insertBefore(master, parent.firstChild);
+      return master;
+    }
+    function playQuietly(v) {
+      try {
+        var p = v.play();
+        if (p && p.catch) p.catch(function() {
+        });
+      } catch (e) {
+      }
+    }
+    function coverMetrics(vw, vh) {
+      var s = Math.max(vw / VW, vh / VH);
+      return { w: VW * s, h: VH * s, ox: (vw - VW * s) / 2, oy: (vh - VH * s) / 2 };
+    }
+    function measureVideo() {
+      videoSrc = resolveVideoSrc();
+      if (!VW || !VH) {
+        var probe = document.createElement("video");
+        probe.preload = "auto";
+        probe.muted = true;
+        probe.onloadedmetadata = function() {
+          VW = probe.videoWidth || 780;
+          VH = probe.videoHeight || 1688;
+          sync();
+        };
+        probe.onerror = function() {
+          VW = 780;
+          VH = 1688;
+          sync();
+        };
+        probe.src = videoSrc;
+      }
+      sync();
+    }
+    function sync() {
+      if (!VW || !VH) return;
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var met = coverMetrics(vw, vh);
+      for (var i = 0; i < copies.length; i++) {
+        var rec = copies[i];
+        if (!rec.el.isConnected) continue;
+        var r = rec.el.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        var v = rec.video;
+        v.style.width = met.w + "px";
+        v.style.height = met.h + "px";
+        v.style.left = met.ox - r.left + "px";
+        v.style.top = met.oy - r.top + "px";
+      }
+    }
+    var lastSync = 0;
+    function tick(now) {
+      if (master && !master.paused && master.readyState >= 2) {
+        var t = master.currentTime;
+        if (now - lastSync > 50) {
+          for (var i = 0; i < copies.length; i++) {
+            var v = copies[i].video;
+            if (v.readyState >= 2 && Math.abs(v.currentTime - t) > 0.05) {
+              try {
+                v.currentTime = t;
+              } catch (e) {
+              }
+            }
+          }
+          lastSync = now;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    function startListening() {
+      if (listening) return;
+      listening = true;
+      window.addEventListener("scroll", sync, { passive: true });
+      window.addEventListener("resize", sync);
+      requestAnimationFrame(tick);
+    }
     function enhance(el) {
       if (el.hasAttribute(DONE) || el.__lgRefract) return;
       el.__lgRefract = true;
@@ -442,31 +540,61 @@
       var cs = getComputedStyle(el);
       var radius = parseFloat(cs.borderTopLeftRadius) || 22;
       var strong = el.hasAttribute("data-lg-refract-strong");
+      var area = el.offsetWidth * el.offsetHeight;
+      if (area > 8e4 && !strong) {
+        el.setAttribute(DONE, "");
+        return;
+      }
+      var copy = document.createElement("div");
+      copy.className = COPY;
+      copy.setAttribute("aria-hidden", "true");
+      var v = document.createElement("video");
+      v.className = VCLASS;
+      v.setAttribute("aria-hidden", "true");
+      v.muted = true;
+      v.loop = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.preload = "auto";
+      v.src = videoSrc || resolveVideoSrc();
+      copy.appendChild(v);
+      el.insertBefore(copy, el.firstChild);
+      playQuietly(v);
+      copies.push({ el, copy, video: v });
       el.setAttribute(DONE, "");
       try {
-        var glass = createGlass(el, {
-          mode: "backdrop",
-          // refract the real backdrop (Chromium); blur fallback elsewhere
+        var glass = createGlass(copy, {
+          mode: "content",
           fit: true,
           radius,
-          refraction: strong ? 16 : 11,
-          bezel: 0.62,
+          refraction: strong ? 28 : 17,
+          bezel: 0.7,
           curvature: 4,
-          chroma: 0.06,
-          blur: 3,
-          specular: 0.4,
-          fallback: "blur(18px) saturate(1.6) brightness(1.02)"
+          chroma: 0.1,
+          blur: 0,
+          specular: 0.6,
+          fallback: "none"
         });
         el.__lgGlass = glass;
       } catch (e) {
         try {
-          console.warn("[liquid-glass] backdrop refraction skipped:", e && e.message);
+          console.warn("[liquid-glass] refraction skipped:", e && e.message);
         } catch (_) {
         }
       }
+      startListening();
+      sync();
     }
     function init(opts) {
       opts = opts || {};
+      ensureMaster();
+      playQuietly(master);
+      try {
+        master.addEventListener("playing", function() {
+          for (var i = 0; i < copies.length; i++) playQuietly(copies[i].video);
+        });
+      } catch (e) {
+      }
       var sels = opts.selectors || [MARK];
       sels.forEach(function(s) {
         try {
@@ -478,8 +606,10 @@
         document.querySelectorAll("[" + MARK + "]").forEach(enhance);
       } catch (e) {
       }
+      measureVideo();
+      sync();
     }
-    var api = { init, enhance };
+    var api = { init, enhance, sync };
     window.liquidRefraction = api;
     window.liquidGlass = api;
   })();

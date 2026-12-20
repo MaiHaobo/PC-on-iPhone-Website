@@ -1,32 +1,54 @@
 /*!
- * liquid-glass.css — companion to liquid-glass.js (real-backdrop refraction).
+ * liquid-glass.css — companion to liquid-glass.js (glisse-style refraction).
  *
- * The glass is transparent: the REAL page content behind it shows through and
- * is bent by an SVG displacement filter that liquid-glass.js attaches to
- * `backdrop-filter` (Chromium). Where `backdrop-filter: url()` is unsupported
- * (WebKit/iOS), the engine falls back to a plain blur of that same real
- * content. This file supplies only the material cues: a faint tint, a lit rim,
- * a soft edge and shadow. There is NO painted backdrop and NO grid — the
- * backdrop is always whatever is actually behind the element.
+ * The page backdrop is a real, fixed wallpaper. liquid-glass.js inserts an
+ * aligned copy of that wallpaper inside each glass and bends it with an SVG
+ * displacement filter via plain `filter: url()` — which works on WebKit/iOS
+ * as well as Chromium. This file supplies the material cues: a light tint, a
+ * lit rim, a soft edge and shadow. No fabricated texture, no grid.
  *
  * Selectors use a doubled attribute (0,2,0) to win over host projects'
  * single-class rules (.glass, .glass-card, .site-nav) regardless of order.
  */
 
+/* The refracting wallpaper copy: liquid-glass.js puts a <video> inside that
+   plays the SAME looping video as the page backdrop, sized/positioned to show
+   exactly the pixels behind this glass at its viewport position. The engine
+   bends this copy with an SVG displacement filter. Sits below glass content. */
+.lg-refract-copy {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: var(--lg-wallpaper);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.lg-refract-video {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-refract-video { display: none; }
+}
+
 [data-liquid-glass][data-liquid-glass] {
-  --lg-glass: rgb(255 255 255 / 0.3);
-  --lg-glass-active: rgb(255 255 255 / 0.42);
+  --lg-glass: rgb(255 255 255 / 0.1);
+  --lg-glass-active: rgb(255 255 255 / 0.18);
   --lg-edge: rgb(255 255 255 / 0.95);
-  --lg-drop: rgb(20 30 60 / 0.2);
+  --lg-drop: rgb(10 10 30 / 0.28);
 
   isolation: isolate;
-  /* Translucent tint: the REAL page content behind still shows through, but
-     there is enough body for the glass to read as a surface on WebKit (where
-     geometric refraction is unavailable and only a blur fallback runs). */
+  /* Light tint so the refracted wallpaper copy beneath reads clearly. */
   background-color: var(--lg-glass) !important;
-  /* Backdrop-filter is controlled by liquid-glass.js: inline `url(#lens)` on
-     Chromium (real refraction), plain blur of the REAL content on WebKit.
-     Not !important, so the engine can take over. These are the no-JS fallback. */
+  /* No-JS / pre-enhance fallback only. Once the copy is inserted, the real
+     backdrop comes from .lg-refract-copy (which the engine filters). */
   -webkit-backdrop-filter: blur(18px) saturate(1.7) brightness(1.02);
   backdrop-filter: blur(18px) saturate(1.7) brightness(1.02);
   /* Layered rim: crisp bright top edge, soft glow from above, faint side/
