@@ -63,6 +63,9 @@
   --lg-edge: rgb(255 255 255 / 0.95);
   --lg-drop: rgb(10 10 30 / 0.28);
 
+  /* Positioning context for the refracted backdrop layer (.lg-drawn, inset: 0).
+     Buttons are inline-flex by default, so the glass needs this itself. */
+  position: relative;
   isolation: isolate;
   /* Light tint so the refracted wallpaper copy beneath reads clearly. */
   background-color: var(--lg-glass) !important;

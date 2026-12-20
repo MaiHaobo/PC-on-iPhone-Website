@@ -1,5 +1,5 @@
 (() => {
-  // liquid-glass-engine.js
+  // public/liquid-glass-engine.js
   var NS = "http://www.w3.org/2000/svg";
   var XLINK = "http://www.w3.org/1999/xlink";
   var NEUTRAL = 128;
@@ -38,9 +38,10 @@
   var MAP_KEYS = ["width", "height", "radius", "bezel", "curvature", "ior", "invert", "specular", "specularWidth", "lightAngle"];
   var engine = detectEngine();
   function detectEngine() {
+    var _a;
     if (typeof navigator === "undefined") return "unknown";
-    const brands = navigator.userAgentData?.brands;
-    if (brands?.some((b) => /Chromium/.test(b.brand))) return "blink";
+    const brands = (_a = navigator.userAgentData) == null ? void 0 : _a.brands;
+    if (brands == null ? void 0 : brands.some((b) => /Chromium/.test(b.brand))) return "blink";
     const ua = navigator.userAgent;
     if (/Firefox\//.test(ua)) return "gecko";
     if (/AppleWebKit\//.test(ua) && !/Chrome\/|Chromium\/|Edg\//.test(ua)) return "webkit";
@@ -173,7 +174,7 @@
   }
   var svgRoot = null;
   function defsNode() {
-    if (svgRoot?.isConnected) return svgRoot.firstChild;
+    if (svgRoot == null ? void 0 : svgRoot.isConnected) return svgRoot.firstChild;
     svgRoot = document.createElementNS(NS, "svg");
     svgRoot.setAttribute("aria-hidden", "true");
     svgRoot.setAttribute("width", "0");
@@ -253,9 +254,10 @@
   }
   var uid = 0;
   function createGlass(target, options = {}) {
+    var _a, _b;
     const base = `lg${++uid}`;
-    const mode = options.mode ?? "content";
-    const fallback = options.fallback ?? "none";
+    const mode = (_a = options.mode) != null ? _a : "content";
+    const fallback = (_b = options.fallback) != null ? _b : "none";
     const p = { ...DEFAULTS, ...pick(options) };
     const flags = { fit: !!options.fit, clip: !!options.clip, sync: !!options.sync, hidden: !!options.hidden };
     const useBackdropURL = mode === "backdrop" && engine === "blink";
@@ -289,7 +291,7 @@
       box = { width: target.offsetWidth, height: target.offsetHeight };
       schedule();
     }) : null;
-    observer?.observe(target);
+    observer == null ? void 0 : observer.observe(target);
     function settle() {
       settleTimers.forEach(clearTimeout);
       settleTimers = [60, 250].map((ms) => setTimeout(schedule, ms));
@@ -395,7 +397,7 @@
         destroyed = true;
         if (frame) cancelAnimationFrame(frame);
         settleTimers.forEach(clearTimeout);
-        observer?.disconnect();
+        observer == null ? void 0 : observer.disconnect();
         filter.remove();
         target.style.filter = "";
         target.style.backdropFilter = "";
@@ -411,16 +413,18 @@
   }
   var reducedMotion = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 
-  // liquid-refraction-entry.js
+  // public/liquid-refraction-entry.js
   (function() {
     "use strict";
     var DONE = "data-lg-refract";
     var MARK = "data-liquid-glass";
     var COPY = "lg-refract-copy";
     var VCLASS = "lg-refract-video";
+    var BUTTONS = "button:not(.filter-btn), .btn, .nav-cta, .nav-toggle, .lang-picker__btn, .lang-switch";
     var copies = [];
     var optics = [];
     var listening = false;
+    var watching = false;
     var master = null;
     var videoSrc = null;
     var VW = 0, VH = 0;
@@ -451,14 +455,14 @@
       master.autoplay = true;
       master.playsInline = true;
       var base = stripQuotes(cssVar("--lg-video")) || "/PC-on-iPhone-Website/wallpaper-anim.webm";
-      var s = document.createElement("source");
-      s.src = base;
-      s.type = "video/webm";
-      master.appendChild(s);
       var s2 = document.createElement("source");
       s2.src = base.replace(/\.webm$/, ".mp4");
       s2.type = "video/mp4";
       master.appendChild(s2);
+      var s = document.createElement("source");
+      s.src = base;
+      s.type = "video/webm";
+      master.appendChild(s);
       var parent = document.body || document.documentElement;
       parent.insertBefore(master, parent.firstChild);
       return master;
@@ -568,7 +572,13 @@
           saturate: 1.5,
           rim: 0.4
         };
-        var lens = GO.createOpticLens(el, master, GO.GLASS, { tune });
+        var optic = { tune };
+        if (GO.createDrawnLens && GO.drawsLens && GO.drawsLens()) {
+          optic.instead = function() {
+            return GO.createDrawnLens(el, master, GO.GLASS);
+          };
+        }
+        var lens = GO.createOpticLens(el, master, GO.GLASS, optic);
         optics.push({ el, lens, active: false });
         el.__lgGlass = lens;
         if (master && master.readyState >= 2) {
@@ -621,10 +631,69 @@
       }
       sync();
     }
+    function bindPress(el) {
+      if (el.__lgBound) return;
+      el.__lgBound = true;
+      el.addEventListener("pointermove", function(e) {
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        el.style.setProperty("--lg-x", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+        el.style.setProperty("--lg-y", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+      }, { passive: true });
+      var down = function(e) {
+        if (e.button === void 0 || e.button <= 0) el.setAttribute("data-lg-pressed", "");
+      };
+      var up = function() {
+        el.removeAttribute("data-lg-pressed");
+      };
+      el.addEventListener("pointerdown", down, { passive: true });
+      el.addEventListener("pointerup", up, { passive: true });
+      el.addEventListener("pointercancel", up, { passive: true });
+      el.addEventListener("pointerleave", up, { passive: true });
+    }
+    function waitForLayout(el) {
+      if (el.__lgWait) return;
+      el.__lgWait = true;
+      var retry = function() {
+        if (!el.offsetWidth || !el.offsetHeight) return;
+        el.__lgWait = false;
+        if (el.__lgRO) {
+          try {
+            el.__lgRO.disconnect();
+          } catch (e) {
+          }
+          el.__lgRO = null;
+        }
+        enhance(el);
+      };
+      if (window.ResizeObserver) {
+        try {
+          el.__lgRO = new ResizeObserver(retry);
+          el.__lgRO.observe(el);
+          return;
+        } catch (e) {
+        }
+      }
+      window.addEventListener("resize", retry);
+      el.__lgRetry = retry;
+    }
     function enhance(el) {
-      if (el.hasAttribute(DONE) || el.__lgRefract) return;
-      el.__lgRefract = true;
+      if (!el || el.hasAttribute(DONE) || el.__lgRefract) return;
       if (!el.hasAttribute(MARK)) el.setAttribute(MARK, "");
+      var isButton = false;
+      try {
+        isButton = el.matches(BUTTONS);
+      } catch (e) {
+      }
+      if (isButton) {
+        if (!el.hasAttribute("data-lg-interactive")) el.setAttribute("data-lg-interactive", "");
+        bindPress(el);
+      }
+      if (!el.offsetWidth || !el.offsetHeight) {
+        waitForLayout(el);
+        return;
+      }
+      el.__lgRefract = true;
       var cs = getComputedStyle(el);
       var radius = parseFloat(cs.borderTopLeftRadius) || 22;
       var strong = el.hasAttribute("data-lg-refract-strong");
@@ -638,6 +707,31 @@
       el.setAttribute(DONE, "");
       startListening();
     }
+    function enhanceMatches(root) {
+      if (!root || root.nodeType !== 1) return;
+      try {
+        if (root.matches(BUTTONS)) enhance(root);
+        var list = root.querySelectorAll(BUTTONS);
+        for (var i = 0; i < list.length; i++) enhance(list[i]);
+      } catch (e) {
+      }
+    }
+    function watchDynamic() {
+      if (watching || !window.MutationObserver) return;
+      watching = true;
+      try {
+        var mo = new MutationObserver(function(muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var added = muts[i].addedNodes;
+            for (var j = 0; j < added.length; j++) {
+              if (added[j].nodeType === 1) enhanceMatches(added[j]);
+            }
+          }
+        });
+        mo.observe(document.documentElement || document.body, { childList: true, subtree: true });
+      } catch (e) {
+      }
+    }
     function init(opts) {
       opts = opts || {};
       GO = window.GlisseOptics || null;
@@ -650,9 +744,13 @@
           for (var i = 0; i < copies.length; i++) playQuietly(copies[i].video);
           activateOptics();
         });
+        master.addEventListener("loadeddata", activateOptics);
+        master.addEventListener("canplay", activateOptics);
+        master.addEventListener("timeupdate", activateOptics);
       } catch (e) {
       }
-      var sels = opts.selectors || [MARK];
+      var sels = (opts.selectors || [MARK]).slice();
+      if (sels.indexOf(BUTTONS) < 0) sels.push(BUTTONS);
       sels.forEach(function(s) {
         try {
           document.querySelectorAll(s).forEach(enhance);
@@ -665,6 +763,7 @@
       }
       measureVideo();
       sync();
+      watchDynamic();
     }
     var api = { init, enhance, sync };
     window.liquidRefraction = api;

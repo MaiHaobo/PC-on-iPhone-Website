@@ -8,14 +8,19 @@
  *     The video is uploaded as a WebGL texture and a shader bends the part under
  *     each glass through its bevel (with dispersion, frost and tint). This is
  *     the ONLY way Safari bends a backdrop: it cannot filter a backdrop with an
- *     SVG filter, and filtering HTML with one is prohibitively slow. Requires
- *     the separate `glisse-optics.js` script (built from 0kzh/glisse's optics.ts).
+ *     SVG filter, and filtering HTML with one is prohibitively slow. If a video
+ *     texture can't be read directly, glisse's `drawn` backend takes over: it
+ *     paints the video frame into a 2D canvas, uploads THAT as a texture and
+ *     bends it under the lens. That second path is what keeps refraction alive
+ *     on iOS. Requires the separate `glisse-optics.js` script.
  *
  *  2. Chromium / others — the SVG `filter: url()` backend. Each glass gets an
  *     inner copy playing the SAME video, aligned to the exact pixels behind it;
  *     the engine bends that copy. No fake texture, no grid.
  *
  * Large content cards are skipped (glisse's VAST rule) so text stays crisp.
+ * Every interactive control (buttons, CTAs, pills) gets `data-liquid-glass`
+ * plus the pointer-following highlight the stylesheet expects.
  * Bundled by esbuild into liquid-glass.js (IIFE).
  */
 import { createGlass } from './liquid-glass-engine.js';
@@ -26,9 +31,11 @@ import { createGlass } from './liquid-glass-engine.js';
   var MARK = 'data-liquid-glass';
   var COPY = 'lg-refract-copy';
   var VCLASS = 'lg-refract-video';
+  var BUTTONS = 'button:not(.filter-btn), .btn, .nav-cta, .nav-toggle, .lang-picker__btn, .lang-switch';
   var copies = [];              // SVG backend records
   var optics = [];              // WebGL backend lenses
   var listening = false;
+  var watching = false;
   var master = null;            // the full-screen background <video>
   var videoSrc = null;          // resolved absolute URL of the copy video
   var VW = 0, VH = 0;           // intrinsic video size
@@ -60,10 +67,12 @@ import { createGlass } from './liquid-glass-engine.js';
     master.autoplay = true;
     master.playsInline = true;
     var base = stripQuotes(cssVar('--lg-video')) || '/PC-on-iPhone-Website/wallpaper-anim.webm';
-    var s = document.createElement('source');
-    s.src = base; s.type = 'video/webm'; master.appendChild(s);
+    // MP4 (H.264) first: iOS Safari plays it everywhere; WebM/VP9 is the
+    // smaller copy for browsers that take it.
     var s2 = document.createElement('source');
     s2.src = base.replace(/\.webm$/, '.mp4'); s2.type = 'video/mp4'; master.appendChild(s2);
+    var s = document.createElement('source');
+    s.src = base; s.type = 'video/webm'; master.appendChild(s);
     var parent = document.body || document.documentElement;
     parent.insertBefore(master, parent.firstChild);
     return master;
@@ -164,7 +173,14 @@ import { createGlass } from './liquid-glass-engine.js';
         saturate: 1.5,
         rim: 0.4
       };
-      var lens = GO.createOpticLens(el, master, GO.GLASS, { tune: tune });
+      var optic = { tune: tune };
+      // iOS Safari often refuses a direct video texture upload; glisse's drawn
+      // backend paints the frame through a 2D canvas instead and keeps the
+      // lens bending. Wire it as the automatic fallback (same as glisse does).
+      if (GO.createDrawnLens && GO.drawsLens && GO.drawsLens()) {
+        optic.instead = function () { return GO.createDrawnLens(el, master, GO.GLASS); };
+      }
+      var lens = GO.createOpticLens(el, master, GO.GLASS, optic);
       optics.push({ el: el, lens: lens, active: false });
       el.__lgGlass = lens;
       if (master && master.readyState >= 2) {
@@ -204,10 +220,58 @@ import { createGlass } from './liquid-glass-engine.js';
     sync();
   }
 
+  // Pointer-following sheen + press feedback on interactive glass (CSS reads
+  // --lg-x / --lg-y and [data-lg-pressed]; see liquid-glass.css).
+  function bindPress(el) {
+    if (el.__lgBound) return;
+    el.__lgBound = true;
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      el.style.setProperty('--lg-x', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+      el.style.setProperty('--lg-y', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+    }, { passive: true });
+    var down = function (e) {
+      if (e.button === undefined || e.button <= 0) el.setAttribute('data-lg-pressed', '');
+    };
+    var up = function () { el.removeAttribute('data-lg-pressed'); };
+    el.addEventListener('pointerdown', down, { passive: true });
+    el.addEventListener('pointerup', up, { passive: true });
+    el.addEventListener('pointercancel', up, { passive: true });
+    el.addEventListener('pointerleave', up, { passive: true });
+  }
+
+  function waitForLayout(el) {
+    if (el.__lgWait) return;
+    el.__lgWait = true;
+    var retry = function () {
+      if (!el.offsetWidth || !el.offsetHeight) return;
+      el.__lgWait = false;
+      if (el.__lgRO) { try { el.__lgRO.disconnect(); } catch (e) {} el.__lgRO = null; }
+      enhance(el);
+    };
+    if (window.ResizeObserver) {
+      try {
+        el.__lgRO = new ResizeObserver(retry);
+        el.__lgRO.observe(el);
+        return;
+      } catch (e) {}
+    }
+    window.addEventListener('resize', retry);
+    el.__lgRetry = retry;
+  }
+
   function enhance(el) {
-    if (el.hasAttribute(DONE) || el.__lgRefract) return;
-    el.__lgRefract = true;
+    if (!el || el.hasAttribute(DONE) || el.__lgRefract) return;
     if (!el.hasAttribute(MARK)) el.setAttribute(MARK, '');
+    var isButton = false;
+    try { isButton = el.matches(BUTTONS); } catch (e) {}
+    if (isButton) {
+      if (!el.hasAttribute('data-lg-interactive')) el.setAttribute('data-lg-interactive', '');
+      bindPress(el);
+    }
+    if (!el.offsetWidth || !el.offsetHeight) { waitForLayout(el); return; }
+    el.__lgRefract = true;
 
     var cs = getComputedStyle(el);
     var radius = parseFloat(cs.borderTopLeftRadius) || 22;
@@ -227,6 +291,33 @@ import { createGlass } from './liquid-glass-engine.js';
     startListening();
   }
 
+  // Controls rebuilt by scripts (language pickers, filters) must be picked up
+  // again — otherwise they fall back to plain text on a transparent pill.
+  function enhanceMatches(root) {
+    if (!root || root.nodeType !== 1) return;
+    try {
+      if (root.matches(BUTTONS)) enhance(root);
+      var list = root.querySelectorAll(BUTTONS);
+      for (var i = 0; i < list.length; i++) enhance(list[i]);
+    } catch (e) {}
+  }
+
+  function watchDynamic() {
+    if (watching || !window.MutationObserver) return;
+    watching = true;
+    try {
+      var mo = new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          var added = muts[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            if (added[j].nodeType === 1) enhanceMatches(added[j]);
+          }
+        }
+      });
+      mo.observe(document.documentElement || document.body, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
   function init(opts) {
     opts = opts || {};
     GO = window.GlisseOptics || null;
@@ -240,15 +331,20 @@ import { createGlass } from './liquid-glass-engine.js';
         for (var i = 0; i < copies.length; i++) playQuietly(copies[i].video);
         activateOptics();
       });
+      master.addEventListener('loadeddata', activateOptics);
+      master.addEventListener('canplay', activateOptics);
+      master.addEventListener('timeupdate', activateOptics);
     } catch (e) {}
 
-    var sels = opts.selectors || [MARK];
+    var sels = (opts.selectors || [MARK]).slice();
+    if (sels.indexOf(BUTTONS) < 0) sels.push(BUTTONS);
     sels.forEach(function (s) {
       try { document.querySelectorAll(s).forEach(enhance); } catch (e) {}
     });
     try { document.querySelectorAll('[' + MARK + ']').forEach(enhance); } catch (e) {}
     measureVideo();
     sync();
+    watchDynamic();
   }
 
   var api = { init: init, enhance: enhance, sync: sync };

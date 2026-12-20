@@ -377,26 +377,28 @@ main {
   corner-shape: squircle;
   font-size: 0.9rem;
   font-weight: 600;
-  background: #16181f;
+  /* 纯色仅作 no-JS 降级；液态玻璃接管后改用半透明蓝色 tint 玻璃 */
+  background-color: rgb(41 112 255 / 0.82);
   color: #fff;
+  text-shadow: 0 1px 1px rgba(8, 28, 86, 0.28);
   white-space: nowrap;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .nav-cta:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 22px -6px rgba(20, 30, 60, 0.35);
 }
 
-/* 深色模式下 CTA 反色，避免黑底黑按钮看不清 */
-@media (prefers-color-scheme: dark) {
-  .nav-cta {
-    background: #f5f6fa;
-    color: #0c0d12;
-  }
-  .nav-cta:hover {
-    box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.6);
-  }
+/* 导航 CTA 的液态玻璃版本：蓝色作为玻璃 tint，而不是实心底色
+   （三连属性提升特异性，深色模式也保持蓝色玻璃） */
+.nav-cta[data-liquid-glass][data-liquid-glass][data-liquid-glass] {
+  --lg-glass: rgb(41 112 255 / 0.78);
+  --lg-glass-active: rgb(41 112 255 / 0.9);
+  --lg-edge: rgb(255 255 255 / 0.92);
+  --lg-drop: rgb(20 70 220 / 0.5);
+}
+.nav-cta[data-liquid-glass][data-liquid-glass][data-liquid-glass]:hover {
+  --lg-glass: rgb(41 112 255 / 0.88);
 }
 
 .nav-toggle {
@@ -453,7 +455,9 @@ main {
 }
 
 /* ============================================================
-   Buttons
+   Buttons — liquid-glass controls
+   旧样式（纯色/描边）仅作 no-JS 降级；JS 给按钮加上
+   data-liquid-glass 后，材质完全由液态玻璃层接管（折射 + rim + 高光）。
    ============================================================ */
 
 .btn {
@@ -473,30 +477,33 @@ main {
 }
 
 .btn--primary {
-  background: linear-gradient(135deg, #2f7dff, #1c5af0 55%, #4a5cf0);
+  /* no-JS 降级底色；液态玻璃生效后 alpha 由 --lg-glass 控制 */
+  background-color: rgb(41 112 255 / 0.82);
   color: #fff;
-  box-shadow:
-    0 12px 30px -12px rgba(20, 80, 224, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  text-shadow: 0 1px 1px rgba(8, 28, 86, 0.28);
 }
 
-.btn--primary:hover {
-  box-shadow:
-    0 16px 38px -12px rgba(20, 80, 224, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+/* 主按钮的液态玻璃版本：蓝色做玻璃 tint，背景仍可折射 */
+.btn.btn--primary[data-liquid-glass][data-liquid-glass] {
+  --lg-glass: rgb(41 112 255 / 0.78);
+  --lg-glass-active: rgb(41 112 255 / 0.9);
+  --lg-edge: rgb(255 255 255 / 0.92);
+  --lg-drop: rgb(20 70 220 / 0.5);
+}
+.btn.btn--primary[data-liquid-glass][data-liquid-glass]:hover {
+  --lg-glass: rgb(41 112 255 / 0.86);
 }
 
 .btn--primary svg { transition: transform 0.18s ease; }
 .btn--primary:hover svg { transform: translateX(3px); }
 
 .btn--ghost {
-  background: var(--lift);
+  background-color: var(--lift);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
 
 .btn:hover { transform: translateY(-2px); }
-.btn--ghost:hover { background: var(--lift-strong); }
 .btn:active { transform: translateY(0); }
 
 /* ============================================================

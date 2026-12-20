@@ -168,7 +168,10 @@ function initLiquidGlass() {
   }
   window.__lgApplied = true;
   window.liquidGlass.init({
-    selectors: [".glass", ".glass--sm", ".glass--md", ".site-nav", "#search-box", ".search-box"]
+    selectors: [
+      ".glass", ".glass--sm", ".glass--md", ".site-nav", "#search-box", ".search-box",
+      ".btn", ".nav-cta", ".nav-toggle", ".lang-picker__btn", ".lang-switch", ".filter-bar"
+    ]
   });
 }
 
