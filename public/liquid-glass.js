@@ -506,6 +506,13 @@
     function sync() {
       if (!VW || !VH) return;
       var vw = window.innerWidth, vh = window.innerHeight;
+      if (master && master.getBoundingClientRect) {
+        var mr = master.getBoundingClientRect();
+        if (mr.width > 0 && mr.height > 0) {
+          vw = mr.width;
+          vh = mr.height;
+        }
+      }
       var met = coverMetrics(vw, vh);
       for (var i = 0; i < copies.length; i++) {
         var rec = copies[i];

@@ -106,7 +106,14 @@ import { createGlass } from './liquid-glass-engine.js';
 
   function sync() {
     if (!VW || !VH) return;
+    // Use the master video's own box (it is 100lvh tall, taller than the
+    // visible viewport while iOS toolbars are shown) so the refracting copies
+    // stay pixel-aligned with the backdrop that is actually painted.
     var vw = window.innerWidth, vh = window.innerHeight;
+    if (master && master.getBoundingClientRect) {
+      var mr = master.getBoundingClientRect();
+      if (mr.width > 0 && mr.height > 0) { vw = mr.width; vh = mr.height; }
+    }
     var met = coverMetrics(vw, vh);
     for (var i = 0; i < copies.length; i++) {
       var rec = copies[i];

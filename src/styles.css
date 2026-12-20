@@ -70,10 +70,18 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  /* 不要在这里设背景色：根元素一旦有不透明背景，body 的背景就不再
-     传播到画布，而是绘制在 body 盒子上，从而盖住 z-index:-1 的
-     body::before 光晕层（首页“背景被白色挡住”的根因）。
-     底色统一交给 body，由它传播成画布底色。 */
+  /* Root paints the canvas: iOS Safari tints its top/bottom bars and paints
+     overscroll / safe-area strips with the page background, so a white
+     fallback showed up as white bands above and below the full-bleed
+     wallpaper. A blue gradient sampled from the wallpaper's top and bottom
+     edges keeps every exposed strip seamless. The animated video sits above
+     this (z-index:-2) and body stays transparent so the video is never
+     covered. */
+  background-color: #0f63bc;
+  background-image: linear-gradient(180deg, #10539e 0%, #0f63bc 55%, #0c85ef 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overscroll-behavior-y: none;
   overflow-x: clip;
 }
 
@@ -82,7 +90,7 @@ body {
   min-height: 100dvh;
   font-family: var(--font-sans);
   color: var(--ink);
-  background: var(--page);
+  background: transparent;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   text-shadow: var(--ink-halo);
@@ -95,10 +103,15 @@ body {
    to the pixels behind each glass (glisse-style true refraction). */
 .lg-bg-video {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   z-index: -2;
+  /* 100lvh = full screen height even while Safari's toolbars are showing,
+     so the video always bleeds under the status bar and home indicator
+     instead of leaving a strip of the page background. */
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100lvh;
   object-fit: cover;
   object-position: center;
   pointer-events: none;
