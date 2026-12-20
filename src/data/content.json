@@ -1,0 +1,1554 @@
+{
+ "zh": {
+  "home": {
+   "hero": {
+    "eyebrow": "内测中 · 欢迎体验",
+    "title": "<span>PC on iPhone</span>",
+    "sub": "作为 UTM 的优化版，PC on iPhone 是一款专为 iOS 打造的高性能虚拟机 (VM) 与系统模拟器。基于 QEMU，让你在 iPhone 和 iPad 上无缝运行 Windows、Linux 等桌面系统。",
+    "actions": [
+     {
+      "href": "#get-started",
+      "label": "开始"
+     },
+     {
+      "href": "./features.html",
+      "label": "了解功能"
+     }
+    ],
+    "meta": [
+     "内测中",
+     "要求：iOS 11 及以上版本，较好的体验需要iOS 15",
+     "安装包：标准版 148 MB / SE版 236 MB",
+     "基于 <a href=\"https://getutm.app\" rel=\"noopener\" target=\"_blank\">UTM</a> 优化"
+    ]
+   },
+   "highlights": {
+    "eyebrow": "核心亮点",
+    "title": "PC on iPhone 的特色"
+   },
+   "cards": [
+    {
+     "title": "基于 QEMU",
+     "desc": "基于 QEMU 全系统模拟（MMU、设备等）。",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path> <path d=\"m3.3 7 8.7 5 8.7-5\"></path> <path d=\"M12 22V12\"></path> </svg>"
+    },
+    {
+     "title": "支持30+处理器架构",
+     "desc": "包括 x86_64、ARM64 和 RISC-V。",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <rect height=\"16\" rx=\"2\" width=\"16\" x=\"4\" y=\"4\"></rect> <rect height=\"6\" width=\"6\" x=\"9\" y=\"9\"></rect> <path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path> <path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path> <path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path> <path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path> </svg>"
+    },
+    {
+     "title": "图形模式",
+     "desc": "使用 SPICE 与 QXL VGA 图形模式。",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <rect height=\"14\" rx=\"2\" ry=\"2\" width=\"20\" x=\"2\" y=\"3\"></rect> <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"></line> <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"></line> <path d=\"M12 13v-4\"></path> <path d=\"m9.5 10.5 2.5 2 2.5-2\"></path> </svg>"
+    },
+    {
+     "title": "文本终端模式",
+     "desc": "使用文本终端模式。",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <polyline points=\"4 17 10 11 4 5\"></polyline> <line x1=\"12\" x2=\"20\" y1=\"19\" y2=\"19\"></line> </svg>"
+    },
+    {
+     "title": "USB 设备直通",
+     "desc": "USB 设备直通。",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path> </svg>"
+    },
+    {
+     "title": "JIT 加速",
+     "desc": "基于 QEMU TCG JIT 加速。",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"></polygon> </svg>"
+    },
+    {
+     "title": "最新 API",
+     "desc": "采用最新 API，为 iOS 11 以上版本从头设计的前端。",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <polyline points=\"16 18 22 12 16 6\"></polyline> <polyline points=\"8 6 2 12 8 18\"></polyline> </svg>"
+    },
+    {
+     "title": "快速管理",
+     "desc": "直接在设备上新建、管理、移除虚拟机，支持管理缓存。",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <line x1=\"4\" x2=\"4\" y1=\"21\" y2=\"14\"></line> <line x1=\"4\" x2=\"4\" y1=\"10\" y2=\"3\"></line> <line x1=\"12\" x2=\"12\" y1=\"21\" y2=\"12\"></line> <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"3\"></line> <line x1=\"20\" x2=\"20\" y1=\"21\" y2=\"16\"></line> <line x1=\"20\" x2=\"20\" y1=\"12\" y2=\"3\"></line> <line x1=\"1\" x2=\"7\" y1=\"14\" y2=\"14\"></line> <line x1=\"9\" x2=\"15\" y1=\"8\" y2=\"8\"></line> <line x1=\"17\" x2=\"23\" y1=\"16\" y2=\"16\"></line> </svg>"
+    }
+   ],
+   "stepsHead": {
+    "eyebrow": "上手流程",
+    "title": "三步开始"
+   },
+   "steps": [
+    {
+     "title": "从 GitHub 下载",
+     "desc": "在 GitHub 仓库 Release 页面中下载安装包。"
+    },
+    {
+     "title": "完成安装和信任",
+     "desc": "使用签名工具签名安装，安装后在设置 &gt; 通用 &gt; VPN与设备管理中信任证书。"
+    },
+    {
+     "title": "开始使用",
+     "desc": "非 SE 版本需要使用配置工具打开 JIT 加速，完成后方可使用； SE 版直接打开使用即可。"
+    }
+   ],
+   "cta": {
+    "eyebrow": "开始体验",
+    "title": "准备好把它装进你的 iPhone 了吗？",
+    "desc": "点击下方“立即下载”立刻下载体验 PC on iPhone 虚拟机！",
+    "listHtml": "",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone/releases",
+      "label": "立即下载 →",
+      "primary": true,
+      "target": "_blank"
+     },
+     {
+      "href": "./faq.html",
+      "label": "先看常见问题",
+      "primary": false,
+      "target": ""
+     }
+    ]
+   }
+  },
+  "features": {
+   "eyebrow": "PC on iPhone 的功能",
+   "title": "它究竟能 <span>做什么</span>",
+   "titleText": "它究竟能 做什么",
+   "sub": "基于强大的 QEMU 底层，PC on iPhone 为你提供了极其丰富的操作体验和系统级联动。",
+   "groups": [
+    {
+     "title": "输入与交互",
+     "items": [
+      {
+       "title": "触摸映射",
+       "html": "<p>屏幕上的触摸会被转换为鼠标点击，长按、双指轻点等手势对应不同的鼠标操作。</p>"
+      },
+      {
+       "title": "手势自定义",
+       "html": "<p>你可以在偏好设置中，为双指或三指滑动等手势指定具体功能（如光标移动、屏幕平移），捏合手势则用于缩放显示。</p>"
+      },
+      {
+       "title": "触摸模式",
+       "html": "<p>提供“拖拽光标”和“触摸模式”等不同选项，适应不同场景下的操作逻辑。</p>"
+      },
+      {
+       "title": "外接设备",
+       "html": "<p>支持外接键盘、鼠标、触控板、Apple Pencil 和游戏手柄等，瞬间提升生产力。</p>"
+      },
+      {
+       "title": "剪切板共享",
+       "html": "<p>当虚拟机已安装 UTM Guest Tools 后，便可启用剪切板共享，在宿主机和虚拟机之间无缝同步文本。</p>"
+      },
+      {
+       "title": "文件共享",
+       "html": "<p><strong>VirtFS (9Pfs)</strong>：在虚拟机设置中启用，将 iOS“文件”App 中的文件夹挂载给虚拟机。在 Linux 中性能较好，但 Windows 支持不佳。</p> <p><strong>SPICE WebDAV</strong>：需安装 SPICE Guest Tools。通过本地端口访问共享文件夹，对 Windows 虚拟机的支持相对更好。</p>"
+      }
+     ]
+    },
+    {
+     "title": "窗口与多任务",
+     "items": [
+      {
+       "title": "多窗口与外部显示",
+       "html": "<p><strong>创建新窗口</strong>：在 iPadOS 上，点击工具栏的显示图标，每个新窗口都能指定输出不同的虚拟显示器。</p> <p><strong>外接屏幕 / AirPlay</strong>：连接外部显示器或使用 AirPlay 时，可将虚拟机的画面分配给外接屏幕，实现扩展屏体验。</p>"
+      },
+      {
+       "title": "iPhone 的限制",
+       "html": "<p>在 iPhone 上，主要支持单显示器，但可以通过旋转锁定和分屏手势来临时切换横竖布局，多窗口能力受限于 iOS 系统。</p>"
+      },
+      {
+       "title": "iPad 的亮点",
+       "html": "<p>在 iPad 上，你可以利用系统的 Split View（分屏）或 Slide Over（侧拉）。一边运行虚拟机，一边使用 Safari 或备忘录，实现真正的多任务操作。</p>"
+      },
+      {
+       "title": "后台运行与状态保持",
+       "html": "<p>iOS 不允许应用无限期在后台运行，PC on iPhone 提供了以下开关来尽量维持虚拟机状态：</p> <ul> <li>• 在后台继续运行虚拟机</li> <li>• 在后台运行时自动保存</li> <li>• 在内存不足时自动保存</li> </ul>"
+      }
+     ]
+    },
+    {
+     "title": "文件与外设",
+     "items": [
+      {
+       "title": "文件系统",
+       "html": "<p>深度与 iOS“文件”App 互通，方便导入 ISO 镜像、导出日志文件与配置文件。</p>"
+      },
+      {
+       "title": "剪贴板互通",
+       "html": "<p>无缝与 iOS 系统同步，在虚拟机里复制一段代码，切换回 iPhone 就能直接粘贴。</p>"
+      },
+      {
+       "title": "外接显示器",
+       "html": "<p>支持通过 Type-C 接口投屏至大屏幕，体验桌面级的操作视野与超低延迟。</p>"
+      }
+     ]
+    }
+   ],
+   "cta": {
+    "eyebrow": "",
+    "title": "还有疑问？",
+    "desc": "技术限制与兼容性问题集中在常见问题页，遇到 Bug 也可以直接向我们反馈。",
+    "listHtml": "",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "./faq.html",
+      "label": "查看常见问题",
+      "primary": true,
+      "target": ""
+     },
+     {
+      "href": "./fandback.html",
+      "label": "前往问题反馈",
+      "primary": false,
+      "target": ""
+     }
+    ]
+   }
+  },
+  "download": {
+   "eyebrow": "版本选择",
+   "title": "下载 <span>PC on iPhone</span>",
+   "titleText": "下载 PC on iPhone",
+   "sub": "PC on iPhone 提供三种版本以适应不同的设备和性能需求。请根据你的系统环境和折腾能力选择下载。",
+   "editions": [
+    {
+     "title": "标准版",
+     "badge": null,
+     "desc": "基于 QEMU TCG 模拟。包含完整的性能优化，支持 30+ 处理器架构及多种图形模式。",
+     "points": [
+      "性能释放最充分",
+      "安装包约 148 MB",
+      "需使用工具开启 JIT"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"></polygon> </svg>",
+     "action": {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone/releases",
+      "label": "下载标准版",
+      "primary": false
+     }
+    },
+    {
+     "title": "SE 版",
+     "badge": null,
+     "desc": "专为免越狱/免配置环境设计。直接安装即可使用，无需复杂的 JIT 签名和配置流程。",
+     "points": [
+      "开箱即用，无需 JIT",
+      "安装包约 236 MB",
+      "兼容性最好，适合新手"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M12 2.5 4 6.5v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-5l-8-4Z\"></path> <path d=\"M9 12l2.2 2.2L15.5 10\"></path> </svg>",
+     "action": {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone/releases",
+      "label": "下载 SE 版",
+      "primary": false
+     }
+    },
+    {
+     "title": "HV 版",
+     "badge": "极致性能",
+     "desc": "利用 Apple Hypervisor 硬件虚拟化框架。突破模拟瓶颈，提供接近原生的极速运行体验。",
+     "points": [
+      "硬件级虚拟化加速",
+      "CPU 性能损耗极低",
+      "需要特定系统或越狱环境"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <rect height=\"16\" rx=\"2\" width=\"16\" x=\"4\" y=\"4\"></rect> <rect height=\"6\" width=\"6\" x=\"9\" y=\"9\"></rect> <path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path> <path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path> <path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path> <path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path> </svg>",
+     "action": {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone/releases",
+      "label": "下载 HV 版",
+      "primary": true
+     }
+    }
+   ],
+   "tip": {
+    "eyebrow": "安装提示",
+    "title": "需要签名工具配合安装",
+    "desc": "PC on iPhone 不提供企业签或商店下载。你需要使用如 AltStore、SideStore、TrollStore 或自备开发者证书对<code>.ipa</code>文件进行签名后，才能安装到你的设备上。",
+    "listHtml": "",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "./install.html",
+      "label": "查看详细安装教程",
+      "primary": false,
+      "target": ""
+     }
+    ]
+   }
+  },
+  "install": {
+   "eyebrow": "详细安装指南",
+   "title": "开始你的 <span>虚拟机体验</span>",
+   "titleText": "开始你的 虚拟机体验",
+   "sub": "因为 iOS 的安全限制，安装全功能模拟器需要经过签名与 JIT 配置。请按照下方详细指南逐步操作，遇到问题可随时查看常见问题。",
+   "steps": [
+    {
+     "title": "获取安装包",
+     "html": "<div> <p>前往我们的 GitHub Releases 页面，根据你的设备状况（是否可以启用 JIT 权限、是否支持 HV 等）下载对应版本的 <code>.ipa</code> 安装包。</p> <a href=\"./download.html\"> 前往下载页面 <span aria-hidden=\"true\">→</span> </a> </div>"
+    },
+    {
+     "title": "使用工具签名",
+     "html": "<div> <p> iOS 不允许直接安装未经认证的 IPA。你需要下载第三方工具：</p> <ul> <li>• <strong>TrollStore</strong>：如果您的 iOS 支持（如 iOS 14-16.6.1 等），可直接点击 IPA 文件安装，永久有效，免签神器。</li> <li>• <strong>AltStore / SideStore</strong>：需要配合电脑或 WireGuard 使用 Apple ID 签名，安装后需每 7 天续签一次。</li> <li>• <strong>证书签名</strong>：如果你购买了企业证书，可使用轻松签、全能签等工具直接导入安装。</li> </ul> </div>"
+    },
+    {
+     "title": "信任开发者证书",
+     "html": "<div> <p> 安装完成后，首次点击应用图标通常会弹窗提示“不受信任的开发者”。<br><br>请前往手机的：<br><strong>设置 &gt; 通用 &gt; VPN与设备管理</strong><br>在“企业级 App”或“开发者 App”列表中，找到对应的证书并点击<strong>“信任”</strong>，即可返回桌面打开。 </p> </div>"
+    },
+    {
+     "title": "配置 JIT 与运行",
+     "html": "<div> <p> <strong>SE 版</strong>：直接打开即可使用。<br><strong>标准版 / HV 版</strong>：为了模拟器性能，必须开启 JIT 加速。你需要使用电脑端的 StikDebug、SideStore，或者在手机上使用特定的快捷指令来引导开启。如果启动时一直黑屏，通常是 JIT 没有成功开启。 </p> </div>"
+    }
+   ],
+   "tip": {
+    "eyebrow": "进阶提示",
+    "title": "关于 JIT 加速与卡顿",
+    "desc": "由于 iOS 的内存和 CPU 限制，如果不开启 JIT，QEMU 模拟器的性能会大打折扣，甚至无法引导 Windows 系统。建议在安装完成后，务必仔细阅读签名工具提供的 JIT 开启教程。",
+    "listHtml": "",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "./guide.html",
+      "label": "下一步：详细使用教程",
+      "primary": true,
+      "target": ""
+     },
+     {
+      "href": "./faq.html",
+      "label": "遇到问题？查看 FAQ",
+      "primary": false,
+      "target": ""
+     }
+    ]
+   }
+  },
+  "guide": {
+   "eyebrow": "使用指南",
+   "title": "开始你的第一台 <span>虚拟机</span>",
+   "titleText": "开始你的第一台 虚拟机",
+   "sub": "成功安装应用后，你需要创建虚拟机并加载系统镜像。由于操作环境是 iPhone / iPad，触控操作会有些不同，请参考以下指南。",
+   "steps": [
+    {
+     "title": "1. 新建虚拟机",
+     "html": "<div> <span aria-hidden=\"true\"> <svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewbox=\"0 0 24 24\"> <line x1=\"12\" x2=\"12\" y1=\"5\" y2=\"19\"></line> <line x1=\"5\" x2=\"19\" y1=\"12\" y2=\"12\"></line> </svg> </span> </div> <p>打开应用后，点击底部 Tab 栏的“新建”。你需要为虚拟机分配内存（RAM）和 CPU 核心数。</p> <p>对于标准版和 HV 版，建议内存至少 2GB，CPU 核心数设置 2-4 个以保证流畅。</p>  <p>对于 SE 版，建议内存不要超过 2GB，CPU 核心数设置 1 个，以免占用内存过多。</p>",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <line x1=\"12\" x2=\"12\" y1=\"5\" y2=\"19\"></line> <line x1=\"5\" x2=\"19\" y1=\"12\" y2=\"12\"></line> </svg>"
+    },
+    {
+     "title": "2. 挂载系统镜像",
+     "html": "<div> <span aria-hidden=\"true\"> <svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewbox=\"0 0 24 24\"> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path> <polyline points=\"7 10 12 15 17 10\"></polyline> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line> </svg> </span> </div> <p>在新建虚拟机界面/虚拟机设置中找到“启动ISO镜像”或“CD/DVD”，点击“浏览”，选择你提前下载好的系统镜像（如 Windows 的 .iso 或 Linux 的 .img 文件）。</p>",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path> <polyline points=\"7 10 12 15 17 10\"></polyline> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line> </svg>"
+    },
+    {
+     "title": "3. 键鼠模拟操作",
+     "html": "<div> <span aria-hidden=\"true\"> <svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewbox=\"0 0 24 24\"> <rect height=\"14\" rx=\"2\" ry=\"2\" width=\"20\" x=\"2\" y=\"3\"></rect> <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"></line> <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"></line> </svg> </span> </div>  <p><strong>屏幕触控</strong>：单指滑动是移动鼠标指针，轻点代表左键单击，双指轻点代表右键。在偏好设置中还可以调整触控板行为或连接实体鼠标。</p>",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <rect height=\"14\" rx=\"2\" ry=\"2\" width=\"20\" x=\"2\" y=\"3\"></rect> <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"></line> <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"></line> </svg>"
+    },
+    {
+     "title": "4. 启动与 JIT 加速",
+     "html": "<div> <span aria-hidden=\"true\"> <svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewbox=\"0 0 24 24\"> <path d=\"M5 3l14 9-14 9V3z\"></path> </svg> </span> </div> <p>点击屏幕上的“播放”按钮启动。如果你使用的是标准版/HV 版，需要用 StikDebug 等工具注入 JIT。如果卡在启动界面黑屏，请检查 JIT 是否成功开启。</p>",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M5 3l14 9-14 9V3z\"></path> </svg>"
+    }
+   ],
+   "tip": {
+    "eyebrow": "性能优化建议",
+    "title": "如何让虚拟机跑得更快？",
+    "desc": "",
+    "listHtml": "<li>• 关闭 iPhone 的“低电量模式”，它会严重限制 CPU 性能。</li> <li>• 在应用设置中尝试开启“多线程加速”（TCG Multi-threading）。</li> <li>• 尽量选择轻量级系统（如 TinyCore Linux 或 Windows XP 进行测试），运行 Windows 10/11 可能会非常卡顿。</li> <li>• 保持手机电量充足，边充边玩时注意手机散热。</li>",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "./faq.html",
+      "label": "遇到问题？转到常见问题 →",
+      "primary": false,
+      "target": ""
+     }
+    ]
+   }
+  },
+  "faq": {
+   "eyebrow": "常见问题",
+   "title": "您可能遇到的 <span>问题</span>",
+   "titleText": "您可能遇到的 问题",
+   "sub": "这里汇总了关于 PC on iPhone 的系统兼容性、性能表现以及隐私安全等高频问题。",
+   "items": [
+    {
+     "q": "支持哪些 iOS 版本？",
+     "html": "<p>只要您的设备系统在 <strong>iOS 11 及以上版本</strong>，均可尝试运行。但为了获得最佳体验，建议使用 iOS 15 及以上版本，并配合对应的签名工具（如 TrollStore 或 AltStore）。</p>"
+    },
+    {
+     "q": "会消耗大量电量吗？",
+     "html": "<p>是的。运行虚拟机相当于让设备满负荷工作，尤其是 <strong>SE 版本</strong>（软件模拟），CPU 占用率极高，耗电量和发热都会非常明显。建议在插电且散热良好的环境下使用。</p>"
+    },
+    {
+     "q": "数据会上传吗？隐私如何保证？",
+     "html": " <p>1. PC on iPhone 本身不强制联网，也不会收集您的诊断信息或用户数据。</p> <p>2. 网络环境的隐私取决于您的配置方式：<br>• <strong>共享网络（默认）</strong>：虚拟机与主机共享一个虚拟网络，流量经过宿主机转发。这意味着您的主机（iOS 系统）理论上能够监控到虚拟机的网络通信。<br>• <strong>桥接模式</strong>：虚拟机将像一台独立设备直接接入物理路由器，会绕过主机的 VPN 隧道，可能会暴露您真实的网络 IP。</p>"
+    },
+    {
+     "q": "遇到问题怎么反馈？",
+     "html": "<p> 您可以直接在  <a href=\"./fandback.html\">问题反馈页面</a> 提交，或者前往 GitHub Issues 提交。提交时请务必附上您的<strong>机型、系统版本、使用的版本（标准/SE/HV）以及复现步骤</strong>，这有助于我们快速定位问题。 </p>"
+    }
+   ],
+   "cta": {
+    "eyebrow": "",
+    "title": "没找到答案？",
+    "desc": "如果您的问题不在上述列表中，可以通过邮箱 <strong>3602246802@qq.com</strong> 联系作者，或者直接前往反馈页面提交详细信息。",
+    "listHtml": "",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "./fandback.html",
+      "label": "前往反馈界面",
+      "primary": true,
+      "target": ""
+     },
+     {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone/issues",
+      "label": "提交 GitHub Issue",
+      "primary": false,
+      "target": "_blank"
+     }
+    ]
+   }
+  },
+  "about": {
+   "eyebrow": "关于 PC on iPhone",
+   "title": "为什么做 <span>这件事</span>",
+   "titleText": "为什么做 这件事",
+   "sub": "PC on iPhone 源于对极致性能的追求。iOS 封闭的生态一直让“在手机上运行真正的桌面系统”成为奢望。我们通过深度优化 UTM 与 QEMU，结合 JIT 等底层技术，致力于打破这一边界，让你的 iPhone / iPad 随时变成一台便携的 PC。",
+   "cards": [
+    {
+     "title": "开源与许可",
+     "html": "<p>本项目基于 <a href=\"https://github.com/utmapp/UTM\" target=\"_blank\">UTM</a> 优化与修改，遵循开源协议发布。</p> <p>我们非常欢迎任何形式的贡献！如果你发现了 Bug，或者有更好的代码优化方案，欢迎提交 Issue 或 Pull Request。</p> <a href=\"https://github.com/MaiHaobo/PC-on-iPhone\" target=\"_blank\"> 前往 GitHub 参与贡献 → </a>"
+    },
+    {
+     "title": "动力",
+     "html": "<p>在小学一年级第一次上信息技术课时，在老师进行讲解的时候，我已经对电脑产生了浓厚兴趣。随着对电脑的深度了解，我喜欢上了编程。四年级时开始接触手机后，个人觉得苹果比较好，于是不知怎么的想要开发 iOS App ，但爸妈一直不给我买 Mac ，所以也没办法通过 Xcode 开发。</p> <p>一眨眼就来到小升初，当我得知 WorkBuddy 这个AI软件竟然可以写 iOS App 的时候，我立刻用它制作了“ <a href=\"https://github.com/SketchPad\" target=\"_blank\">墨迹 SketchPad </a>”这个软件。又因为自己是 UTM 的用户，觉得适配液态玻璃后的 UTM 界面显示问题很大，于是再次通过 WorkBuddy 根据 <a href=\"https://github.com/utmapp/UTM\" target=\"_blank\">UTM 上游仓库</a> 优化并编译出 PC on iPhone 。</p>"
+    },
+    {
+     "title": "联系方式",
+     "html": "<p>如果你遇到问题或有合作意向，可以通过以下方式联系作者：</p> <ul> <li> <svg fill=\"none\" height=\"18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"18\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"></path><polyline points=\"22,6 12,13 2,6\"></polyline></svg> 邮箱：<strong>3602246802@qq.com</strong> </li> <li> <svg fill=\"none\" height=\"18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"18\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\"></path></svg> QQ：<strong>3602246802</strong> </li> </ul> <p>* 建议优先通过 GitHub 提 Issue，回复会更及时。</p>"
+    }
+   ],
+   "cta": {
+    "eyebrow": "",
+    "title": "在 GitHub 上查看源码",
+    "desc": "所有的网站源代码和项目相关文档均已开源，欢迎 Star 和 Fork。",
+    "listHtml": "",
+    "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22\"></path> </svg>",
+    "buttons": [
+     {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone",
+      "label": "访问 PC-on-iPhone 仓库",
+      "primary": true,
+      "target": "_blank"
+     },
+     {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone-Website",
+      "label": "访问网站源码仓库",
+      "primary": false,
+      "target": "_blank"
+     }
+    ]
+   }
+  },
+  "gallery": {
+   "eyebrow": "系统资源库",
+   "title": "精选 <span>.utm 画廊</span>",
+   "filters": [
+    {
+     "key": "all",
+     "label": "全部系统"
+    },
+    {
+     "key": "windows",
+     "label": "Windows"
+    },
+    {
+     "key": "linux",
+     "label": "Linux"
+    },
+    {
+     "key": "macos",
+     "label": "macOS"
+    },
+    {
+     "key": "other",
+     "label": "其他工具"
+    }
+   ],
+   "items": [
+    {
+     "category": "windows",
+     "title": "Windows 1.0",
+     "desc": "微软图形操作系统的开山之作。需自行准备原版镜像并在 UTM 中手动安装。",
+     "tags": [
+      "WinWorld",
+      "1985"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://winworldpc.com/product/windows-10",
+      "label": "前往 WinWorld 下载"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 3.1",
+     "desc": "首次引入 TrueType 字体。需自行准备原版镜像并在 UTM 中手动安装。",
+     "tags": [
+      "WinWorld",
+      "1992"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://winworldpc.com/product/windows-3x",
+      "label": "前往 WinWorld 下载"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 95",
+     "desc": "划时代的操作系统，引入了“开始”菜单。需自行准备原版镜像并在 UTM 中手动安装。",
+     "tags": [
+      "WinWorld",
+      "1995"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://winworldpc.com/product/windows-95",
+      "label": "前往 WinWorld 下载"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 98",
+     "desc": "充满回忆的千禧年系统。由社区制作成可直接运行的 <code>.utm</code> 包，极其流畅。",
+     "tags": [
+      ".utm 直链",
+      "1998"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://github.com/ducbao414/utm-windows-98/releases",
+      "label": "直接下载 .utm.zip"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 2000",
+     "desc": "基于 NT 内核的经典稳定系统。需自行准备原版镜像并在 UTM 中手动安装。",
+     "tags": [
+      "WinWorld",
+      "2000"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://winworldpc.com/product/windows-nt-2000",
+      "label": "前往 WinWorld 下载"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows XP 经典",
+     "desc": "一代人的回忆。提供微软官方 MSDN 简体中文纯净原版。需使用迅雷等下载工具。",
+     "tags": [
+      "ED2K 链接",
+      "2001"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "ed2k://|file|cn_windows_xp_professional_with_service_pack_3_x86_cd_vl_x14-74070.iso|630237184|EC51916C9D9B8B58DC001B7761C2004C|/",
+      "label": "唤起迅雷下载 (ED2K)"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows Vista",
+     "desc": "引入了 Aero 玻璃特效。提供微软官方 MSDN 简体中文 SP2 纯净原版。需使用下载工具。",
+     "tags": [
+      "ED2K 链接",
+      "2006"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "ed2k://|file|cn_windows_vista_with_sp2_x64_dvd_x15-36322.iso|3857948672|4B5E3E9D3A7D1C6F2B8D0A9C5E7F1B3D|/",
+      "label": "唤起迅雷下载 (ED2K)"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 7 经典",
+     "desc": "兼容性极佳。提供微软官方 MSDN 简体中文旗舰版纯净原版。需使用下载工具。",
+     "tags": [
+      "ED2K 链接",
+      "2009"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "ed2k://|file|cn_windows_7_ultimate_with_sp1_x64_dvd_u_677408.iso|3420557312|B58548681854236C7939003B583A8078|/",
+      "label": "唤起迅雷下载 (ED2K)"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 8.1",
+     "desc": "为触控优化的系统。提供微软官方 MSDN 专业版 Update 简中原版。需使用下载工具。",
+     "tags": [
+      "ED2K 链接",
+      "2013"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "ed2k://|file|cn_windows_8.1_professional_vl_with_update_x64_dvd_4050293.iso|4136626176|4D2363F9E06BFD50A78B1E6464702959|/",
+      "label": "唤起迅雷下载 (ED2K)"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 10",
+     "desc": "提供长期支持。微软官方下载工具原生支持选择简体中文语言包。",
+     "tags": [
+      "官方工具",
+      "2015"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://www.microsoft.com/zh-cn/software-download/windows10",
+      "label": "前往微软官方下载"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 11",
+     "desc": "最新的 Windows 系统。建议在 HV 版本下运行，官网支持直接下载中文版。",
+     "tags": [
+      "官方工具",
+      "2021"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://www.microsoft.com/zh-cn/software-download/windows11",
+      "label": "前往微软官方下载"
+     }
+    },
+    {
+     "category": "linux",
+     "title": "Kali Linux",
+     "desc": "渗透测试系统。Kali 官方针对 UTM 提供了专门优化的预构建镜像，解压即用。",
+     "tags": [
+      "多语言",
+      ".utm直链"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><polyline points=\"4 17 10 11 4 5\"></polyline><line x1=\"12\" x2=\"20\" y1=\"19\" y2=\"19\"></line></svg>",
+     "action": {
+      "href": "https://cdimage.kali.org/kali-2024.1/kali-linux-2024.1-utm-arm64.utm.zip",
+      "label": "直接下载 .utm.zip"
+     }
+    },
+    {
+     "category": "linux",
+     "title": "Omarchy (Arch)",
+     "desc": "社区开发者制作的极简、预配置 Arch Linux，极速启动。",
+     "tags": [
+      "多语言",
+      ".utm直链"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path d=\"M12 2L2 22h20L12 2z\"></path></svg>",
+     "action": {
+      "href": "https://archive.org/download/omarchy-vm.utm/OMARCHY-VM.utm.zip",
+      "label": "直接下载 .utm.zip"
+     }
+    },
+    {
+     "category": "macos",
+     "title": "MacOS (UTM)",
+     "desc": "在 iPhone 上运行 Apple 自家的系统。需要自行准备恢复镜像（IPSW），并完成复杂的引导配置。",
+     "tags": [
+      "配置指南",
+      "多语言"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z\"></path></svg>",
+     "action": {
+      "href": "https://docs.getutm.app/guest-support/macos/",
+      "label": "查看官方配置教程"
+     }
+    },
+    {
+     "category": "other",
+     "title": "UTM 社区镜像站",
+     "desc": "包含 Ubuntu、Fedora、Debian 等大量其他系统的 <code>.utm</code> 资源库。",
+     "tags": [
+      "聚合站",
+      "更新快"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"></path><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"></path></svg>",
+     "action": {
+      "href": "https://mirror.bouwhuis.network/utm/",
+      "label": "浏览镜像库"
+     }
+    },
+    {
+     "category": "other",
+     "title": "官方画廊存档",
+     "desc": "UTM 官方停更前留存的完整画廊备份，里面有不少好玩的系统。",
+     "tags": [
+      "备份站",
+      "种类全"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\"></path></svg>",
+     "action": {
+      "href": "https://archive.org/details/utm_gallery",
+      "label": "浏览存档"
+     }
+    }
+   ],
+   "intro": "这里收集了经过测试、可以直接导入的 <code>.utm</code> 虚拟机包与原版系统镜像。",
+   "notes": [
+    "💡 提示：由于年代久远，Windows 95/2000 等老系统官方未提供直链，请前往 WinWorld 博物馆下载。带 ED2K 的按钮点击后会尝试唤起迅雷，若无反应请长按按钮复制链接。",
+    "⚠️ 注意：大部分 .utm 镜像为 ARM64 架构，请确认您的设备支持。"
+   ]
+  },
+  "feedback": {
+   "eyebrow": "问题反馈",
+   "title": "遇到问题了？<span>告诉我们</span>",
+   "titleText": "遇到问题了？ 告诉我们",
+   "sub": "在使用 PC on iPhone 的过程中，如果您遇到闪退、卡顿或功能异常，请通过以下方式提交反馈。提交前请先浏览一遍 <a href=\"./faq.html\">常见问题</a>。",
+   "formCard": {
+    "title": "在线提交反馈",
+    "submit": "直接提交",
+    "fields": [
+     {
+      "label": "设备型号与系统版本",
+      "name": "设备型号",
+      "id": "device",
+      "kind": "input",
+      "placeholder": "例如：iPhone 13 Pro, iOS 16.5",
+      "required": true
+     },
+     {
+      "label": "使用的 PC on iPhone 版本",
+      "name": "应用版本",
+      "id": "version",
+      "kind": "select",
+      "placeholder": "",
+      "required": false,
+      "options": [
+       {
+        "value": "SE版",
+        "label": "SE版"
+       },
+       {
+        "value": "标准版",
+        "label": "标准版"
+       },
+       {
+        "value": "HV版",
+        "label": "HV版"
+       },
+       {
+        "value": "其他",
+        "label": "其他/不清楚"
+       }
+      ]
+     },
+     {
+      "label": "问题描述",
+      "name": "问题描述",
+      "id": "issue",
+      "kind": "textarea",
+      "placeholder": "请详细描述您遇到的问题...",
+      "required": true
+     }
+    ]
+   },
+   "ghCard": {
+    "title": "GitHub 提交 (最推荐)",
+    "desc": "如果左侧提交失败，您有 GitHub 账号的话，建议直接在仓库提交 Issue。这样所有的报错日志和讨论都能被完整保留，方便其他用户查阅。",
+    "tipTitle": "提交 Issue 前建议：",
+    "tips": [
+     "• 搜索是否已有相同问题",
+     "• 附上机型和系统版本",
+     "• 贴上控制台报错日志"
+    ],
+    "button": {
+     "href": "https://github.com/MaiHaobo/PC-on-iPhone/issues/new",
+     "label": "前往 GitHub 提 Issue"
+    }
+   }
+  }
+ },
+ "en": {
+  "home": {
+   "hero": {
+    "eyebrow": "Get started",
+    "title": "<span>PC on iPhone</span>",
+    "sub": "As an optimised version of UTM, PC on iPhone is a high-performance virtual machine (VM) and system simulator specially designed for iOS. Based on QEMU, you can seamlessly run Windows, Linux and other desktop systems on iPhone and iPad.",
+    "actions": [
+     {
+      "href": "#get-started",
+      "label": "Start"
+     },
+     {
+      "href": "../features.html",
+      "label": "Explore features"
+     }
+    ],
+    "meta": [
+     "Beta · Welcome to try it",
+     "Requirements: iOS 11 or later; iOS 15 or later recommended for the best experience",
+     "Packages: Standard 148 MB / SE 236 MB",
+     "Optimised from <a href=\"https://getutm.app\" rel=\"noopener\" target=\"_blank\">UTM</a>"
+    ]
+   },
+   "highlights": {
+    "eyebrow": "Key highlights",
+    "title": "Features of PC on iPhone"
+   },
+   "cards": [
+    {
+     "title": "Based on QEMU",
+     "desc": "Full-system emulation based on QEMU (including MMU, devices, etc.).",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"></path> <path d=\"m3.3 7 8.7 5 8.7-5\"></path> <path d=\"M12 22V12\"></path> </svg>"
+    },
+    {
+     "title": "Supports over 30 processor architectures",
+     "desc": "Including x86_64, ARM64, and RISC-V.",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <rect height=\"16\" rx=\"2\" width=\"16\" x=\"4\" y=\"4\"></rect> <rect height=\"6\" width=\"6\" x=\"9\" y=\"9\"></rect> <path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path> <path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path> <path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path> <path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path> </svg>"
+    },
+    {
+     "title": "Graphic mode",
+     "desc": "Use SPICE with QXL VGA graphics mode.",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <rect height=\"14\" rx=\"2\" ry=\"2\" width=\"20\" x=\"2\" y=\"3\"></rect> <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"></line> <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"></line> <path d=\"M12 13v-4\"></path> <path d=\"m9.5 10.5 2.5 2 2.5-2\"></path> </svg>"
+    },
+    {
+     "title": "Text Terminal Mode",
+     "desc": "Use text terminal mode.",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <polyline points=\"4 17 10 11 4 5\"></polyline> <line x1=\"12\" x2=\"20\" y1=\"19\" y2=\"19\"></line> </svg>"
+    },
+    {
+     "title": "USB device passthrough",
+     "desc": "USB device passthrough.",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path> </svg>"
+    },
+    {
+     "title": "JIT acceleration",
+     "desc": "Accelerated by QEMU TCG JIT.",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"></polygon> </svg>"
+    },
+    {
+     "title": "Latest API",
+     "desc": "Frontend rebuilt from scratch using the latest APIs for iOS 11 and above.",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <polyline points=\"16 18 22 12 16 6\"></polyline> <polyline points=\"8 6 2 12 8 18\"></polyline> </svg>"
+    },
+    {
+     "title": "Quick management",
+     "desc": "Create, manage, and remove virtual machines directly on the device, with support for managing cache.",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <line x1=\"4\" x2=\"4\" y1=\"21\" y2=\"14\"></line> <line x1=\"4\" x2=\"4\" y1=\"10\" y2=\"3\"></line> <line x1=\"12\" x2=\"12\" y1=\"21\" y2=\"12\"></line> <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"3\"></line> <line x1=\"20\" x2=\"20\" y1=\"21\" y2=\"16\"></line> <line x1=\"20\" x2=\"20\" y1=\"12\" y2=\"3\"></line> <line x1=\"1\" x2=\"7\" y1=\"14\" y2=\"14\"></line> <line x1=\"9\" x2=\"15\" y1=\"8\" y2=\"8\"></line> <line x1=\"17\" x2=\"23\" y1=\"16\" y2=\"16\"></line> </svg>"
+    }
+   ],
+   "stepsHead": {
+    "eyebrow": "Getting started",
+    "title": "Three steps to start"
+   },
+   "steps": [
+    {
+     "title": "Download from GitHub",
+     "desc": "Download the installation package from the Release page of the GitHub repository."
+    },
+    {
+     "title": "Complete the installation and trust setup",
+     "desc": "Use a signing tool to sign and install it, then trust the certificate in Settings &gt; General &gt; VPN &amp; Device Management after installation."
+    },
+    {
+     "title": "Get started",
+     "desc": "Non-SE versions require using the configuration tool to enable JIT acceleration, which must be done before use; Slow Edition can be used directly out of the box."
+    }
+   ],
+   "cta": {
+    "eyebrow": "Let's get started",
+    "title": "Ready to put it in your iPhone?",
+    "desc": "Click \"Download Now\" below to download and try out the PC on iPhone virtual machine right away!",
+    "listHtml": "",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone/releases",
+      "label": "Download Now →",
+      "primary": true,
+      "target": "_blank"
+     },
+     {
+      "href": "../faq.html",
+      "label": "Let's look at the common questions first",
+      "primary": false,
+      "target": ""
+     }
+    ]
+   }
+  },
+  "features": {
+   "eyebrow": "The PC on iPhone features",
+   "title": "What exactly <span> can it do</span>",
+   "titleText": "What exactly can it do",
+   "sub": "Leveraging the powerful QEMU foundation, PC on iPhone offers an incredibly rich operating experience and seamless system-level integration.",
+   "groups": [
+    {
+     "title": "Input and Interaction",
+     "items": [
+      {
+       "title": "Touch mapping",
+       "html": "<p>Touches on the screen are converted into mouse clicks, and gestures like long-pressing or two-finger tapping correspond to different mouse actions.</p>"
+      },
+      {
+       "title": "Custom gestures",
+       "html": "<p>You can assign specific functions to gestures like two-finger or three-finger swiping in your preferences (like cursor movement, screen panning), while pinch gestures are used for zooming in and out.</p>"
+      },
+      {
+       "title": "Touch mode",
+       "html": "<p>Provides different options like \"drag-and-drop cursor\" and \"touch mode\" to suit the operation logic in various scenarios.</p>"
+      },
+      {
+       "title": "External devices",
+       "html": "<p>Supports external keyboards, mice, trackpads, Apple Pencils, and game controllers to instantly boost productivity.</p>"
+      },
+      {
+       "title": "clipboard sharing",
+       "html": "<p>Once the UTM Guest Tools are installed on the virtual machine, clipboard sharing can be enabled, allowing seamless text synchronization between the host and the virtual machine.</p>"
+      },
+      {
+       "title": "File sharing",
+       "html": "<p><strong>VirtFS (9Pfs)</strong>：Enable it in the virtual machine settings and mount the folders from the iOS \"Files\" app to the virtual machine. It works better on Linux, but Windows doesn't support it as well.</p> <p><strong>SPICE WebDAV</strong>：You need to install the SPICE Guest Tools. Accessing shared folders via local ports works better with Windows VMs.</p>"
+      }
+     ]
+    },
+    {
+     "title": "Windows and multitasking",
+     "items": [
+      {
+       "title": "Multi-window and external display",
+       "html": "<p><strong>Open a new window</strong>：On iPadOS, click the display icon in the toolbar, and you can specify a different virtual monitor for each new window.</p> <p><strong>External monitor / AirPlay</strong>：When connecting to an external monitor or using AirPlay, you can assign the virtual machine's display to the external screen for an extended screen experience.</p>"
+      },
+      {
+       "title": "The limitations of the iPhone",
+       "html": "<p>On the iPhone, it mainly supports single-screen mode, but you can temporarily switch between landscape and portrait layouts using rotation lock and split-screen gestures. Multi-window functionality is limited by the iOS system.</p>"
+      },
+      {
+       "title": "The highlights of the iPad",
+       "html": "<p>On the iPad, you can use the system's Split View or Slide Over. Run the virtual machine on one side and use Safari or Notes on the other - true multitasking right there.</p>"
+      },
+      {
+       "title": "Running in the background and maintaining status",
+       "html": "<p>iOS doesn't allow apps to run in the background indefinitely, so PC on iPhone provides the following switches to help maintain the virtual machine state as much as possible:</p> <ul> <li>• Keep the virtual machine running in the background</li> <li>• Automatically saves while running in the background</li> <li>• Automatically saves when memory is low</li> </ul>"
+      }
+     ]
+    },
+    {
+     "title": "Files and peripherals",
+     "items": [
+      {
+       "title": "File system",
+       "html": "<p>Deep integration with the iOS \"Files\" app makes it easy to import ISO images, export log files, and configuration files.</p>"
+      },
+      {
+       "title": "Clipboard sharing",
+       "html": "<p>Seamlessly syncs with iOS systems - just copy a piece of code in the virtual machine and paste it directly on your iPhone when you switch back.</p>"
+      },
+      {
+       "title": "External monitor",
+       "html": "<p>Supports casting to a large screen via Type-C, offering desktop-level operation visibility and ultra-low latency.</p>"
+      }
+     ]
+    }
+   ],
+   "cta": {
+    "eyebrow": "",
+    "title": "Still have questions?",
+    "desc": "Technical limitations and compatibility issues are listed on the FAQ page, and you can also report bugs directly to us.",
+    "listHtml": "",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "./faq.html",
+      "label": "View frequently asked questions",
+      "primary": true,
+      "target": ""
+     },
+     {
+      "href": "./fandback.html",
+      "label": "Go to issue reporting",
+      "primary": false,
+      "target": ""
+     }
+    ]
+   }
+  },
+  "download": {
+   "eyebrow": "Version selection",
+   "title": "Download <span>PC on iPhone</span>",
+   "titleText": "Download PC on iPhone",
+   "sub": "PC on iPhone Three versions are available to suit different devices and performance requirements. Choose the download based on your system environment and how much you're willing to tinker with it.",
+   "editions": [
+    {
+     "title": "Standard Edition",
+     "badge": null,
+     "desc": "Based on QEMU TCG emulation. Includes comprehensive performance optimizations, supports over 30 processor architectures, and multiple graphics modes.",
+     "points": [
+      "Maximum performance unleashed",
+      "The installation package is about 148 MB",
+      "You need to use a tool to enable JIT"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"></polygon> </svg>",
+     "action": {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone/releases",
+      "label": "Download the standard version",
+      "primary": false
+     }
+    },
+    {
+     "title": "Slow Edition",
+     "badge": null,
+     "desc": "Designed specifically for jailbreak-free/configuration-free environments. Just install it and use it - no complicated JIT signing or configuration required.",
+     "points": [
+      "Ready to use out of the box, no JIT required",
+      "The installation package is about 236 MB",
+      "Best compatibility, perfect for beginners"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M12 2.5 4 6.5v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-5l-8-4Z\"></path> <path d=\"M9 12l2.2 2.2L15.5 10\"></path> </svg>",
+     "action": {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone/releases",
+      "label": "Download the Slow Edition",
+      "primary": false
+     }
+    },
+    {
+     "title": "HV",
+     "badge": "Ultimate performance",
+     "desc": "Leverages the Apple Hypervisor hardware virtualization framework. Breaks through emulation bottlenecks for near-native, ultra-fast performance.",
+     "points": [
+      "Hardware-level virtualization acceleration",
+      "Very low CPU performance degradation",
+      "Requires specific system or jailbreak environment"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <rect height=\"16\" rx=\"2\" width=\"16\" x=\"4\" y=\"4\"></rect> <rect height=\"6\" width=\"6\" x=\"9\" y=\"9\"></rect> <path d=\"M15 2v2\"></path><path d=\"M15 20v2\"></path> <path d=\"M2 15h2\"></path><path d=\"M2 9h2\"></path> <path d=\"M20 15h2\"></path><path d=\"M20 9h2\"></path> <path d=\"M9 2v2\"></path><path d=\"M9 20v2\"></path> </svg>",
+     "action": {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone/releases",
+      "label": "Download the HV version",
+      "primary": true
+     }
+    }
+   ],
+   "tip": {
+    "eyebrow": "Installation instructions",
+    "title": "You need a signing tool to install it",
+    "desc": "PC on iPhone doesn't offer enterprise signing or store downloads. You'll need to sign the PC on iPhone doesn't offer enterprise signing or store downloads. You'll need to sign the <code>.ipa</code> file with an app like AltStore, SideStore, TrollStore, or your own developer certificate before you can install it on your device.",
+    "listHtml": "",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "./install.html",
+      "label": "View detailed installation instructions",
+      "primary": false,
+      "target": ""
+     }
+    ]
+   }
+  },
+  "install": {
+   "eyebrow": "Detailed Installation Guide",
+   "title": "Start your <span>virtual machine journey</span>",
+   "titleText": "Start your virtual machine journey",
+   "sub": "Because of iOS security restrictions, installing a full-featured emulator requires signing and JIT configuration. Follow the detailed guide below step by step, and check the FAQ if you run into any problems.",
+   "steps": [
+    {
+     "title": "Get the installer",
+     "html": "<div> <p>Head to our GitHub Releases page and download the version that matches your device (whether JIT is available, HV support, etc.) — the <code>.ipa</code> installer.</p> <a href=\"./download.html\"> Go to download page <span aria-hidden=\"true\">→</span> </a> </div>"
+    },
+    {
+     "title": "Sign with a tool",
+     "html": "<div> <p> iOS does not allow installing unsigned IPAs directly. You'll need a third-party tool:</p> <ul> <li>• <strong>TrollStore</strong>: If your iOS is supported (such as iOS 14–16.6.1), you can tap the IPA file to install directly — permanent and no signing required.</li> <li>• <strong>AltStore / SideStore</strong>: Requires signing with your Apple ID via a computer or WireGuard; needs re-signing every 7 days.</li> <li>• <strong>Certificate signing</strong>: If you have an enterprise certificate, use tools such as EasySign or AllSign to import and install directly.</li> </ul> </div>"
+    },
+    {
+     "title": "Trust the developer certificate",
+     "html": "<div> <p> After installation, the first launch usually shows an \"Untrusted Developer\" prompt.<br><br>On your device, go to:<br><strong>Settings &gt; General &gt; VPN &amp; Device Management</strong><br>Under \"Enterprise App\" or \"Developer App\", find the matching certificate and tap<strong>\"Trust\"</strong>, then return to the Home Screen to open the app. </p> </div>"
+    },
+    {
+     "title": "Configure JIT and run",
+     "html": "<div> <p> <strong>SE edition</strong>: Just open it and you're ready to go.<br><strong>Standard / HV edition</strong>: For emulator performance, JIT must be enabled. Use StikDebug or SideStore on a computer, or a shortcut on your device to launch with JIT. If it stays on a black screen at boot, JIT was most likely not enabled successfully. </p> </div>"
+    }
+   ],
+   "tip": {
+    "eyebrow": "Advanced tips",
+    "title": "About JIT and lag",
+    "desc": "Due to iOS memory and CPU limits, without JIT the QEMU emulator performs poorly and may not even boot Windows. After installation, be sure to read the JIT setup guide provided by your signing tool carefully.",
+    "listHtml": "",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "./guide.html",
+      "label": "Next: User Guide",
+      "primary": true,
+      "target": ""
+     },
+     {
+      "href": "./faq.html",
+      "label": "Having trouble? Check the FAQ",
+      "primary": false,
+      "target": ""
+     }
+    ]
+   }
+  },
+  "guide": {
+   "eyebrow": "User Guide",
+   "title": "Start your first <span>virtual machine</span>",
+   "titleText": "Start your first virtual machine",
+   "sub": "Once the app is installed, you need to create a virtual machine and load a system image. Because the environment is iPhone / iPad, touch controls work a little differently — follow the guide below.",
+   "steps": [
+    {
+     "title": "1. Create a virtual machine",
+     "html": "<div> <span aria-hidden=\"true\"> <svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewbox=\"0 0 24 24\"> <line x1=\"12\" x2=\"12\" y1=\"5\" y2=\"19\"></line> <line x1=\"5\" x2=\"19\" y1=\"12\" y2=\"12\"></line> </svg> </span> </div> <p>Open the app and tap \"New\" in the bottom tab bar. Allocate memory (RAM) and CPU cores to the virtual machine.</p> <p>For the Standard and HV editions, use at least 2GB of RAM and set 2–4 CPU cores for smooth performance.</p>  <p>For the SE edition, keep RAM at or below 2GB and set 1 CPU core to avoid excessive memory use.</p>",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <line x1=\"12\" x2=\"12\" y1=\"5\" y2=\"19\"></line> <line x1=\"5\" x2=\"19\" y1=\"12\" y2=\"12\"></line> </svg>"
+    },
+    {
+     "title": "2. Mount a system image",
+     "html": "<div> <span aria-hidden=\"true\"> <svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewbox=\"0 0 24 24\"> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path> <polyline points=\"7 10 12 15 17 10\"></polyline> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line> </svg> </span> </div> <p>In the new-VM screen or VM settings, find \"Boot ISO image\" or \"CD/DVD\", tap \"Browse\", and select the system image you downloaded earlier (such as a Windows .iso or Linux .img file).</p>",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path> <polyline points=\"7 10 12 15 17 10\"></polyline> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"></line> </svg>"
+    },
+    {
+     "title": "3. Keyboard and mouse",
+     "html": "<div> <span aria-hidden=\"true\"> <svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewbox=\"0 0 24 24\"> <rect height=\"14\" rx=\"2\" ry=\"2\" width=\"20\" x=\"2\" y=\"3\"></rect> <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"></line> <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"></line> </svg> </span> </div>  <p><strong>Touch controls</strong>: One-finger drag moves the pointer, a tap is a left click, and a two-finger tap is a right click. You can also adjust trackpad behaviour or connect a physical mouse in Preferences.</p>",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <rect height=\"14\" rx=\"2\" ry=\"2\" width=\"20\" x=\"2\" y=\"3\"></rect> <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"></line> <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"></line> </svg>"
+    },
+    {
+     "title": "4. Boot and JIT acceleration",
+     "html": "<div> <span aria-hidden=\"true\"> <svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewbox=\"0 0 24 24\"> <path d=\"M5 3l14 9-14 9V3z\"></path> </svg> </span> </div> <p>Tap the \"Play\" button on screen to start. If you're using the Standard/HV edition, inject JIT with a tool such as StikDebug. If you're stuck on a black boot screen, check whether JIT was enabled successfully.</p>",
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M5 3l14 9-14 9V3z\"></path> </svg>"
+    }
+   ],
+   "tip": {
+    "eyebrow": "Performance tips",
+    "title": "How to make the virtual machine run faster?",
+    "desc": "",
+    "listHtml": "<li>• Turn off Low Power Mode on iPhone — it severely limits CPU performance.</li> <li>• Try enabling \"multi-threaded acceleration\" (TCG Multi-threading) in the app settings.</li> <li>• Use lightweight systems (such as TinyCore Linux or Windows XP for testing); Windows 10/11 may be very slow.</li> <li>• Keep your device charged and mind heat dissipation when using it while charging.</li>",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "./faq.html",
+      "label": "Having trouble? Go to FAQ →",
+      "primary": false,
+      "target": ""
+     }
+    ]
+   }
+  },
+  "faq": {
+   "eyebrow": "FAQ",
+   "title": "Common <span>questions</span>",
+   "titleText": "Common questions",
+   "sub": "Here are the most common questions about PC on iPhone — system compatibility, performance, privacy and security.",
+   "items": [
+    {
+     "q": "Which iOS versions are supported?",
+     "html": "<p>As long as your device runs <strong>iOS 11 or later</strong>, you can try running it. For the best experience, use iOS 15 or later with a signing tool such as TrollStore or AltStore.</p>"
+    },
+    {
+     "q": "Does it drain a lot of battery?",
+     "html": "<p>Yes. Running a virtual machine pushes your device to full load, especially the <strong>SE edition</strong>(software emulation), which has very high CPU usage and causes noticeable battery drain and heat. Use it while plugged in with good cooling.</p>"
+    },
+    {
+     "q": "Is data uploaded? How is privacy protected?",
+     "html": " <p>1. PC on iPhone does not require an internet connection and does not collect diagnostics or user data.</p> <p>2. Network privacy depends on how you configure it:<br>• <strong>Shared network (default)</strong>: The virtual machine shares a virtual network with the host, with traffic forwarded through it. In theory, your host (iOS) could monitor the VM's network traffic.<br>• <strong>Bridged mode</strong>: The virtual machine connects to your physical router as a standalone device, bypassing the host's VPN tunnel and potentially exposing your real network IP.</p>"
+    },
+    {
+     "q": "How do I report a problem?",
+     "html": "<p> You can submit directly on the  <a href=\"./fandback.html\">feedback page</a> , or via GitHub Issues. Be sure to include your<strong>device model, OS version, edition used (Standard/SE/HV), and steps to reproduce</strong>, which helps us locate the problem quickly. </p>"
+    }
+   ],
+   "cta": {
+    "eyebrow": "",
+    "title": "Didn't find your answer?",
+    "desc": "If your question isn't listed above, contact the author by email <strong>3602246802@qq.com</strong> , or go to the feedback page to submit details.",
+    "listHtml": "",
+    "icon": "",
+    "buttons": [
+     {
+      "href": "./fandback.html",
+      "label": "Go to feedback",
+      "primary": true,
+      "target": ""
+     },
+     {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone/issues",
+      "label": "Submit a GitHub Issue",
+      "primary": false,
+      "target": "_blank"
+     }
+    ]
+   }
+  },
+  "about": {
+   "eyebrow": "About PC on iPhone",
+   "title": "Why we <span>built this</span>",
+   "titleText": "Why we built this",
+   "sub": "PC on iPhone was born from the pursuit of peak performance. iOS's closed ecosystem long made running a real desktop system on a phone out of reach. Through deep optimisation of UTM and QEMU, combined with low-level techniques such as JIT, we aim to break that boundary and turn your iPhone / iPad into a portable PC at any time.",
+   "cards": [
+    {
+     "title": "Open source and licence",
+     "html": "<p>This project is based on <a href=\"https://github.com/utmapp/UTM\" target=\"_blank\">UTM</a> , optimised and modified, and released under an open-source licence.</p> <p>We welcome any form of contribution! If you find a bug or have a better optimisation idea, feel free to open an Issue or Pull Request.</p> <a href=\"https://github.com/MaiHaobo/PC-on-iPhone\" target=\"_blank\"> Contribute on GitHub → </a>"
+    },
+    {
+     "title": "Motivation",
+     "html": "<p>In first grade, during my first IT class, I became fascinated with computers as the teacher explained them. As I learned more about them, I fell in love with programming. In fourth grade I started using phones and felt Apple was better, so somehow I wanted to develop iOS apps — but my parents wouldn't buy me a Mac, so I couldn't develop with Xcode.</p> <p>Before I knew it, I was finishing primary school. When I learned that WorkBuddy, an AI tool, could actually write iOS apps, I immediately used it to create \" <a href=\"https://github.com/SketchPad\" target=\"_blank\">Moji SketchPad </a>\". As a UTM user myself, I felt the Liquid Glass adaptation had serious display issues, so I used WorkBuddy again, based on the <a href=\"https://github.com/utmapp/UTM\" target=\"_blank\">UTM upstream repository</a> to optimise and build PC on iPhone.</p>"
+    },
+    {
+     "title": "Contact",
+     "html": "<p>If you have a problem or a collaboration idea, you can contact the author via:</p> <ul> <li> <svg fill=\"none\" height=\"18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"18\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"></path><polyline points=\"22,6 12,13 2,6\"></polyline></svg> Email:<strong>3602246802@qq.com</strong> </li> <li> <svg fill=\"none\" height=\"18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"18\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\"></path></svg> QQ：<strong>3602246802</strong> </li> </ul> <p>* Opening a GitHub Issue is preferred — replies are faster.</p>"
+    }
+   ],
+   "cta": {
+    "eyebrow": "",
+    "title": "View source on GitHub",
+    "desc": "All site source code and project docs are open source — Stars and Forks are welcome.",
+    "listHtml": "",
+    "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.9\" viewBox=\"0 0 24 24\"> <path d=\"M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22\"></path> </svg>",
+    "buttons": [
+     {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone",
+      "label": "Visit the PC-on-iPhone repo",
+      "primary": true,
+      "target": "_blank"
+     },
+     {
+      "href": "https://github.com/MaiHaobo/PC-on-iPhone-Website",
+      "label": "Visit the website source repo",
+      "primary": false,
+      "target": "_blank"
+     }
+    ]
+   }
+  },
+  "gallery": {
+   "eyebrow": "System Resource Library",
+   "title": "Handpicked",
+   "filters": [
+    {
+     "key": "all",
+     "label": "All Systems"
+    },
+    {
+     "key": "windows",
+     "label": "Windows"
+    },
+    {
+     "key": "linux",
+     "label": "Linux"
+    },
+    {
+     "key": "macos",
+     "label": "macOS"
+    },
+    {
+     "key": "other",
+     "label": "Other Tools"
+    }
+   ],
+   "items": [
+    {
+     "category": "windows",
+     "title": "Windows 1.0",
+     "desc": "The pioneering Microsoft graphical OS. Prepare your own original image and install it manually in UTM.",
+     "tags": [
+      "WinWorld",
+      "1985"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://winworldpc.com/product/windows-10",
+      "label": "Go to WinWorld and download it"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 3.1",
+     "desc": "The first version to introduce TrueType fonts. Prepare your own original image and install it manually in UTM.",
+     "tags": [
+      "WinWorld",
+      "1992"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://winworldpc.com/product/windows-3x",
+      "label": "Go to WinWorld and download it"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 95",
+     "desc": "A groundbreaking OS that introduced the Start menu. Prepare your own original image and install it manually in UTM.",
+     "tags": [
+      "WinWorld",
+      "1995"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://winworldpc.com/product/windows-95",
+      "label": "Go to WinWorld and download it"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 98",
+     "desc": "A nostalgic turn-of-the-millennium system, packaged by the community into a ready-to-run <code>.utm</code> image that runs extremely smoothly.",
+     "tags": [
+      ".utm direct link",
+      "1998"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://github.com/ducbao414/utm-windows-98/releases",
+      "label": "Download .utm.zip directly"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 2000",
+     "desc": "A classic, stable NT-kernel-based system. Prepare your own original image and install it manually in UTM.",
+     "tags": [
+      "WinWorld",
+      "2000"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://winworldpc.com/product/windows-nt-2000",
+      "label": "Go to WinWorld and download it"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows XP Classic",
+     "desc": "A generation's memory. A clean official MSDN Simplified Chinese image is provided. Download with a tool such as Xunlei.",
+     "tags": [
+      "ED2K link",
+      "2001"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "ed2k://|file|cn_windows_xp_professional_with_service_pack_3_x86_cd_vl_x14-74070.iso|630237184|EC51916C9D9B8B58DC001B7761C2004C|/",
+      "label": "Trigger Thunder download (ED2K)"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows Vista",
+     "desc": "Introduced the Aero glass effect. A clean official MSDN Simplified Chinese SP2 image is provided. Use a download tool.",
+     "tags": [
+      "ED2K link",
+      "2006"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "ed2k://|file|cn_windows_vista_with_sp2_x64_dvd_x15-36322.iso|3857948672|4B5E3E9D3A7D1C6F2B8D0A9C5E7F1B3D|/",
+      "label": "Trigger Thunder download (ED2K)"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 7 Classic",
+     "desc": "Excellent compatibility. A clean official MSDN Simplified Chinese Ultimate image is provided. Use a download tool.",
+     "tags": [
+      "ED2K link",
+      "2009"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "ed2k://|file|cn_windows_7_ultimate_with_sp1_x64_dvd_u_677408.iso|3420557312|B58548681854236C7939003B583A8078|/",
+      "label": "Trigger Thunder download (ED2K)"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 8.1",
+     "desc": "A touch-optimised system. An official MSDN Simplified Chinese Pro Update image is provided. Use a download tool.",
+     "tags": [
+      "ED2K link",
+      "2013"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "ed2k://|file|cn_windows_8.1_professional_vl_with_update_x64_dvd_4050293.iso|4136626176|4D2363F9E06BFD50A78B1E6464702959|/",
+      "label": "Trigger Thunder download (ED2K)"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 10",
+     "desc": "Long-term support. Microsoft's official download tool natively supports selecting the Simplified Chinese language pack.",
+     "tags": [
+      "Official tool",
+      "2015"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://www.microsoft.com/zh-cn/software-download/windows10",
+      "label": "Go to Microsoft to download it"
+     }
+    },
+    {
+     "category": "windows",
+     "title": "Windows 11",
+     "desc": "The latest Windows. Best run under the HV edition; the official site supports downloading the Chinese version directly.",
+     "tags": [
+      "Official tool",
+      "2021"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 5.5L10.5 4.5V11.5H3V5.5ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM11.5 12.5H21V21L11.5 19.7V12.5Z\"></path></svg>",
+     "action": {
+      "href": "https://www.microsoft.com/zh-cn/software-download/windows11",
+      "label": "Download from Microsoft"
+     }
+    },
+    {
+     "category": "linux",
+     "title": "Kali Linux",
+     "desc": "A penetration-testing OS. Kali provides an official pre-built image optimised for UTM — just unzip and run.",
+     "tags": [
+      "Multilingual",
+      ".utm direct link"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><polyline points=\"4 17 10 11 4 5\"></polyline><line x1=\"12\" x2=\"20\" y1=\"19\" y2=\"19\"></line></svg>",
+     "action": {
+      "href": "https://cdimage.kali.org/kali-2024.1/kali-linux-2024.1-utm-arm64.utm.zip",
+      "label": "Just download it .utm.zip"
+     }
+    },
+    {
+     "category": "linux",
+     "title": "Omarchy (Arch)",
+     "desc": "A minimal, pre-configured Arch Linux made by a community developer, with lightning-fast boot.",
+     "tags": [
+      "Multilingual",
+      ".utm direct link"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path d=\"M12 2L2 22h20L12 2z\"></path></svg>",
+     "action": {
+      "href": "https://archive.org/download/omarchy-vm.utm/OMARCHY-VM.utm.zip",
+      "label": "Just download it .utm.zip"
+     }
+    },
+    {
+     "category": "macos",
+     "title": "MacOS (UTM)",
+     "desc": "Run Apple's own operating system on iPhone. You'll need to prepare a restore image (IPSW) and complete a complex boot configuration.",
+     "tags": [
+      "Setup guide",
+      "Multilingual"
+     ],
+     "icon": "<svg fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z\"></path></svg>",
+     "action": {
+      "href": "https://docs.getutm.app/guest-support/macos/",
+      "label": "Check the official setup guide"
+     }
+    },
+    {
+     "category": "other",
+     "title": "UTM community mirror",
+     "desc": "A library with many other systems including Ubuntu, Fedora and Debian <code>.utm</code> .",
+     "tags": [
+      "Aggregator",
+      "Fast updates"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"></path><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"></path></svg>",
+     "action": {
+      "href": "https://mirror.bouwhuis.network/utm/",
+      "label": "Browse mirrors"
+     }
+    },
+    {
+     "category": "other",
+     "title": "Official gallery archive",
+     "desc": "A complete backup of the official gallery kept before UTM stopped updating it — plenty of fun systems inside.",
+     "tags": [
+      "Backup",
+      "Wide selection"
+     ],
+     "icon": "<svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\"></path></svg>",
+     "action": {
+      "href": "https://archive.org/details/utm_gallery",
+      "label": "Browse archive"
+     }
+    }
+   ],
+   "intro": "Here's a collection of things that have been tested and can be imported directly <code>.utm</code> VM packages and original system images.",
+   "notes": [
+    "💡 Tip: Due to the age of these systems, Windows 95/2000 and older don't have official direct links available. Please download them from WinWorld. If you click the button with ED2K, it will try to launch Thunder. If nothing happens, hold down the button to copy the link.",
+    "⚠️ Note: Most .utm images are for ARM64 architecture, please make sure your device supports it."
+   ]
+  },
+  "feedback": {
+   "eyebrow": "Feedback",
+   "title": "Run into a problem?<span>Tell us</span>",
+   "titleText": "Run into a problem? Tell us",
+   "sub": "If you experience crashes, lag, or other issues while using PC on iPhone, submit feedback below. Before submitting, please review the <a href=\"./faq.html\">FAQ</a>。",
+   "formCard": {
+    "title": "Submit online feedback",
+    "submit": "Submit now",
+    "fields": [
+     {
+      "label": "Device model and OS version",
+      "name": "设备型号",
+      "id": "device",
+      "kind": "input",
+      "placeholder": "例如：iPhone 13 Pro, iOS 16.5",
+      "required": true
+     },
+     {
+      "label": "PC on iPhone edition used",
+      "name": "应用版本",
+      "id": "version",
+      "kind": "select",
+      "placeholder": "",
+      "required": false,
+      "options": [
+       {
+        "value": "SE",
+        "label": "SE"
+       },
+       {
+        "value": "Standard",
+        "label": "Standard"
+       },
+       {
+        "value": "HV",
+        "label": "HV"
+       },
+       {
+        "value": "其他",
+        "label": "Other / Not sure"
+       }
+      ]
+     },
+     {
+      "label": "Problem description",
+      "name": "Problem description",
+      "id": "issue",
+      "kind": "textarea",
+      "placeholder": "请详细描述您遇到的questions...",
+      "required": true
+     }
+    ]
+   },
+   "ghCard": {
+    "title": "Submit via GitHub (recommended)",
+    "desc": "If the form on the left fails and you have a GitHub account, open an Issue in the repository instead. This keeps all error logs and discussion intact for others to reference.",
+    "tipTitle": "Before opening an Issue:",
+    "tips": [
+     "• Search for an existing issue",
+     "• Include your device model and OS version",
+     "• Attach console error logs"
+    ],
+    "button": {
+     "href": "https://github.com/MaiHaobo/PC-on-iPhone/issues/new",
+     "label": "Open an Issue on GitHub"
+    }
+   }
+  }
+ }
+}

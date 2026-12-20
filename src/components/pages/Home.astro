@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import content from '../../data/content.json';
+import { meta, type Locale } from '../../data/meta';
+import { asset, resolveHref } from '../../lib/links';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = (content as any)[locale].home;
+const m = meta[locale].index;
+const alt = locale === 'en'
+  ? 'PC on iPhone: Windows booting inside a virtual machine on iPhone'
+  : 'PC on iPhone：在 iPhone 上的虚拟机中正在启动 Windows';
+---
+
+<BaseLayout locale={locale} title={m.title} description={m.description} page="index">
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot" aria-hidden="true" />{d.hero.eyebrow}</span>
+        <div class="hero-title-wrap">
+          <h1 class="display-title" set:html={d.hero.title} />
+        </div>
+        <p class="lead" set:html={d.hero.sub} />
+        <div class="actions">
+          {d.hero.actions.map((a: any, i: number) => (
+            <a
+              class:list={['btn', i === 0 ? 'btn--primary' : 'btn--ghost']}
+              href={resolveHref(a.href, locale)}
+            >
+              {a.label}
+              {i === 0 && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h13M13 6l6 6-6 6" />
+                </svg>
+              )}
+            </a>
+          ))}
+        </div>
+        <div class="hero-meta">
+          {d.hero.meta.map((item: string) => (
+            <span><span class="dot" aria-hidden="true" /><Fragment set:html={item} /></span>
+          ))}
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          class="hero-shot"
+          src={asset('screenshot-boot.png')}
+          alt={alt}
+          width="1564"
+          height="768"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="highlights">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">{d.highlights.eyebrow}</span>
+        <h2 class="section-title" id="highlights">{d.highlights.title}</h2>
+      </div>
+      <div class="grid grid-3">
+        {d.cards.map((c: any) => (
+          <article class="glass card" data-reveal>
+            <div class="card-body">
+              <div class="card-head">
+                <span class="card-icon" aria-hidden="true" set:html={c.icon} />
+                <h3 class="card-title">{c.title}</h3>
+              </div>
+              <p class="card-desc" set:html={c.desc} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="get-started" aria-labelledby="steps-title">
+    <div class="shell">
+      <div class="section-head">
+        <span class="eyebrow">{d.stepsHead.eyebrow}</span>
+        <h2 class="section-title" id="steps-title">{d.stepsHead.title}</h2>
+      </div>
+      <div class="grid grid-3">
+        {d.steps.map((s: any, i: number) => (
+          <article class="glass card" data-reveal>
+            <div class="card-body">
+              <span class="step-num" aria-hidden="true">{i + 1}</span>
+              <h3 class="card-title">{s.title}</h3>
+              <p class="card-desc" set:html={s.desc} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand cta={d.cta} locale={locale} centered />
+</BaseLayout>

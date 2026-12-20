@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { meta, labels, type Locale } from '../../data/meta';
+import { pageHref } from '../../lib/links';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = meta[locale]['404'];
+const t = labels[locale];
+
+const heading = locale === 'en' ? 'Page not found' : '页面找不到';
+const lead = locale === 'en'
+  ? 'The link may be broken, or the page may have been moved. Try a search, or pick a page below.'
+  : '你要访问的页面可能已失效，或已被移动。可以搜索一下，或从下面的网站地图进入。';
+const searchPlaceholder = locale === 'en' ? 'Search PC on iPhone' : '搜索 PC on iPhone';
+const sitemapTitle = locale === 'en' ? 'Site map' : '网站地图';
+
+const pages = [
+  { key: 'index', label: t.home, desc: locale === 'en' ? 'Overview of PC on iPhone' : '了解 PC on iPhone 虚拟机' },
+  { key: 'features', label: t.features, desc: locale === 'en' ? 'Input, multitasking, files & peripherals' : '输入交互、多任务、文件与外设' },
+  { key: 'download', label: t.download, desc: locale === 'en' ? 'Standard, SE and HV editions' : '标准版、SE 版与 HV 版' },
+  { key: 'install', label: t.install, desc: locale === 'en' ? 'Signing, trusting and JIT' : '签名、信任与 JIT 配置' },
+  { key: 'guide', label: t.guide, desc: locale === 'en' ? 'Create and run your first VM' : '创建并运行第一台虚拟机' },
+  { key: 'gallery', label: t.gallery, desc: locale === 'en' ? 'Tested .utm images and systems' : '精选 .utm 镜像与系统资源' },
+  { key: 'faq', label: t.faq, desc: locale === 'en' ? 'Answers to common questions' : '常见问题与解答' },
+  { key: 'fandback', label: locale === 'en' ? 'Feedback' : '问题反馈', desc: locale === 'en' ? 'Report a problem' : '提交问题与建议' },
+  { key: 'about', label: t.about, desc: locale === 'en' ? 'The story behind the project' : '项目背后的故事' },
+];
+const searchIndex = pages.map((p) => ({ title: p.label, desc: p.desc, href: pageHref(locale, p.key) }));
+---
+
+<BaseLayout locale={locale} title={m.title} description={m.description} page="404">
+  {locale === 'zh' && (
+    <script slot="head" is:inline>
+      (function () {
+        try {
+          var p = location.pathname;
+          if (p.indexOf('/en-GB/') !== -1 && p.indexOf('/en-GB/404') === -1) {
+            location.replace('/PC-on-iPhone-Website/en-GB/404.html?from=' + encodeURIComponent(p + location.search));
+          }
+        } catch (e) {}
+      })();
+    </script>
+  )}
+
+  <div class="shell notfound">
+    <div class="notfound-code" aria-hidden="true">404</div>
+    <h1 class="page-title">{heading}</h1>
+    <p class="lead">{lead}</p>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder={searchPlaceholder}
+          data-i18n-placeholder="搜索 PC on iPhone"
+          autocomplete="off"
+          aria-label={searchPlaceholder}
+        />
+      </div>
+      <div class="search-pop" id="search-pop" role="listbox">
+        <span class="search-pop__empty" id="search-empty" hidden>没有找到相关页面，换个关键词试试。</span>
+      </div>
+    </div>
+
+    <h2 class="sub-title" style="margin-top:8px">{sitemapTitle}</h2>
+    <nav class="sitemap" aria-label={sitemapTitle}>
+      {pages.map((p) => (
+        <a href={pageHref(locale, p.key)}>{p.label}<span aria-hidden="true">›</span></a>
+      ))}
+    </nav>
+  </div>
+
+  <script is:inline define:vars={{ searchIndex }}>
+    (function () {
+      var input = document.getElementById('search-input');
+      var pop = document.getElementById('search-pop');
+      if (!input || !pop) return;
+      var all = searchIndex || [];
+      var empty = document.getElementById('search-empty');
+      function render(q) {
+        var v = q.trim().toLowerCase();
+        pop.querySelectorAll('a').forEach(function (a) { a.remove(); });
+        if (!v) { pop.removeAttribute('data-show'); return; }
+        var hits = all.filter(function (p) {
+          return (p.title + ' ' + p.desc).toLowerCase().indexOf(v) !== -1;
+        }).slice(0, 6);
+        if (empty) empty.hidden = hits.length > 0;
+        hits.forEach(function (h) {
+          var a = document.createElement('a');
+          a.href = h.href;
+          var b = document.createElement('strong'); b.textContent = h.title;
+          var sp = document.createElement('span'); sp.textContent = h.desc;
+          a.appendChild(b); a.appendChild(sp);
+          pop.appendChild(a);
+        });
+        pop.setAttribute('data-show', 'true');
+      }
+      input.addEventListener('input', function () { render(input.value); });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          var first = pop.querySelector('a');
+          if (first) location.href = first.href;
+        }
+        if (e.key === 'Escape') pop.removeAttribute('data-show');
+      });
+      document.addEventListener('click', function (e) {
+        if (!input.parentElement.parentElement.contains(e.target)) pop.removeAttribute('data-show');
+      });
+    })();
+  </script>
+</BaseLayout>

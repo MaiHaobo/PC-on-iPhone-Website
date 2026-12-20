@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import content from '../../data/content.json';
+import { meta, type Locale } from '../../data/meta';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = (content as any)[locale].faq;
+const m = meta[locale].faq;
+---
+
+<BaseLayout locale={locale} title={m.title} description={m.description} page="faq">
+  <div class="shell">
+    <header class="page-hero">
+      <span class="eyebrow"><span class="dot" aria-hidden="true" />{d.eyebrow}</span>
+      <h1 class="page-title" set:html={d.title} />
+      <p class="lead" set:html={d.sub} />
+    </header>
+  </div>
+
+  <section class="section" aria-label={d.eyebrow}>
+    <div class="shell">
+      <div class="faq-list">
+        {d.items.map((it: any) => (
+          <details class="glass faq-item" data-reveal>
+            <summary>
+              {it.q}
+              <span class="plus" aria-hidden="true" />
+            </summary>
+            <div class="faq-answer" set:html={it.html} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand cta={d.cta} locale={locale} />
+</BaseLayout>

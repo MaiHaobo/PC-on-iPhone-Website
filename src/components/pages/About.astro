@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import content from '../../data/content.json';
+import { meta, type Locale } from '../../data/meta';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = (content as any)[locale].about;
+const m = meta[locale].about;
+---
+
+<BaseLayout locale={locale} title={m.title} description={m.description} page="about">
+  <div class="shell">
+    <header class="page-hero">
+      <span class="eyebrow"><span class="dot" aria-hidden="true" />{d.eyebrow}</span>
+      <h1 class="page-title" set:html={d.title} />
+      <p class="lead" set:html={d.sub} />
+    </header>
+  </div>
+
+  <section class="section" aria-label={d.eyebrow}>
+    <div class="shell">
+      <div class="grid grid-2">
+        {d.cards.map((c: any) => (
+          <article class="glass card about-card" data-reveal>
+            <div class="card-body">
+              <h2 class="card-title">{c.title}</h2>
+              <div class="prose" set:html={c.html} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand cta={d.cta} locale={locale} />
+</BaseLayout>

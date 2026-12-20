@@ -1,15 +1,24 @@
 {
   "name": "pc-on-iphone-website",
-  "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "description": "Website for PC-on-iPhone, built with Vite and plain CSS frosted glass",
+  "version": "2.0.0",
+  "description": "PC on iPhone official website \u2014 Astro static site with liquid glass over a static wallpaper",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview"
   },
-  "devDependencies": {
-    "vite": "^6.0.0"
-  }
+  "keywords": [
+    "pc-on-iphone",
+    "utm",
+    "ios",
+    "vm",
+    "astro"
+  ],
+  "author": "MaiHaobo",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "private": true
 }

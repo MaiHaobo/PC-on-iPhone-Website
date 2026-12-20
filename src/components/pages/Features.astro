@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import content from '../../data/content.json';
+import { meta, type Locale } from '../../data/meta';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = (content as any)[locale].features;
+const m = meta[locale].features;
+---
+
+<BaseLayout locale={locale} title={m.title} description={m.description} page="features">
+  <div class="shell">
+    <header class="page-hero">
+      <span class="eyebrow"><span class="dot" aria-hidden="true" />{d.eyebrow}</span>
+      <h1 class="page-title" set:html={d.title} />
+      <p class="lead" set:html={d.sub} />
+    </header>
+  </div>
+
+  {d.groups.map((g: any, gi: number) => (
+    <>
+      {gi > 0 && <div class="shell"><hr class="divider" /></div>}
+      <section class="section" aria-labelledby={`feature-group-${gi}`}>
+        <div class="shell">
+          <h2 class="section-title group-title" id={`feature-group-${gi}`}>{g.title}</h2>
+          <div class="grid grid-3">
+            {g.items.map((it: any) => (
+              <article class="glass card" data-reveal>
+                <div class="card-body">
+                  <h3 class="card-title">{it.title}</h3>
+                  <div class="prose" set:html={it.html} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  ))}
+
+  <CtaBand cta={d.cta} locale={locale} />
+</BaseLayout>

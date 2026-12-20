@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import content from '../../data/content.json';
+import { meta, type Locale } from '../../data/meta';
+import { resolveHref } from '../../lib/links';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = (content as any)[locale].download;
+const m = meta[locale].download;
+---
+
+<BaseLayout locale={locale} title={m.title} description={m.description} page="download">
+  <div class="shell">
+    <header class="page-hero">
+      <span class="eyebrow"><span class="dot" aria-hidden="true" />{d.eyebrow}</span>
+      <h1 class="page-title" set:html={d.title} />
+      <p class="lead" set:html={d.sub} />
+    </header>
+  </div>
+
+  <section class="section" aria-label={d.eyebrow}>
+    <div class="shell">
+      <div class="grid grid-3">
+        {d.editions.map((ed: any) => (
+          <article class="glass card edition-card" data-reveal>
+            <div class="card-body">
+              <div class="card-head">
+                <span class="card-icon" aria-hidden="true" set:html={ed.icon} />
+                <h3 class="card-title">
+                  {ed.title}
+                  {ed.badge && <span class="badge">{ed.badge}</span>}
+                </h3>
+              </div>
+              <p class="card-desc" set:html={ed.desc} />
+              <ul class="check-list">
+                {ed.points.map((p: string) => <li>{p}</li>)}
+              </ul>
+              <a
+                class:list={['btn', ed.action.primary ? 'btn--primary' : 'btn--ghost', 'btn--block']}
+                href={resolveHref(ed.action.href, locale)}
+                target="_blank"
+                rel="noopener"
+              >{ed.action.label}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand cta={d.tip} locale={locale} tip="cta-tip" />
+</BaseLayout>

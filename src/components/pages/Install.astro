@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import content from '../../data/content.json';
+import { meta, type Locale } from '../../data/meta';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = (content as any)[locale].install;
+const m = meta[locale].install;
+---
+
+<BaseLayout locale={locale} title={m.title} description={m.description} page="install">
+  <div class="shell">
+    <header class="page-hero">
+      <span class="eyebrow"><span class="dot" aria-hidden="true" />{d.eyebrow}</span>
+      <h1 class="page-title" set:html={d.title} />
+      <p class="lead" set:html={d.sub} />
+    </header>
+  </div>
+
+  <section class="section" aria-label={d.eyebrow}>
+    <div class="shell">
+      <div class="steps-list">
+        {d.steps.map((s: any, i: number) => (
+          <article class="glass step-card" data-reveal>
+            <div class="step-body">
+              <span class="step-num" aria-hidden="true">{i + 1}</span>
+              <div class="step-content">
+                <h2 class="sub-title">{s.title}</h2>
+                <div class="prose" set:html={s.html} />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand cta={d.tip} locale={locale} tip="cta-tip" />
+</BaseLayout>

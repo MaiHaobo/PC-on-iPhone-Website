@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../CtaBand.astro';
+import content from '../../data/content.json';
+import { meta, type Locale } from '../../data/meta';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = (content as any)[locale].guide;
+const m = meta[locale].guide;
+---
+
+<BaseLayout locale={locale} title={m.title} description={m.description} page="guide">
+  <div class="shell">
+    <header class="page-hero">
+      <span class="eyebrow"><span class="dot" aria-hidden="true" />{d.eyebrow}</span>
+      <h1 class="page-title" set:html={d.title} />
+      <p class="lead" set:html={d.sub} />
+    </header>
+  </div>
+
+  <section class="section" aria-label={d.eyebrow}>
+    <div class="shell">
+      <div class="grid grid-2">
+        {d.steps.map((s: any) => (
+          <article class="glass card" data-reveal>
+            <div class="card-body">
+              <div class="card-head">
+                <span class="card-icon" aria-hidden="true" set:html={s.icon} />
+                <h2 class="card-title">{s.title}</h2>
+              </div>
+              <div class="prose" set:html={s.html} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand cta={d.tip} locale={locale} tip="cta-tip" />
+</BaseLayout>

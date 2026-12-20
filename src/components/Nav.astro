@@ -1,0 +1,63 @@
+---
+import { labels, type Locale } from '../data/meta';
+import { asset, pageHref } from '../lib/links';
+
+interface Props {
+  locale: Locale;
+  page: string;
+}
+
+const { locale, page } = Astro.props;
+const t = labels[locale];
+const base = import.meta.env.BASE_URL;
+
+const links = [
+  { key: 'index', label: t.home },
+  { key: 'features', label: t.features },
+  { key: 'download', label: t.download },
+  { key: 'gallery', label: t.gallery },
+  { key: 'install', label: t.install },
+  { key: 'guide', label: t.guide },
+  { key: 'faq', label: t.faq },
+  { key: 'about', label: t.about },
+];
+
+const switchTarget = locale === 'en' ? pageHref('zh', page) : pageHref('en', page);
+---
+
+<header class="site-nav-wrap">
+  <nav class="site-nav glass" aria-label={t.mainNav}>
+    <a class="brand" href={pageHref(locale, 'index')}>
+      <img class="brand-logo" src={asset('logo.PNG')} alt="" width="26" height="26" />
+      <span>PC on iPhone</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      aria-label={t.menu}
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <div class="nav-links" id="nav-menu">
+      {links.map((item) => (
+        <a href={pageHref(locale, item.key)} aria-current={page === item.key ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </div>
+
+    <a class="nav-cta" href={pageHref(locale, 'download')}>{t.navCta}</a>
+    <a
+      class="lang-switch"
+      href={switchTarget}
+      lang={locale === 'en' ? 'zh-CN' : 'en'}
+      aria-label={t.switchLang}
+    >{locale === 'en' ? '中' : 'EN'}</a>
+  </nav>
+</header>

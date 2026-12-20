@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import content from '../../data/content.json';
+import { meta, type Locale } from '../../data/meta';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = (content as any)[locale].gallery;
+const m = meta[locale].gallery;
+---
+
+<BaseLayout locale={locale} title={m.title} description={m.description} page="gallery">
+  <div class="shell">
+    <header class="page-hero">
+      <span class="eyebrow"><span class="dot" aria-hidden="true" />{d.eyebrow}</span>
+      <h1 class="page-title" set:html={d.title} />
+      <p class="lead" set:html={d.intro} />
+      {d.notes && d.notes.length > 0 && (
+        <div class="note-list">
+          {d.notes.map((n: string) => <p class="note">{n}</p>)}
+        </div>
+      )}
+    </header>
+  </div>
+
+  <section class="section" aria-label={d.eyebrow}>
+    <div class="shell">
+      <div class="filter-wrap glass">
+        <div class="filter-bar" role="group" aria-label={locale === 'en' ? 'Filter by system' : '按系统筛选'}>
+          {d.filters.map((f: any, i: number) => (
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter={f.key}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >{f.label}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        {d.items.map((it: any) => (
+          <article class="glass card gallery-item" data-category={it.category} data-reveal>
+            <div class="card-body">
+              <div class="card-head">
+                <span class="card-icon" aria-hidden="true" set:html={it.icon} />
+                <h2 class="card-title">{it.title}</h2>
+              </div>
+              <p class="card-desc" set:html={it.desc} />
+              <div class="tags">
+                {it.tags.map((t: string) => <span class="tag">{t}</span>)}
+              </div>
+              <a
+                class="btn btn--primary btn--block"
+                href={it.action.href}
+                target="_blank"
+                rel="noopener"
+              >{it.action.label}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

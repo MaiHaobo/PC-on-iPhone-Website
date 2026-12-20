@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import content from '../../data/content.json';
+import { meta, type Locale } from '../../data/meta';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = (content as any)[locale].feedback;
+const m = meta[locale].fandback;
+
+const msgs = locale === 'en'
+  ? {
+      sending: 'Sending…',
+      success: 'Submitted! The author has received your feedback. Thank you!',
+      error: 'Failed to send. Please check your network or use the GitHub channel.',
+      network: 'Network error. Could not connect to the server.',
+    }
+  : {
+      sending: '正在发送...',
+      success: '提交成功！作者已收到您的反馈，感谢！',
+      error: '发送失败，请检查网络，或使用右侧的 GitHub 渠道。',
+      network: '网络异常，无法连接到服务器。',
+    };
+---
+
+<BaseLayout locale={locale} title={m.title} description={m.description} page="fandback">
+  <div class="shell">
+    <header class="page-hero">
+      <span class="eyebrow"><span class="dot" aria-hidden="true" />{d.eyebrow}</span>
+      <h1 class="page-title" set:html={d.title} />
+      <p class="lead" set:html={d.sub} />
+    </header>
+  </div>
+
+  <section class="section" aria-label={d.eyebrow}>
+    <div class="shell">
+      <div class="grid grid-2">
+        <article class="glass card" data-reveal>
+          <div class="card-body">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <h2 class="card-title">{d.formCard.title}</h2>
+            </div>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+            <form
+              id="feedback-form"
+              class="form"
+              novalidate={false}
+              data-msg-sending={msgs.sending}
+              data-msg-success={msgs.success}
+              data-msg-error={msgs.error}
+              data-msg-network={msgs.network}
+            >
+              {d.formCard.fields.map((f: any) => (
+                <div class="field">
+                  <label for={f.id}>{f.label}</label>
+                  {f.kind === 'select' ? (
+                    <select id={f.id} name={f.name} class="input">
+                      {f.options.map((o: any) => <option value={o.value}>{o.label}</option>)}
+                    </select>
+                  ) : f.kind === 'textarea' ? (
+                    <textarea
+                      id={f.id}
+                      name={f.name}
+                      class="input"
+                      rows="5"
+                      placeholder={f.placeholder}
+                      required={f.required}
+                    ></textarea>
+                  ) : (
+                    <input
+                      id={f.id}
+                      name={f.name}
+                      type="text"
+                      class="input"
+                      placeholder={f.placeholder}
+                      required={f.required}
+                    />
+                  )}
+                </div>
+              ))}
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+              <input type="hidden" name="_captcha" value="false" />
+              <button type="submit" id="submit-btn" class="btn btn--primary btn--block">{d.formCard.submit}</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="glass card" data-reveal>
+          <div class="card-body">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </span>
+              <h2 class="card-title">{d.ghCard.title}</h2>
+            </div>
+            <p class="card-desc" set:html={d.ghCard.desc} />
+            <div class="tip-box">
+              <p>{d.ghCard.tipTitle}</p>
+              <ul>
+                {d.ghCard.tips.map((t: string) => <li>{t}</li>)}
+              </ul>
+            </div>
+            <div class="actions" style="margin-top:auto">
+              <a class="btn btn--primary btn--block" href={d.ghCard.button.href} target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="16"></line>
+                  <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+                {d.ghCard.button.label}
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

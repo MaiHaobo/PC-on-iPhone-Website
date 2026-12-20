@@ -1,0 +1,48 @@
+---
+import { resolveHref } from '../lib/links';
+import type { Locale } from '../data/meta';
+
+interface Cta {
+  eyebrow?: string;
+  title?: string;
+  desc?: string;
+  listHtml?: string;
+  icon?: string;
+  buttons?: { href: string; label: string; primary?: boolean; target?: string }[];
+}
+
+interface Props {
+  cta: Cta;
+  locale: Locale;
+  centered?: boolean;
+  tip?: string;
+}
+
+const { cta, locale, centered = false, tip = '' } = Astro.props;
+---
+
+<div class="shell">
+  <section class="section">
+    <div class:list={['glass cta-band', tip]} data-reveal>
+    <div class:list={['cta-body', centered && 'is-centered']}>
+      {cta.eyebrow && <span class="eyebrow">{cta.eyebrow}</span>}
+      {cta.icon && <span class="card-icon" set:html={cta.icon} aria-hidden="true" />}
+      {cta.title && <h2 class="cta-title">{cta.title}</h2>}
+      {cta.desc && <p class="lead" set:html={cta.desc} />}
+      {cta.listHtml && <div class="prose" set:html={cta.listHtml} />}
+      {cta.buttons && cta.buttons.length > 0 && (
+        <div class="actions">
+          {cta.buttons.map((b) => (
+            <a
+              class:list={['btn', b.primary ? 'btn--primary' : 'btn--ghost']}
+              href={resolveHref(b.href, locale)}
+              target={b.target || undefined}
+              rel={b.target === '_blank' ? 'noopener' : undefined}
+            >{b.label}</a>
+          ))}
+        </div>
+      )}
+    </div>
+    </div>
+  </section>
+</div>
