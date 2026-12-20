@@ -233,21 +233,16 @@ main {
 .glass {
   position: relative;
   border-radius: var(--radius-lg);
-  /* 透明：真实背景由液态玻璃层的 backdrop-filter 处理。极淡底色仅为
-     JS 未加载时的降级，正常加载后会被液态玻璃层覆盖。 */
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 18px 44px -20px rgba(30, 45, 90, 0.22),
-    inset 0 0 0 1px var(--hairline);
+  /* 材质只由液态玻璃层提供：这里保持完全透明，不再叠加旧毛玻璃底色/描边。 */
+  background: transparent;
+  box-shadow: 0 18px 44px -20px rgba(30, 45, 90, 0.22);
   overflow: hidden;
 }
 
 @media (prefers-color-scheme: dark) {
   .glass {
-    background: rgba(26, 28, 34, 0.12);
-    box-shadow:
-      0 18px 44px -20px rgba(0, 0, 0, 0.75),
-      inset 0 0 0 1px var(--hairline);
+    background: transparent;
+    box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.75);
   }
 }
 
@@ -258,18 +253,6 @@ main {
   position: relative;
   z-index: 1;
   padding: clamp(26px, 4vw, 34px);
-}
-
-/* 旧纯 CSS sheen：仅作 no-JS 降级。液态玻璃接管后，其更高优先级的
-   [data-liquid-glass][data-liquid-glass]::after 会覆盖这条，避免重复叠加。 */
-.glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 34%);
-  opacity: 0.35;
 }
 
 /* ============================================================
@@ -448,8 +431,6 @@ main {
     padding: 10px;
     border-radius: 24px; 
     background: var(--menu-bg);
-    backdrop-filter: blur(20px) saturate(1.5);
-    -webkit-backdrop-filter: blur(20px) saturate(1.5);
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12), inset 0 0 0 1px var(--hairline);
     opacity: 0;
     visibility: hidden;
@@ -1120,8 +1101,6 @@ code {
   border-radius: 20px;
   corner-shape: squircle;
   background: var(--menu-bg);
-  backdrop-filter: blur(20px) saturate(1.5);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
   box-shadow: 0 16px 44px rgba(0, 0, 0, 0.16), inset 0 0 0 1px var(--hairline);
   opacity: 0;
   visibility: hidden;

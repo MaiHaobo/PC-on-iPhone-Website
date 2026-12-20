@@ -66,10 +66,9 @@
   isolation: isolate;
   /* Light tint so the refracted wallpaper copy beneath reads clearly. */
   background-color: var(--lg-glass) !important;
-  /* No-JS / pre-enhance fallback only. Once the copy is inserted, the real
-     backdrop comes from .lg-refract-copy (which the engine filters). */
-  -webkit-backdrop-filter: blur(18px) saturate(1.7) brightness(1.02);
-  backdrop-filter: blur(18px) saturate(1.7) brightness(1.02);
+  /* Refraction comes ONLY from the liquid-glass layer (WebGL lens or the
+     SVG-filtered backdrop copy). A CSS backdrop-filter here would compound
+     with that real refraction and make every surface look muddy — removed. */
   /* Layered rim: crisp bright top edge, soft glow from above, faint side/
      bottom returns and a hairline dark contour. All pure CSS — visible even
      where backdrop-filter: url() is unsupported (every iOS browser). */

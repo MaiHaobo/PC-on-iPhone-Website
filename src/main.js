@@ -3,8 +3,9 @@ import { initI18n } from './i18n.js';
 
 /* ============================================================
    PC on iPhone — site behaviour
-   No WebGPU / no liquid-glass dependency: every surface is plain
-   CSS frosted glass (backdrop-filter), which is stable in Safari.
+   Materials come solely from the glisse-style liquid-glass layer
+   (liquid-glass.css + liquid-refraction-entry.js); no legacy CSS
+   frosted glass is layered on top.
    ============================================================ */
 
 function initMobileNav() {

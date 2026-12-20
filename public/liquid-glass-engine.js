@@ -362,7 +362,7 @@ let uid = 0;
 export function createGlass(target, options = {}) {
   const base = `lg${++uid}`;
   const mode = options.mode ?? 'content';
-  const fallback = options.fallback ?? 'blur(12px) saturate(1.6)';
+  const fallback = options.fallback ?? 'none';
   const p = { ...DEFAULTS, ...pick(options) };
   const flags = { fit: !!options.fit, clip: !!options.clip, sync: !!options.sync, hidden: !!options.hidden };
   const useBackdropURL = mode === 'backdrop' && engine === 'blink';
