@@ -11,9 +11,20 @@ function initMobileNav() {
   const toggle = document.querySelector('.nav-toggle');
   if (!nav || !toggle) return;
 
+  const syncMenuGlass = () => {
+    const lg = window.liquidGlass;
+    if (!lg || !lg.sync) return;
+    // The panel slides in with a transform, so re-align the refracted copy
+    // once it starts moving and again when the transition has settled.
+    requestAnimationFrame(() => lg.sync());
+    setTimeout(() => lg.sync(), 240);
+  };
+
   const setOpen = (open) => {
+    const changed = nav.dataset.open !== String(open);
     nav.dataset.open = String(open);
     toggle.setAttribute('aria-expanded', String(open));
+    if (changed && open) syncMenuGlass();
   };
 
   toggle.addEventListener('click', (e) => {
@@ -32,6 +43,31 @@ function initMobileNav() {
   document.addEventListener('click', (e) => {
     if (!nav.contains(e.target)) setOpen(false);
   });
+}
+
+// On phones the nav links become a dropdown panel; give it the liquid-glass
+// material only while it is laid out as that panel (desktop keeps a plain row).
+function initNavMenuGlass() {
+  const links = document.querySelector('.nav-links');
+  if (!links) return;
+  const mq = window.matchMedia('(max-width: 1040px)');
+
+  const apply = () => {
+    if (mq.matches) {
+      if (links.classList.contains('glass')) return;
+      links.classList.add('glass');
+      if (window.liquidGlass && window.liquidGlass.init) window.liquidGlass.init();
+    } else {
+      if (!links.classList.contains('glass')) return;
+      links.classList.remove('glass');
+      links.removeAttribute('data-lg-ready');
+      links.querySelectorAll(':scope > .lg-refract-copy, :scope > .lg-drawn').forEach((n) => n.remove());
+    }
+  };
+
+  apply();
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+  else if (mq.addListener) mq.addListener(apply);
 }
 
 function initNavShadow() {
@@ -160,6 +196,7 @@ function initFeedbackForm() {
 
 export function initSite() {
   initMobileNav();
+  initNavMenuGlass(); // flag the mobile dropdown before the glass pass
   initNavShadow();
   initYear();
   initReveal();

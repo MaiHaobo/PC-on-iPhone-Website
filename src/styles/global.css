@@ -572,6 +572,11 @@ html[data-lg-backend="svg"] :is(.glass, .btn, .nav-cta, .nav-toggle, .lang-picke
     transform: translateY(-6px);
     transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
   }
+  /* The dropdown is a glass surface too: the tint sits over the refracted copy */
+  .nav-links.glass {
+    --glass-tint: rgb(6 24 58 / 0.5);
+    background-color: var(--glass-tint);
+  }
   .site-nav[data-open="true"] .nav-links { opacity: 1; visibility: visible; transform: none; }
   .nav-links a { padding: 12px 14px; border-radius: 14px; font-size: 0.95rem; }
 }
