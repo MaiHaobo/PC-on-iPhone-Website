@@ -225,8 +225,8 @@ main {
   padding: clamp(26px, 4vw, 34px);
 }
 
-/* Sheen along the top edge — 液态玻璃层自带亮边，旧的纯 CSS sheen 停用。
-   JS 未加载时的降级场景才显示一条极淡高光。 */
+/* 旧纯 CSS sheen：仅作 no-JS 降级。液态玻璃接管后，其更高优先级的
+   [data-liquid-glass][data-liquid-glass]::after 会覆盖这条，避免重复叠加。 */
 .glass::after {
   content: "";
   position: absolute;
@@ -236,7 +236,6 @@ main {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 34%);
   opacity: 0.35;
 }
-[data-liquid-glass]::after { display: none; }
 
 /* ============================================================
    Navigation
