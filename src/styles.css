@@ -105,18 +105,18 @@ body {
   background: var(--lg-wallpaper) center / cover no-repeat;
 }
 
-/* Readability tint above the video, below the content. Kept very light and
-   uniform on purpose: the refraction engines sample the raw video pixels, so
-   a heavy veil here would make every glass read darker than its surroundings
-   (like a separate layer stacked on top). Matching the glass's own light tint
-   (~8-10%) keeps refracted and non-refracted areas the same brightness. */
+/* Readability tint above the video, below the content. Kept transparent in
+   light mode on purpose: the refraction engines sample the raw video pixels,
+   so a white veil here makes every glass read lighter/darker than its
+   surroundings (like a separate layer stacked on top). Text keeps its halo
+   shadow for contrast; glass carries only its own ~4% tint. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: rgba(255, 255, 255, 0.1);
+  background: transparent;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -237,16 +237,14 @@ main {
 .glass {
   position: relative;
   border-radius: var(--radius-lg);
-  /* 材质只由液态玻璃层提供：这里保持完全透明，不再叠加旧毛玻璃底色/描边。 */
+  /* 材质只由液态玻璃层提供：这里保持完全透明，不再叠加旧毛玻璃底色/描边/投影。 */
   background: transparent;
-  box-shadow: 0 18px 44px -20px rgba(30, 45, 90, 0.22);
   overflow: hidden;
 }
 
 @media (prefers-color-scheme: dark) {
   .glass {
     background: transparent;
-    box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.75);
   }
 }
 
@@ -396,13 +394,13 @@ main {
 /* 导航 CTA 的液态玻璃版本：蓝色作为玻璃 tint，而不是实心底色
    （三连属性提升特异性，深色模式也保持蓝色玻璃） */
 .nav-cta[data-liquid-glass][data-liquid-glass][data-liquid-glass] {
-  --lg-glass: rgb(41 112 255 / 0.78);
-  --lg-glass-active: rgb(41 112 255 / 0.9);
-  --lg-edge: rgb(255 255 255 / 0.92);
-  --lg-drop: rgb(20 70 220 / 0.5);
+  --lg-glass: rgb(41 112 255 / 0.56);
+  --lg-glass-active: rgb(41 112 255 / 0.74);
+  --lg-edge: rgb(255 255 255 / 0.85);
+  --lg-drop: rgb(20 70 220 / 0.35);
 }
 .nav-cta[data-liquid-glass][data-liquid-glass][data-liquid-glass]:hover {
-  --lg-glass: rgb(41 112 255 / 0.88);
+  --lg-glass: rgb(41 112 255 / 0.66);
 }
 
 .nav-toggle {
@@ -489,13 +487,13 @@ main {
 
 /* 主按钮的液态玻璃版本：蓝色做玻璃 tint，背景仍可折射 */
 .btn.btn--primary[data-liquid-glass][data-liquid-glass] {
-  --lg-glass: rgb(41 112 255 / 0.78);
-  --lg-glass-active: rgb(41 112 255 / 0.9);
-  --lg-edge: rgb(255 255 255 / 0.92);
-  --lg-drop: rgb(20 70 220 / 0.5);
+  --lg-glass: rgb(41 112 255 / 0.56);
+  --lg-glass-active: rgb(41 112 255 / 0.74);
+  --lg-edge: rgb(255 255 255 / 0.85);
+  --lg-drop: rgb(20 70 220 / 0.35);
 }
 .btn.btn--primary[data-liquid-glass][data-liquid-glass]:hover {
-  --lg-glass: rgb(41 112 255 / 0.86);
+  --lg-glass: rgb(41 112 255 / 0.66);
 }
 
 .btn--primary svg { transition: transform 0.18s ease; }

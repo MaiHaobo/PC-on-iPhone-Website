@@ -11,7 +11,7 @@
 
     <!-- 站点部署在 Pages 子路径下；换自定义域名时只需替换下面这一处 -->
     <link rel="icon" href="/PC-on-iPhone-Website/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/PC-on-iPhone-Website/liquid-glass.css?v=9" />
+    <link rel="stylesheet" href="/PC-on-iPhone-Website/liquid-glass.css?v=10" />
     <link rel="alternate" hreflang="zh-CN" href="https://maihaobo.github.io/PC-on-iPhone-Website/404.html" />
     <link rel="alternate" hreflang="en-GB" href="https://maihaobo.github.io/PC-on-iPhone-Website/en-GB/404.html" />
     <link rel="alternate" hreflang="x-default" href="https://maihaobo.github.io/PC-on-iPhone-Website/404.html" />
@@ -77,7 +77,7 @@
         inset: 0;
         z-index: -1;
         pointer-events: none;
-        background: rgba(255, 255, 255, 0.1);
+        background: transparent;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -166,13 +166,13 @@
 
       /* Liquid-glass CTA: blue tint keeps white text readable */
       .nav-cta[data-liquid-glass][data-liquid-glass][data-liquid-glass] {
-        --lg-glass: rgb(41 112 255 / 0.78);
-        --lg-glass-active: rgb(41 112 255 / 0.9);
-        --lg-edge: rgb(255 255 255 / 0.92);
-        --lg-drop: rgb(20 70 220 / 0.5);
+        --lg-glass: rgb(41 112 255 / 0.56);
+        --lg-glass-active: rgb(41 112 255 / 0.74);
+        --lg-edge: rgb(255 255 255 / 0.85);
+        --lg-drop: rgb(20 70 220 / 0.35);
       }
       .nav-cta[data-liquid-glass][data-liquid-glass][data-liquid-glass]:hover {
-        --lg-glass: rgb(41 112 255 / 0.88);
+        --lg-glass: rgb(41 112 255 / 0.66);
       }
 
       .nav-toggle {
@@ -800,8 +800,8 @@
     </script>
     <script src="../i18n-standalone.js"></script>
     <script>window.init404I18n && window.init404I18n();</script>
-    <script src="../glisse-optics.js?v=9"></script>
-    <script src="../liquid-glass.js?v=9"></script>
+    <script src="../glisse-optics.js?v=10"></script>
+    <script src="../liquid-glass.js?v=10"></script>
     <script>
       if (window.liquidGlass) window.liquidGlass.init({ selectors: [".site-nav", ".search-box", ".btn", ".nav-cta", ".nav-toggle", ".lang-switch", ".lang-picker__btn"] });
     </script>

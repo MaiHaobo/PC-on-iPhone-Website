@@ -564,13 +564,13 @@
     function enhanceWebGL(el, strong) {
       try {
         var tune = {
-          depth: strong ? 0.34 : 0.28,
-          bend: strong ? 0.62 : 0.48,
-          dispersion: 0.6,
-          blur: strong ? 1.5 : 2.2,
-          zoom: 1.06,
-          saturate: 1.5,
-          rim: 0.4
+          depth: strong ? 0.42 : 0.34,
+          bend: strong ? 0.85 : 0.7,
+          dispersion: 0.55,
+          blur: 0,
+          zoom: 1.05,
+          saturate: 1.35,
+          rim: 0.16
         };
         var optic = { tune };
         if (GO.createDrawnLens && GO.drawsLens && GO.drawsLens()) {
@@ -614,12 +614,12 @@
           mode: "content",
           fit: true,
           radius,
-          refraction: strong ? 28 : 17,
+          refraction: strong ? 30 : 22,
           bezel: 0.7,
           curvature: 4,
           chroma: 0.1,
           blur: 0,
-          specular: 0.6,
+          specular: 0.35,
           fallback: "none"
         });
         el.__lgGlass = glass;
@@ -697,11 +697,6 @@
       var cs = getComputedStyle(el);
       var radius = parseFloat(cs.borderTopLeftRadius) || 22;
       var strong = el.hasAttribute("data-lg-refract-strong");
-      var area = el.offsetWidth * el.offsetHeight;
-      if (area > 8e4 && !strong) {
-        el.setAttribute(DONE, "");
-        return;
-      }
       if (useWebGL) enhanceWebGL(el, strong);
       else enhanceSVG(el, radius, strong);
       el.setAttribute(DONE, "");

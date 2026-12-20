@@ -164,14 +164,17 @@ import { createGlass } from './liquid-glass-engine.js';
 
   function enhanceWebGL(el, strong) {
     try {
+      // Clear liquid glass: bend the real backdrop, no frost, low tint, only a
+      // thin rim highlight. A frosted/white-tinted face reads as the old glass
+      // panel sitting on top of the refraction.
       var tune = {
-        depth: strong ? 0.34 : 0.28,
-        bend: strong ? 0.62 : 0.48,
-        dispersion: 0.6,
-        blur: strong ? 1.5 : 2.2,
-        zoom: 1.06,
-        saturate: 1.5,
-        rim: 0.4
+        depth: strong ? 0.42 : 0.34,
+        bend: strong ? 0.85 : 0.7,
+        dispersion: 0.55,
+        blur: 0,
+        zoom: 1.05,
+        saturate: 1.35,
+        rim: 0.16
       };
       var optic = { tune: tune };
       // iOS Safari often refuses a direct video texture upload; glisse's drawn
@@ -210,8 +213,8 @@ import { createGlass } from './liquid-glass-engine.js';
     try {
       var glass = createGlass(copy, {
         mode: 'content', fit: true, radius: radius,
-        refraction: strong ? 28 : 17, bezel: 0.7, curvature: 4,
-        chroma: 0.1, blur: 0, specular: 0.6, fallback: 'none'
+        refraction: strong ? 30 : 22, bezel: 0.7, curvature: 4,
+        chroma: 0.1, blur: 0, specular: 0.35, fallback: 'none'
       });
       el.__lgGlass = glass;
     } catch (e) {
@@ -277,13 +280,8 @@ import { createGlass } from './liquid-glass-engine.js';
     var radius = parseFloat(cs.borderTopLeftRadius) || 22;
     var strong = el.hasAttribute('data-lg-refract-strong');
 
-    // Large content cards: skip refraction so their text stays crisp.
-    var area = el.offsetWidth * el.offsetHeight;
-    if (area > 80000 && !strong) {
-      el.setAttribute(DONE, '');
-      return;
-    }
-
+    // Every glass surface — including large cards — gets the real refraction.
+    // Text stays crisp because it sits in the DOM above the refraction layer.
     if (useWebGL) enhanceWebGL(el, strong);
     else enhanceSVG(el, radius, strong);
 
