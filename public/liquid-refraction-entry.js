@@ -2,14 +2,20 @@
  * liquid-refraction-entry.js — glisse-style refraction of the REAL page backdrop.
  *
  * The page backdrop is a looping VIDEO (shattered screen + cat eating a snack).
- * glisse's insight is "filter the content, not the backdrop": SVG displacement
- * via a normal CSS `filter: url()` works on WebKit/iOS, while `backdrop-filter:
- * url()` does not. So each small glass gets an inner copy that plays the SAME
- * video, aligned to show exactly the pixels behind the glass; the engine bends
- * that copy. What you see through the glass is the real moving backdrop — only
- * refracted. No fake texture, no grid. Large content cards are skipped (glisse's
- * VAST rule) so text stays crisp.
+ * Two refraction backends, both showing the real pixels behind the glass:
  *
+ *  1. WebKit / iOS Safari / any browser with WebGL2 — glisse's `optics` backend.
+ *     The video is uploaded as a WebGL texture and a shader bends the part under
+ *     each glass through its bevel (with dispersion, frost and tint). This is
+ *     the ONLY way Safari bends a backdrop: it cannot filter a backdrop with an
+ *     SVG filter, and filtering HTML with one is prohibitively slow. Requires
+ *     the separate `glisse-optics.js` script (built from 0kzh/glisse's optics.ts).
+ *
+ *  2. Chromium / others — the SVG `filter: url()` backend. Each glass gets an
+ *     inner copy playing the SAME video, aligned to the exact pixels behind it;
+ *     the engine bends that copy. No fake texture, no grid.
+ *
+ * Large content cards are skipped (glisse's VAST rule) so text stays crisp.
  * Bundled by esbuild into liquid-glass.js (IIFE).
  */
 import { createGlass } from './liquid-glass-engine.js';
@@ -20,18 +26,20 @@ import { createGlass } from './liquid-glass-engine.js';
   var MARK = 'data-liquid-glass';
   var COPY = 'lg-refract-copy';
   var VCLASS = 'lg-refract-video';
-  var copies = [];
+  var copies = [];              // SVG backend records
+  var optics = [];              // WebGL backend lenses
   var listening = false;
-  var master = null;          // the full-screen background <video>
-  var videoSrc = null;        // resolved absolute URL of the copy video
-  var VW = 0, VH = 0;         // intrinsic video size
+  var master = null;            // the full-screen background <video>
+  var videoSrc = null;          // resolved absolute URL of the copy video
+  var VW = 0, VH = 0;           // intrinsic video size
+  var useWebGL = false;         // picked once at init
+  var GO = null;                // window.GlisseOptics
 
   function cssVar(name) {
     return (getComputedStyle(document.documentElement).getPropertyValue(name) || '').trim();
   }
   function stripQuotes(s) { return s.replace(/^["']|["']$/g, ''); }
 
-  // Resolve the copy video URL. Prefer --lg-video-copy, else derive from --lg-video.
   function resolveVideoSrc() {
     var copyVar = cssVar('--lg-video-copy');
     if (copyVar) return stripQuotes(copyVar);
@@ -40,13 +48,13 @@ import { createGlass } from './liquid-glass-engine.js';
     return '/PC-on-iPhone-Website/wallpaper-anim-small.webm';
   }
 
-  // Ensure a full-screen background video exists (404 / standalone pages).
   function ensureMaster() {
     master = document.querySelector('.lg-bg-video');
     if (master) return master;
     master = document.createElement('video');
     master.className = 'lg-bg-video';
     master.setAttribute('aria-hidden', 'true');
+    master.setAttribute('data-glisse-backdrop', '');
     master.muted = true;
     master.loop = true;
     master.autoplay = true;
@@ -65,7 +73,6 @@ import { createGlass } from './liquid-glass-engine.js';
     try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
   }
 
-  // Reproduce `object-fit: cover` geometry for a VW x VH video in a vw x vh box.
   function coverMetrics(vw, vh) {
     var s = Math.max(vw / VW, vh / VH);
     return { w: VW * s, h: VH * s, ox: (vw - VW * s) / 2, oy: (vh - VH * s) / 2 };
@@ -80,10 +87,11 @@ import { createGlass } from './liquid-glass-engine.js';
         VW = probe.videoWidth || 780;
         VH = probe.videoHeight || 1688;
         sync();
+        activateOptics();
       };
-      probe.onerror = function () { VW = 780; VH = 1688; sync(); };
+      probe.onerror = function () { VW = 780; VH = 1688; sync(); activateOptics(); };
       probe.src = videoSrc;
-    }
+    } else { activateOptics(); }
     sync();
   }
 
@@ -96,9 +104,6 @@ import { createGlass } from './liquid-glass-engine.js';
       if (!rec.el.isConnected) continue;
       var r = rec.el.getBoundingClientRect();
       if (!r.width || !r.height) continue;
-      // The copy video is sized to the full cover frame and shifted by the
-      // glass's viewport offset, so its pixels align with the master video's
-      // fixed cover at the same spot. The engine then bends this copy.
       var v = rec.video;
       v.style.width = met.w + 'px';
       v.style.height = met.h + 'px';
@@ -107,10 +112,10 @@ import { createGlass } from './liquid-glass-engine.js';
     }
   }
 
-  // Lock every copy's playhead to the master so refracted pixels match live.
+  // Lock every SVG copy's playhead to the master so refracted pixels match live.
   var lastSync = 0;
   function tick(now) {
-    if (master && !master.paused && master.readyState >= 2) {
+    if (master && !master.paused && master.readyState >= 2 && !useWebGL) {
       var t = master.currentTime;
       if (now - lastSync > 50) {
         for (var i = 0; i < copies.length; i++) {
@@ -133,6 +138,72 @@ import { createGlass } from './liquid-glass-engine.js';
     requestAnimationFrame(tick);
   }
 
+  // ---- WebGL backend (WebKit / iOS Safari) -------------------------------
+  function activateOptics() {
+    if (!useWebGL || !GO) return;
+    for (var i = 0; i < optics.length; i++) {
+      var rec = optics[i];
+      if (rec.active) continue;
+      try {
+        rec.lens.setActive(true);
+        rec.active = true;
+      } catch (e) {
+        try { console.warn('[liquid-glass] optic lens activate failed:', e && e.message); } catch (_) {}
+      }
+    }
+  }
+
+  function enhanceWebGL(el, strong) {
+    try {
+      var tune = {
+        depth: strong ? 0.34 : 0.28,
+        bend: strong ? 0.62 : 0.48,
+        dispersion: 0.6,
+        blur: strong ? 1.5 : 2.2,
+        zoom: 1.06,
+        saturate: 1.5,
+        rim: 0.4
+      };
+      var lens = GO.createOpticLens(el, master, GO.GLASS, { tune: tune });
+      optics.push({ el: el, lens: lens, active: false });
+      el.__lgGlass = lens;
+      if (master && master.readyState >= 2) {
+        lens.setActive(true);
+        optics[optics.length - 1].active = true;
+      }
+    } catch (e) {
+      try { console.warn('[liquid-glass] optic lens skipped:', e && e.message); } catch (_) {}
+    }
+  }
+
+  // ---- SVG backend (Chromium / others) ----------------------------------
+  function enhanceSVG(el, radius, strong) {
+    var copy = document.createElement('div');
+    copy.className = COPY;
+    copy.setAttribute('aria-hidden', 'true');
+    var v = document.createElement('video');
+    v.className = VCLASS;
+    v.setAttribute('aria-hidden', 'true');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.preload = 'auto';
+    v.src = videoSrc || resolveVideoSrc();
+    copy.appendChild(v);
+    el.insertBefore(copy, el.firstChild);
+    playQuietly(v);
+    copies.push({ el: el, copy: copy, video: v });
+    try {
+      var glass = createGlass(copy, {
+        mode: 'content', fit: true, radius: radius,
+        refraction: strong ? 28 : 17, bezel: 0.7, curvature: 4,
+        chroma: 0.1, blur: 0, specular: 0.6, fallback: 'none'
+      });
+      el.__lgGlass = glass;
+    } catch (e) {
+      try { console.warn('[liquid-glass] refraction skipped:', e && e.message); } catch (_) {}
+    }
+    sync();
+  }
+
   function enhance(el) {
     if (el.hasAttribute(DONE) || el.__lgRefract) return;
     el.__lgRefract = true;
@@ -149,51 +220,28 @@ import { createGlass } from './liquid-glass-engine.js';
       return;
     }
 
-    var copy = document.createElement('div');
-    copy.className = COPY;
-    copy.setAttribute('aria-hidden', 'true');
-    var v = document.createElement('video');
-    v.className = VCLASS;
-    v.setAttribute('aria-hidden', 'true');
-    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
-    v.preload = 'auto';
-    v.src = videoSrc || resolveVideoSrc();
-    copy.appendChild(v);
-    el.insertBefore(copy, el.firstChild);
-    playQuietly(v);
-    copies.push({ el: el, copy: copy, video: v });
-    el.setAttribute(DONE, '');
+    if (useWebGL) enhanceWebGL(el, strong);
+    else enhanceSVG(el, radius, strong);
 
-    try {
-      var glass = createGlass(copy, {
-        mode: 'content',
-        fit: true,
-        radius: radius,
-        refraction: strong ? 28 : 17,
-        bezel: 0.7,
-        curvature: 4,
-        chroma: 0.1,
-        blur: 0,
-        specular: 0.6,
-        fallback: 'none'
-      });
-      el.__lgGlass = glass;
-    } catch (e) {
-      try { console.warn('[liquid-glass] refraction skipped:', e && e.message); } catch (_) {}
-    }
+    el.setAttribute(DONE, '');
     startListening();
-    sync();
   }
 
   function init(opts) {
     opts = opts || {};
+    GO = window.GlisseOptics || null;
+    useWebGL = !!(GO && typeof GO.createOpticLens === 'function' && GO.drawsGlass());
+
     ensureMaster();
+    master.setAttribute('data-glisse-backdrop', '');
     playQuietly(master);
     try {
       master.addEventListener('playing', function () {
         for (var i = 0; i < copies.length; i++) playQuietly(copies[i].video);
+        activateOptics();
       });
     } catch (e) {}
+
     var sels = opts.selectors || [MARK];
     sels.forEach(function (s) {
       try { document.querySelectorAll(s).forEach(enhance); } catch (e) {}

@@ -419,10 +419,13 @@
     var COPY = "lg-refract-copy";
     var VCLASS = "lg-refract-video";
     var copies = [];
+    var optics = [];
     var listening = false;
     var master = null;
     var videoSrc = null;
     var VW = 0, VH = 0;
+    var useWebGL = false;
+    var GO = null;
     function cssVar(name) {
       return (getComputedStyle(document.documentElement).getPropertyValue(name) || "").trim();
     }
@@ -442,6 +445,7 @@
       master = document.createElement("video");
       master.className = "lg-bg-video";
       master.setAttribute("aria-hidden", "true");
+      master.setAttribute("data-glisse-backdrop", "");
       master.muted = true;
       master.loop = true;
       master.autoplay = true;
@@ -481,13 +485,17 @@
           VW = probe.videoWidth || 780;
           VH = probe.videoHeight || 1688;
           sync();
+          activateOptics();
         };
         probe.onerror = function() {
           VW = 780;
           VH = 1688;
           sync();
+          activateOptics();
         };
         probe.src = videoSrc;
+      } else {
+        activateOptics();
       }
       sync();
     }
@@ -509,7 +517,7 @@
     }
     var lastSync = 0;
     function tick(now) {
-      if (master && !master.paused && master.readyState >= 2) {
+      if (master && !master.paused && master.readyState >= 2 && !useWebGL) {
         var t = master.currentTime;
         if (now - lastSync > 50) {
           for (var i = 0; i < copies.length; i++) {
@@ -533,18 +541,48 @@
       window.addEventListener("resize", sync);
       requestAnimationFrame(tick);
     }
-    function enhance(el) {
-      if (el.hasAttribute(DONE) || el.__lgRefract) return;
-      el.__lgRefract = true;
-      if (!el.hasAttribute(MARK)) el.setAttribute(MARK, "");
-      var cs = getComputedStyle(el);
-      var radius = parseFloat(cs.borderTopLeftRadius) || 22;
-      var strong = el.hasAttribute("data-lg-refract-strong");
-      var area = el.offsetWidth * el.offsetHeight;
-      if (area > 8e4 && !strong) {
-        el.setAttribute(DONE, "");
-        return;
+    function activateOptics() {
+      if (!useWebGL || !GO) return;
+      for (var i = 0; i < optics.length; i++) {
+        var rec = optics[i];
+        if (rec.active) continue;
+        try {
+          rec.lens.setActive(true);
+          rec.active = true;
+        } catch (e) {
+          try {
+            console.warn("[liquid-glass] optic lens activate failed:", e && e.message);
+          } catch (_) {
+          }
+        }
       }
+    }
+    function enhanceWebGL(el, strong) {
+      try {
+        var tune = {
+          depth: strong ? 0.34 : 0.28,
+          bend: strong ? 0.62 : 0.48,
+          dispersion: 0.6,
+          blur: strong ? 1.5 : 2.2,
+          zoom: 1.06,
+          saturate: 1.5,
+          rim: 0.4
+        };
+        var lens = GO.createOpticLens(el, master, GO.GLASS, { tune });
+        optics.push({ el, lens, active: false });
+        el.__lgGlass = lens;
+        if (master && master.readyState >= 2) {
+          lens.setActive(true);
+          optics[optics.length - 1].active = true;
+        }
+      } catch (e) {
+        try {
+          console.warn("[liquid-glass] optic lens skipped:", e && e.message);
+        } catch (_) {
+        }
+      }
+    }
+    function enhanceSVG(el, radius, strong) {
       var copy = document.createElement("div");
       copy.className = COPY;
       copy.setAttribute("aria-hidden", "true");
@@ -561,7 +599,6 @@
       el.insertBefore(copy, el.firstChild);
       playQuietly(v);
       copies.push({ el, copy, video: v });
-      el.setAttribute(DONE, "");
       try {
         var glass = createGlass(copy, {
           mode: "content",
@@ -582,16 +619,36 @@
         } catch (_) {
         }
       }
-      startListening();
       sync();
+    }
+    function enhance(el) {
+      if (el.hasAttribute(DONE) || el.__lgRefract) return;
+      el.__lgRefract = true;
+      if (!el.hasAttribute(MARK)) el.setAttribute(MARK, "");
+      var cs = getComputedStyle(el);
+      var radius = parseFloat(cs.borderTopLeftRadius) || 22;
+      var strong = el.hasAttribute("data-lg-refract-strong");
+      var area = el.offsetWidth * el.offsetHeight;
+      if (area > 8e4 && !strong) {
+        el.setAttribute(DONE, "");
+        return;
+      }
+      if (useWebGL) enhanceWebGL(el, strong);
+      else enhanceSVG(el, radius, strong);
+      el.setAttribute(DONE, "");
+      startListening();
     }
     function init(opts) {
       opts = opts || {};
+      GO = window.GlisseOptics || null;
+      useWebGL = !!(GO && typeof GO.createOpticLens === "function" && GO.drawsGlass());
       ensureMaster();
+      master.setAttribute("data-glisse-backdrop", "");
       playQuietly(master);
       try {
         master.addEventListener("playing", function() {
           for (var i = 0; i < copies.length; i++) playQuietly(copies[i].video);
+          activateOptics();
         });
       } catch (e) {
       }
