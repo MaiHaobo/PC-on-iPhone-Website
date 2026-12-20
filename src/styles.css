@@ -105,14 +105,18 @@ body {
   background: var(--lg-wallpaper) center / cover no-repeat;
 }
 
-/* Readability tint above the video, below the content. */
+/* Readability tint above the video, below the content. Kept very light and
+   uniform on purpose: the refraction engines sample the raw video pixels, so
+   a heavy veil here would make every glass read darker than its surroundings
+   (like a separate layer stacked on top). Matching the glass's own light tint
+   (~8-10%) keeps refracted and non-refracted areas the same brightness. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.48) 30%, rgba(255, 255, 255, 0.62) 100%);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -120,7 +124,7 @@ body::before {
     --lg-wallpaper: url("/PC-on-iPhone-Website/wallpaper-poster.webp");
   }
   body::before {
-    background: linear-gradient(180deg, rgba(12, 13, 20, 0.4) 0%, rgba(12, 13, 20, 0.58) 30%, rgba(12, 13, 20, 0.72) 100%);
+    background: rgba(18, 20, 28, 0.3);
   }
 }
 

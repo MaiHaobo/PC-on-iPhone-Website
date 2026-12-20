@@ -11,7 +11,7 @@
 
     <!-- 站点部署在 Pages 子路径下；换自定义域名时只需替换下面这一处 -->
     <link rel="icon" href="/PC-on-iPhone-Website/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/PC-on-iPhone-Website/liquid-glass.css?v=8" />
+    <link rel="stylesheet" href="/PC-on-iPhone-Website/liquid-glass.css?v=9" />
     <link rel="alternate" hreflang="zh-CN" href="https://maihaobo.github.io/PC-on-iPhone-Website/404.html" />
     <link rel="alternate" hreflang="en-GB" href="https://maihaobo.github.io/PC-on-iPhone-Website/en-GB/404.html" />
     <link rel="alternate" hreflang="x-default" href="https://maihaobo.github.io/PC-on-iPhone-Website/404.html" />
@@ -49,7 +49,6 @@
           --menu-bg: rgba(16, 17, 22, 0.97);
           --footer-bg: #161617;
         }
-        body::before { opacity: 0.5; }
       }
 
       *, *::before, *::after { box-sizing: border-box; }
@@ -69,17 +68,20 @@
         overflow-x: clip;
       }
 
-      /* 与站点其它页面完全同款的底色光晕 */
+      /* 极轻且均匀的蒙版：液态玻璃折射采样的是视频原始像素，重蒙版会让
+         玻璃比周围暗一截，看起来像另叠了一层玻璃。这里与玻璃自身的浅色
+         着色（约 10%）对齐，保证折射区与背景亮度一致。 */
       body::before {
         content: "";
         position: fixed;
-        inset: -10%;
+        inset: 0;
         z-index: -1;
         pointer-events: none;
-        background:
-          radial-gradient(38vmax 30vmax at 16% 4%, rgba(76, 141, 255, 0.38), transparent 62%),
-          radial-gradient(32vmax 26vmax at 86% 10%, rgba(154, 107, 255, 0.32), transparent 64%),
-          radial-gradient(36vmax 30vmax at 64% 96%, rgba(24, 214, 190, 0.26), transparent 66%);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body::before { background: rgba(18, 20, 28, 0.3); }
       }
 
       a { color: inherit; text-decoration: none; }
@@ -104,35 +106,8 @@
         padding: 8px 10px 8px 18px;
         border-radius: 999px;
         corner-shape: squircle;
-        /* 材质交给液态玻璃层：透明，透出背后真实内容 */
-        background: rgba(255, 255, 255, 0.08);
-        box-shadow:
-          0 18px 44px -20px rgba(30, 45, 90, 0.22),
-          inset 0 0 0 1px var(--hairline);
-      }
-
-      @media (prefers-color-scheme: dark) {
-        .site-nav {
-          background: rgba(26, 28, 34, 0.12);
-          box-shadow:
-            0 18px 44px -20px rgba(0, 0, 0, 0.75),
-            inset 0 1px 0 rgba(255, 255, 255, 0.09),
-            inset 0 0 0 1px var(--hairline);
-        }
-      }
-
-      .site-nav::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        border-radius: inherit;
-        pointer-events: none;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 34%);
-        mix-blend-mode: screen;
-        opacity: 0.5;
+        /* Material comes solely from the liquid-glass layer — no legacy fill,
+           outline or sheen here. */
       }
 
       .site-nav > * { position: relative; z-index: 1; }
@@ -278,7 +253,6 @@
       /* Apple HIG › liquid-glass 检查清单 #5：无障碍降级 */
       @media (prefers-reduced-transparency: reduce) {
         .site-nav { background: rgba(255, 255, 255, 0.98) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-        .site-nav::after { display: none !important; }
       }
       @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
         .site-nav { background: rgba(22, 24, 30, 0.98) !important; }
@@ -359,17 +333,14 @@
         height: 58px;
         padding: 0 20px;
         border-radius: 16px;
-        background: rgba(255, 255, 255, 0.08);
-        box-shadow:
-          0 10px 30px -18px rgba(30, 45, 90, 0.28),
-          inset 0 0 0 1px var(--hairline);
+        /* Material comes from the liquid-glass layer — no legacy fill/shadow */
+        background: transparent;
         transition: box-shadow 0.18s ease;
       }
 
       .search-box:focus-within {
-        box-shadow:
-          0 10px 30px -18px rgba(30, 45, 90, 0.28),
-          inset 0 0 0 2px var(--tint);
+        outline: 2px solid var(--tint);
+        outline-offset: 2px;
       }
 
       .search-box svg { flex: none; width: 18px; height: 18px; color: var(--ink-faint); }
@@ -829,8 +800,8 @@
     </script>
     <script src="../i18n-standalone.js"></script>
     <script>window.init404I18n && window.init404I18n();</script>
-    <script src="../glisse-optics.js?v=8"></script>
-    <script src="../liquid-glass.js?v=8"></script>
+    <script src="../glisse-optics.js?v=9"></script>
+    <script src="../liquid-glass.js?v=9"></script>
     <script>
       if (window.liquidGlass) window.liquidGlass.init({ selectors: [".site-nav", ".search-box", ".btn", ".nav-cta", ".nav-toggle", ".lang-switch", ".lang-picker__btn"] });
     </script>

@@ -1,14 +1,13 @@
 /*!
- * liquid-glass.css — companion to liquid-glass.js (glisse-style refraction).
+ * liquid-glass.css — material cues for the glisse refraction layers.
  *
- * The page backdrop is a real, fixed wallpaper. liquid-glass.js inserts an
- * aligned copy of that wallpaper inside each glass and bends it with an SVG
- * displacement filter via plain `filter: url()` — which works on WebKit/iOS
- * as well as Chromium. This file supplies the material cues: a light tint, a
- * lit rim, a soft edge and shadow. No fabricated texture, no grid.
- *
- * Selectors use a doubled attribute (0,2,0) to win over host projects'
- * single-class rules (.glass, .glass-card, .site-nav) regardless of order.
+ * All refracting visuals (bending, dispersion, light rim, tint) belong to the
+ * glisse engines themselves: WebGL optics on WebKit/iOS, SVG displacement on
+ * Chromium. This sheet only provides what the engines expect from CSS — a
+ * light tint, a hairline edge and a soft drop shadow, matching glisse's own
+ * minimal `.lg-glass` material. No legacy CSS frosted glass, no permanent
+ * sheen, no painted rim: those would sit on top of the real refraction and
+ * read as a second, old glass layer.
  */
 
 /* The refracting wallpaper copy: liquid-glass.js puts a <video> inside that
@@ -58,74 +57,43 @@
 }
 
 [data-liquid-glass][data-liquid-glass] {
-  --lg-glass: rgb(255 255 255 / 0.1);
-  --lg-glass-active: rgb(255 255 255 / 0.18);
-  --lg-edge: rgb(255 255 255 / 0.95);
-  --lg-drop: rgb(10 10 30 / 0.28);
+  --lg-glass: rgb(255 255 255 / 0.08);
+  --lg-glass-active: rgb(255 255 255 / 0.16);
+  --lg-edge: rgb(255 255 255 / 0.5);
+  --lg-drop: rgb(10 10 30 / 0.22);
 
   /* Positioning context for the refracted backdrop layer (.lg-drawn, inset: 0).
      Buttons are inline-flex by default, so the glass needs this itself. */
   position: relative;
   isolation: isolate;
-  /* Light tint so the refracted wallpaper copy beneath reads clearly. */
+  /* Light tint; the shader reads this same background-color as its tint. */
   background-color: var(--lg-glass) !important;
-  /* Refraction comes ONLY from the liquid-glass layer (WebGL lens or the
-     SVG-filtered backdrop copy). A CSS backdrop-filter here would compound
-     with that real refraction and make every surface look muddy — removed. */
-  /* Layered rim: crisp bright top edge, soft glow from above, faint side/
-     bottom returns and a hairline dark contour. All pure CSS — visible even
-     where backdrop-filter: url() is unsupported (every iOS browser). */
+  /* Hairline outline + soft drop only. The bright rim light and bending come
+     from the glisse engine itself (shader rim / SVG specular) — no CSS rim,
+     glow or gradient sheen layered on top. */
   box-shadow:
-    inset 0 1.5px 0 0 var(--lg-edge),
-    inset 1px 0 0 0 rgb(255 255 255 / 0.35),
-    inset -1px 0 0 0 rgb(255 255 255 / 0.35),
-    inset 0 -1px 0 0 rgb(255 255 255 / 0.5),
-    inset 0 10px 26px -10px rgb(255 255 255 / 0.35),
-    inset 0 0 0 0.5px rgb(30 45 90 / 0.07),
-    0 12px 32px -18px var(--lg-drop) !important;
-  /* Do NOT force corner-shape: host projects already set squircle on finite-
-     radius cards; forcing it on pill (999px) elements makes Chromium blob them. */
-  transition: background-color 200ms ease, box-shadow 200ms ease;
-}
-
-/* Surface sheen along the top — pure CSS, so it survives on WebKit where the
-   SVG refraction filter is skipped. Sits above content but is very faint and
-   screen-blended: reads as light grazing the glass, not a painted backdrop. */
-[data-liquid-glass][data-liquid-glass]::after {
-  content: "";
-  display: block;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 2;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.04) 26%, transparent 42%);
-  mix-blend-mode: screen;
+    inset 0 0 0 0.5px var(--lg-edge),
+    0 4px 16px -10px var(--lg-drop) !important;
+  transition: background-color 200ms ease;
 }
 
 /* Dark pages: keep the glass readable. Backdrop is still the real content. */
 @media (prefers-color-scheme: dark) {
   [data-liquid-glass][data-liquid-glass]:not([data-theme="light"]) {
-    --lg-glass: rgb(40 44 58 / 0.3);
-    --lg-glass-active: rgb(70 74 90 / 0.44);
-    --lg-edge: rgb(255 255 255 / 0.4);
-    --lg-drop: rgb(0 0 0 / 0.6);
-  }
-  [data-liquid-glass][data-liquid-glass]::after {
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.02) 26%, transparent 42%);
+    --lg-glass: rgb(40 44 58 / 0.26);
+    --lg-glass-active: rgb(70 74 90 / 0.4);
+    --lg-edge: rgb(255 255 255 / 0.32);
+    --lg-drop: rgb(0 0 0 / 0.5);
   }
 }
 [data-theme="dark"] [data-liquid-glass][data-liquid-glass] {
-  --lg-glass: rgb(40 44 58 / 0.3);
-  --lg-glass-active: rgb(70 74 90 / 0.44);
-  --lg-edge: rgb(255 255 255 / 0.4);
-  --lg-drop: rgb(0 0 0 / 0.6);
-}
-[data-theme="dark"] [data-liquid-glass][data-liquid-glass]::after {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.02) 26%, transparent 42%);
+  --lg-glass: rgb(40 44 58 / 0.26);
+  --lg-glass-active: rgb(70 74 90 / 0.4);
+  --lg-edge: rgb(255 255 255 / 0.32);
+  --lg-drop: rgb(0 0 0 / 0.5);
 }
 
-/* Interactive glass: pointer-following sheen + press response. */
+/* Interactive glass: pointer-following light + press response. */
 [data-liquid-glass][data-lg-interactive] {
   cursor: pointer;
   touch-action: manipulation;
@@ -142,15 +110,15 @@
   z-index: 1;
   background: radial-gradient(
     circle 180px at var(--lg-x, 50%) var(--lg-y, 50%),
-    rgb(255 255 255 / 0.22),
+    rgb(255 255 255 / 0.2),
     rgb(255 255 255 / 0.05) 55%,
     transparent
   );
   opacity: 0;
   transition: opacity 220ms ease-in-out;
 }
-[data-liquid-glass][data-lg-interactive]:hover::before { opacity: 0.5; }
-[data-liquid-glass][data-lg-interactive][data-lg-pressed]::before { opacity: 1; }
+[data-liquid-glass][data-lg-interactive]:hover::before { opacity: 0.35; }
+[data-liquid-glass][data-lg-interactive][data-lg-pressed]::before { opacity: 0.8; }
 [data-liquid-glass][data-lg-interactive][data-lg-pressed] {
   background-color: var(--lg-glass-active) !important;
 }
@@ -162,7 +130,7 @@
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  [data-liquid-glass][data-liquid-glass]::after { display: none !important; }
+  [data-liquid-glass][data-lg-interactive]::before { display: none !important; }
 }
 @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
   [data-liquid-glass][data-liquid-glass] { background: rgb(22 24 30 / 0.97) !important; }
@@ -180,4 +148,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   [data-liquid-glass][data-liquid-glass] { transition: none !important; }
+  [data-liquid-glass][data-lg-interactive]::before { transition: none !important; }
 }
